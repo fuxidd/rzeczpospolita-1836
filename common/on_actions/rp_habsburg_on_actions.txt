@@ -1,0 +1,63 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_habsburg_upkeep }
+}
+
+# Root = the Commonwealth. Opens the family council once the Habsburgs have kept the crown and looks after its results
+rp_habsburg_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+	}
+	effect = {
+		if = {
+			limit = {
+				rp_habsburg_on_throne = yes
+				is_subject = no
+				is_revolutionary = no
+				has_gov_regency = no
+				c:AUS ?= {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+				NOR = {
+					has_variable = rp_habsburg_path
+					has_variable = rp_habsburg_closed
+					has_variable = rp_habsburg_council
+				}
+			}
+			# Keeps the event from being sent again while it waits for an answer
+			set_variable = { name = rp_habsburg_council days = 180 }
+			trigger_event = { id = rp_habsburg.1 popup = yes }
+		}
+		# The bonuses of the dynasty end together with the dynasty
+		if = {
+			limit = {
+				rp_habsburg_on_throne = no
+				OR = {
+					has_modifier = modifier_rp_habsburg_three_crowns
+					has_modifier = modifier_rp_habsburg_family_pact
+					has_modifier = modifier_rp_habsburg_hofburg
+				}
+			}
+			rp_habsburg_clear_reign = yes
+		}
+		# Three crowns need Hungary
+		if = {
+			limit = {
+				has_modifier = modifier_rp_habsburg_three_crowns
+				rp_habsburg_holds_hungary = no
+			}
+			remove_modifier = modifier_rp_habsburg_three_crowns
+		}
+		if = {
+			limit = {
+				has_variable = rp_habsburg_vienna_claimed
+				rp_habsburg_on_throne = yes
+				owns_entire_state_region = STATE_AUSTRIA
+				is_at_war = no
+			}
+			remove_variable = rp_habsburg_vienna_claimed
+			trigger_event = { id = rp_habsburg.16 popup = yes }
+		}
+	}
+}

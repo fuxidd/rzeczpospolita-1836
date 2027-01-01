@@ -1,0 +1,212 @@
+﻿# Unitary Poland looks west, to the lands of the first Piasts
+je_rp_recovered_lands = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = rp_unitary_proclaimed
+		# First the homelands, then the lands of the Piasts
+		has_variable = rp_homelands_closed
+		NOT = { has_variable = rp_recovered_done }
+		NOT = { var:rp_oder_choice ?= flag:saxony }
+	}
+
+	possible = {
+		is_subject = no
+		is_revolutionary = no
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_variable = rp_recovered_opened }
+			}
+			set_variable = rp_recovered_opened
+			trigger_event = { id = rp_recovered.1 days = 30 popup = yes }
+		}
+	}
+
+	scripted_button = rp_recovered_finale_button
+	scripted_button = rp_recovered_claims_button
+	scripted_button = rp_recovered_ministry_button
+	scripted_button = rp_recovered_schools_button
+	scripted_button = rp_recovered_settlement_button
+	scripted_button = rp_recovered_census_button
+	scripted_button = rp_recovered_homelands_button
+
+	current_value = {
+		value = rp_recovered_progress
+	}
+
+	goal_add_value = {
+		value = rp_recovered_left
+	}
+
+	progressbar = yes
+
+	progress_desc = je_rp_recovered_lands_progress
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_recovered_lands_status_none
+				trigger = { rp_holds_recovered_land = no }
+			}
+			triggered_desc = {
+				desc = je_rp_recovered_lands_status_final
+				trigger = {
+					rp_recovered_lands_held >= rp_recovered_lands_goal
+					rp_recovered_homelands_held >= rp_recovered_homelands_goal
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_recovered_lands_status_ready
+				trigger = {
+					any_scope_state = { rp_state_can_become_recovered_homeland = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_recovered_lands_status_homelands
+				trigger = { rp_recovered_lands_held >= rp_recovered_lands_goal }
+			}
+			triggered_desc = {
+				desc = je_rp_recovered_lands_status_lands
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Blue: ours and a Polish homeland. Pale blue: ours, not a homeland yet. Amber: still foreign
+	map_color = {
+		if = {
+			limit = {
+				rp_state_is_recovered_land = yes
+				owner ?= { rp_is_commonwealth = yes }
+				state_region = { is_homeland = cu:polish }
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				rp_state_is_recovered_land = yes
+				owner ?= { rp_is_commonwealth = yes }
+			}
+			value = "ukraine_palest_blue"
+		}
+		else_if = {
+			limit = { rp_state_is_recovered_land = yes }
+			value = "russification_amber"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				rp_state_is_recovered_land = yes
+				owner ?= { rp_is_commonwealth = yes }
+				state_region = { is_homeland = cu:polish }
+			}
+			custom_tooltip_no_bullet = rp_recovered_map_homeland_tt
+		}
+		else_if = {
+			limit = {
+				rp_state_is_recovered_land = yes
+				owner ?= { rp_is_commonwealth = yes }
+			}
+			custom_tooltip_no_bullet = rp_recovered_map_ours_tt
+		}
+		else_if = {
+			limit = { rp_state_is_recovered_land = yes }
+			custom_tooltip_no_bullet = rp_recovered_map_foreign_tt
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_variable = rp_recovered_first }
+					rp_holds_recovered_land = yes
+				}
+				set_variable = rp_recovered_first
+				trigger_event = { id = rp_recovered.2 popup = yes }
+			}
+			rp_recovered_await_finale = yes
+		}
+		random_events = {
+			86 = 0
+			2 = rp_recovered.3
+			2 = rp_recovered.4
+			2 = rp_recovered.5
+			2 = rp_recovered.6
+			2 = rp_recovered.7
+			2 = rp_recovered.8
+			2 = rp_recovered.9
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_recovered_lands_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_recovered_lands_goal_tt
+				has_variable = rp_recovered_done
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_recovered_lands_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_rp_recovered_lands_ceded_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_recovered_lands_ceded
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_recovered_lands_ceded_tt
+				var:rp_oder_choice ?= flag:saxony
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_recovered_lands_fail_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_recovered_lands_failed
+		trigger = {
+			custom_tooltip = {
+				text = rp_nations_fail_tt
+				OR = {
+					NOT = { country_has_monarchy_law = yes }
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_recovered_lands_fail_effect_tt
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

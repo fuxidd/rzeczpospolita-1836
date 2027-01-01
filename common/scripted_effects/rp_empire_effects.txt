@@ -1,0 +1,53 @@
+﻿# Clears the stance of every court. rp_imperial_title_recognized and rp_empire_house stay on the Commonwealth
+rp_empire_clear_stances = {
+	every_country = {
+		limit = {
+			OR = {
+				has_variable = rp_empire_recognized
+				has_variable = rp_empire_opposed
+			}
+		}
+		remove_variable = rp_empire_recognized
+		remove_variable = rp_empire_opposed
+	}
+}
+
+# Remembers which outcome of the Great Election leads the country towards the empire
+rp_empire_set_house = {
+	# The election or the fall of the previous king has already settled it. The reign bonus may still wait for the
+	# answer to the election event, and the old king may still sit on the throne
+	if = {
+		limit = {
+			has_variable = rp_empire_house
+			NOT = { var:rp_empire_house ?= flag:other }
+		}
+		set_variable = { name = rp_empire_house value = var:rp_empire_house }
+	}
+	# The entry has been closed and opened again under the same king
+	else_if = {
+		limit = {
+			has_variable = rp_nations_house
+			NOT = { var:rp_nations_house ?= flag:other }
+		}
+		set_variable = { name = rp_empire_house value = var:rp_nations_house }
+	}
+	else_if = {
+		limit = { ruler ?= { has_variable = rp_habsburg_dynasty } }
+		set_variable = { name = rp_empire_house value = flag:habsburg }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_wettyn_rule }
+		set_variable = { name = rp_empire_house value = flag:wettyn }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_czartoryski_rule }
+		set_variable = { name = rp_empire_house value = flag:czartoryski }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_bonaparte_rule }
+		set_variable = { name = rp_empire_house value = flag:bonaparte }
+	}
+	else = {
+		set_variable = { name = rp_empire_house value = flag:other }
+	}
+}

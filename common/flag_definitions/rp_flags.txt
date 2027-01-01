@@ -1,0 +1,28 @@
+﻿RZC = {
+	flag_definition = {
+		coa = PLC
+		subject_canton = PLC
+		priority = 1
+	}
+	# Unitary path
+	flag_definition = {
+		coa = POL
+		subject_canton = POL
+		priority = 30
+		trigger = {
+			scope:actor ?= { has_variable = rp_unitary_proclaimed }
+		}
+	}
+}
+
+INJECT:PLC = {
+	# Unitary path
+	flag_definition = {
+		coa = POL
+		subject_canton = POL
+		priority = 30
+		trigger = {
+			scope:actor ?= { has_variable = rp_unitary_proclaimed }
+		}
+	}
+}

@@ -1,0 +1,13 @@
+﻿# Scope: country. Chance every half a year that a silenced nation with its homeland in turmoil prepares a rising
+rp_awakening_uprising_chance = {
+	value = 20
+	# The army is elsewhere
+	if = {
+		limit = { is_at_war = yes }
+		add = 20
+	}
+	if = {
+		limit = { rp_awakening_holds_nations_down = yes }
+		add = 10
+	}
+}

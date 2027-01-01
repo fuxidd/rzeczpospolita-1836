@@ -1,0 +1,28 @@
+﻿# Loaded before 01_monarchies.txt, so it takes precedence over the regular kingdoms while it is possible.
+# Lasts only until the Great Election ends. Afterwards the regular type is chosen from the laws in force.
+gov_plc_elective_monarchy = {
+	# Kept hereditary on purpose: an elective transfer of power would replace the ruler and heir when the type changes
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+
+	male_heir = "RULER_TITLE_PLC_CLAIMANT"
+	female_heir = "RULER_TITLE_PLC_CLAIMANT_FEMALE"
+
+	possible = {
+		c:PLC ?= this
+		has_law = law_type:law_monarchy
+		NOT = { has_variable = plc_election_finished }
+		is_subject = no
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}

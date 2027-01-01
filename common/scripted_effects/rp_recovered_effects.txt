@@ -1,0 +1,361 @@
+﻿# Used by je_rp_recovered_lands and events rp_recovered
+
+rp_recovered_claim = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = $STATE$ }
+			NOT = { has_claim = s:$STATE$ }
+		}
+		s:$STATE$ = { add_claim = ROOT }
+	}
+}
+
+rp_recovered_claim_all = {
+	rp_recovered_claim = { STATE = STATE_WEST_PRUSSIA }
+	rp_recovered_claim = { STATE = STATE_EAST_PRUSSIA }
+	rp_recovered_claim = { STATE = STATE_POMERANIA }
+	rp_recovered_claim = { STATE = STATE_LUBUSZ_LAND }
+	rp_recovered_claim = { STATE = STATE_LOWER_SILESIA }
+	rp_recovered_claim = { STATE = STATE_UPPER_SILESIA }
+	rp_recovered_claim = { STATE = STATE_LUSATIA }
+}
+
+# Whoever rules in Berlin hears about it
+rp_recovered_anger_berlin = {
+	if = {
+		limit = {
+			exists = c:PRU
+			NOT = { c:PRU ?= this }
+		}
+		change_relations = { country = c:PRU value = $VALUE$ }
+	}
+	if = {
+		limit = {
+			exists = c:GER
+			NOT = { c:GER ?= this }
+		}
+		change_relations = { country = c:GER value = $VALUE$ }
+	}
+}
+
+# Scope: state
+rp_recovered_radicalize_state = {
+	add_radicals_in_state = { value = large_radicals culture = cu:north_german }
+}
+
+# The Germans resist for as long as the ministry works. As in rp_nations_pressure, states on the edge are left alone
+rp_recovered_pressure = {
+	every_scope_state = {
+		limit = {
+			rp_state_is_under_recovery = yes
+			turmoil < 0.2
+		}
+		add_radicals_in_state = { value = rp_recovered_pressure_value culture = cu:north_german }
+	}
+}
+
+# The most Polish of the western lands where Poles are a minority receives settlers from the heartland
+rp_recovered_settle = {
+	ordered_scope_state = {
+		limit = { rp_state_awaits_recovery_settlers = yes }
+		order_by = rp_recovered_native_share
+		position = 0
+		check_range_bounds = no
+		save_scope_as = rp_settlement_state
+		add_modifier = {
+			name = modifier_rp_recovered_settlement
+			days = normal_modifier_time
+		}
+		rp_recovered_radicalize_state = yes
+	}
+	custom_tooltip = {
+		text = rp_recovered_settlers_arrive_tt
+		every_scope_state = {
+			limit = { rp_state_is_heartland = yes }
+			every_scope_pop = {
+				limit = {
+					culture = cu:polish
+					OR = {
+						is_pop_type = peasants
+						is_pop_type = farmers
+						is_pop_type = laborers
+					}
+				}
+				move_partial_pop = {
+					state = scope:rp_settlement_state
+					population_ratio = rp_recovered_settler_ratio
+				}
+			}
+		}
+	}
+}
+
+# Families with Polish and Silesian grandparents enter the register as Poles
+rp_recovered_hold_census = {
+	every_scope_state = {
+		limit = { rp_state_is_recovered_land = yes }
+		every_scope_pop = {
+			limit = { culture = cu:silesian }
+			change_pop_culture = {
+				target = cu:polish
+				value = rp_recovered_census_silesian
+			}
+		}
+		every_scope_pop = {
+			limit = { culture = cu:north_german }
+			change_pop_culture = {
+				target = cu:polish
+				value = rp_recovered_census_german
+			}
+		}
+	}
+}
+
+# Scope: the Commonwealth. The work of the ministry is done
+rp_recovered_finish = {
+	hidden_effect = {
+		set_variable = rp_recovered_done
+		# What has been recovered is no longer a matter for Dresden
+		if = {
+			limit = {
+				NOT = { has_variable = rp_oder_choice }
+			}
+			rp_oder_reserve_for_poland = yes
+		}
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_recovered_ministry }
+		remove_modifier = modifier_rp_recovered_ministry
+	}
+	rp_nations_support_empire = yes
+}
+
+# Run monthly by je_rp_recovered_lands. When everything is ready, the congress meets by itself after a year
+rp_recovered_await_finale = {
+	if = {
+		limit = {
+			rp_recovered_lands_held >= rp_recovered_lands_goal
+			rp_recovered_homelands_held >= rp_recovered_homelands_goal
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = rp_recovered_awaited }
+			}
+			set_variable = rp_recovered_awaited
+			set_variable = { name = rp_recovered_grace days = 365 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = rp_recovered_grace }
+				NOT = { has_variable = rp_recovered_finale_called }
+				is_at_war = no
+			}
+			set_variable = { name = rp_recovered_finale_called days = 180 }
+			trigger_event = { id = rp_recovered.10 popup = yes }
+		}
+	}
+	else_if = {
+		limit = { has_variable = rp_recovered_awaited }
+		remove_variable = rp_recovered_awaited
+	}
+}
+
+# Scope: the rebels, ROOT = the country they rise against
+rp_recovered_inherit_history = {
+	rp_crisis_inherit_flag = { NAME = rp_recovered_opened }
+	rp_crisis_inherit_flag = { NAME = rp_recovered_claimed }
+	rp_crisis_inherit_flag = { NAME = rp_recovered_first }
+	rp_crisis_inherit_flag = { NAME = rp_recovered_done }
+	rp_crisis_inherit_value = { NAME = rp_oder_choice }
+	rp_crisis_inherit_value = { NAME = rp_homelands_months_left }
+	rp_crisis_inherit_value = { NAME = rp_federation_months_left }
+}
+
+# Scope: state. Vanilla has no names for the lands created by the split of Pomerania, Brandenburg and Lower Silesia
+rp_name_new_state = {
+	if = {
+		limit = {
+			state_region = { s:$STATE$ ?= this }
+		}
+		if = {
+			limit = { rp_owner_names_in_polish = yes }
+			set_state_name = $STATE$_polish
+			set_hub_names = polish
+		}
+		else_if = {
+			limit = {
+				owner = {
+					any_primary_culture = { has_discrimination_trait = language_germanophone }
+				}
+			}
+			set_state_name = $STATE$_german
+			reset_hub_names = yes
+		}
+		else = {
+			reset_state_name = yes
+			reset_hub_names = yes
+		}
+	}
+}
+
+rp_assign_western_names = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = no_dynamic_naming }
+		}
+		rp_name_new_state = { STATE = STATE_HITHER_POMERANIA }
+		rp_name_new_state = { STATE = STATE_LUBUSZ_LAND }
+		rp_name_new_state = { STATE = STATE_LUSATIA }
+		# Vanilla knows only the French and German names of Pomerania
+		if = {
+			limit = {
+				state_region = { s:STATE_POMERANIA ?= this }
+			}
+			if = {
+				limit = { rp_owner_names_in_polish = yes }
+				set_state_name = STATE_POMERANIA_polish
+				set_hub_names = polish
+			}
+			else = {
+				STATE_POMERANIA_state_name_assign = yes
+			}
+		}
+	}
+}
+
+# Scope: state. Remembers in which language the names were given, so that the monthly check can leave them alone
+rp_remember_western_names = {
+	if = {
+		limit = { rp_owner_names_in_polish = yes }
+		set_variable = { name = rp_names_given value = flag:polish }
+	}
+	else_if = {
+		limit = { rp_owner_names_in_german = yes }
+		set_variable = { name = rp_names_given value = flag:german }
+	}
+	else = {
+		set_variable = { name = rp_names_given value = flag:other }
+	}
+}
+
+# Scope: any
+rp_check_names_in_region = {
+	s:$STATE$ ?= {
+		every_scope_state = {
+			limit = { rp_western_names_are_outdated = yes }
+			rp_assign_western_names = yes
+			rp_remember_western_names = yes
+		}
+	}
+}
+
+rp_check_western_names = {
+	rp_check_names_in_region = { STATE = STATE_POMERANIA }
+	rp_check_names_in_region = { STATE = STATE_HITHER_POMERANIA }
+	rp_check_names_in_region = { STATE = STATE_LUBUSZ_LAND }
+	rp_check_names_in_region = { STATE = STATE_LUSATIA }
+}
+
+# Dresden gives up its claim to a state region
+rp_oder_drop_wettin_claim = {
+	if = {
+		limit = {
+			c:SAX ?= { has_claim = s:$STATE$ }
+		}
+		s:$STATE$ = { remove_claim = c:SAX }
+	}
+	if = {
+		limit = {
+			c:GER ?= {
+				rp_is_wettin_crown = yes
+				has_claim = s:$STATE$
+			}
+		}
+		s:$STATE$ = { remove_claim = c:GER }
+	}
+}
+
+# ROOT = the Commonwealth. Our claim passes to scope:rp_dresden
+rp_oder_pass_claim = {
+	if = {
+		limit = { has_claim = s:$STATE$ }
+		s:$STATE$ = { remove_claim = ROOT }
+	}
+	if = {
+		limit = {
+			scope:rp_dresden ?= {
+				NOT = { owns_entire_state_region = $STATE$ }
+				NOT = { has_claim = s:$STATE$ }
+			}
+		}
+		s:$STATE$ = { add_claim = scope:rp_dresden }
+	}
+}
+
+# Scope: the Commonwealth
+rp_oder_reserve_for_poland = {
+	set_variable = { name = rp_oder_choice value = flag:poland }
+	rp_oder_drop_wettin_claim = { STATE = STATE_POMERANIA }
+	rp_oder_drop_wettin_claim = { STATE = STATE_LUBUSZ_LAND }
+	rp_oder_drop_wettin_claim = { STATE = STATE_LUSATIA }
+}
+
+# Scope: the Commonwealth. The Wettin crown returns what it already holds on the Oder
+rp_oder_give_to_poland = {
+	rp_oder_reserve_for_poland = yes
+	every_country = {
+		limit = { rp_wettin_crown_in_union = yes }
+		every_scope_state = {
+			limit = { rp_state_is_oder_land = yes }
+			set_state_owner = ROOT
+		}
+		rp_saxon_refresh_loyalty = yes
+	}
+	rp_saxon_count_regions = yes
+}
+
+# Scope: the Commonwealth. Dresden receives our part of the Oder and the ministry is closed
+rp_oder_give_to_saxony = {
+	set_variable = { name = rp_oder_choice value = flag:saxony }
+	random_country = {
+		limit = { rp_wettin_crown_in_union = yes }
+		save_scope_as = rp_dresden
+	}
+	every_scope_state = {
+		limit = { rp_state_is_oder_land = yes }
+		if = {
+			limit = { has_modifier = modifier_rp_recovered_schools }
+			remove_modifier = modifier_rp_recovered_schools
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_recovered_settlement }
+			remove_modifier = modifier_rp_recovered_settlement
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_recovered_census }
+			remove_modifier = modifier_rp_recovered_census
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_recovered_homeland }
+			remove_modifier = modifier_rp_recovered_homeland
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_contested_homeland }
+			remove_modifier = modifier_rp_contested_homeland
+		}
+		set_state_owner = scope:rp_dresden
+	}
+	rp_oder_pass_claim = { STATE = STATE_POMERANIA }
+	rp_oder_pass_claim = { STATE = STATE_LUBUSZ_LAND }
+	rp_oder_pass_claim = { STATE = STATE_LUSATIA }
+	if = {
+		limit = { has_modifier = modifier_rp_recovered_ministry }
+		remove_modifier = modifier_rp_recovered_ministry
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_recovered_teachers }
+		remove_modifier = modifier_rp_recovered_teachers
+	}
+	scope:rp_dresden ?= { rp_saxon_refresh_loyalty = yes }
+	rp_saxon_count_regions = yes
+}

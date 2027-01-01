@@ -1,0 +1,84 @@
+﻿# Used by the Bonapartist restoration in France
+
+# Royal Prussia and the Confederation of the Rhine
+rp_france_duchy_goal = 2
+# German courts needed to found the Confederation of the Rhine
+rp_france_rhine_courts = 4
+
+# Scope: the Commonwealth. 0 to 2
+rp_france_duchy_progress = {
+	value = 0
+	if = {
+		limit = { owns_entire_state_region = STATE_WEST_PRUSSIA }
+		add = 1
+	}
+	if = {
+		limit = { rp_france_rhine_stands = yes }
+		add = 1
+	}
+}
+
+rp_france_duchy_left = {
+	value = rp_france_duchy_goal
+	subtract = rp_france_duchy_progress
+}
+
+# Scope: the Commonwealth. Chance in percent that the garrison of Paris follows the Bonaparte
+rp_france_coup_chance = {
+	value = 45
+	if = {
+		limit = {
+			c:FRA ?= { government_legitimacy < 50 }
+		}
+		add = 15
+	}
+	if = {
+		limit = {
+			c:FRA ?= { government_legitimacy < 25 }
+		}
+		add = 10
+	}
+	if = {
+		limit = {
+			c:FRA ?= { government_legitimacy >= 75 }
+		}
+		add = -15
+	}
+	if = {
+		limit = {
+			c:FRA ?= {
+				any_political_movement = { is_political_movement_type = movement_bonapartist }
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_agents }
+		add = 10
+	}
+	if = {
+		limit = { has_variable = rp_france_ashes_paris }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = rp_france_coup_failed }
+		add = -10
+	}
+	# Every empire that fell makes the garrison more cautious
+	if = {
+		limit = { has_variable = rp_france_falls }
+		add = {
+			value = var:rp_france_falls
+			multiply = -10
+			min = -30
+		}
+	}
+	min = 10
+	max = 85
+}
+
+# The opposite weight for the same draw. The two weights add up to 100
+rp_france_coup_risk = {
+	value = 0
+	subtract = rp_france_coup_chance
+}

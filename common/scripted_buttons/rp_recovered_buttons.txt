@@ -1,0 +1,276 @@
+﻿### For je_rp_recovered_lands
+
+rp_recovered_finale_button = {
+	name = "rp_recovered_finale_button"
+	desc = "rp_recovered_finale_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_recovered_lands_held_tt
+			rp_recovered_lands_held >= rp_recovered_lands_goal
+		}
+		custom_tooltip = {
+			text = rp_recovered_homelands_held_tt
+			rp_recovered_homelands_held >= rp_recovered_homelands_goal
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_recovered_finale_not_called_tt
+			NOT = { has_variable = rp_recovered_finale_called }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_recovered_finale_tt
+			set_variable = { name = rp_recovered_finale_called days = 180 }
+			trigger_event = { id = rp_recovered.10 popup = yes }
+		}
+	}
+}
+
+rp_recovered_claims_button = {
+	name = "rp_recovered_claims_button"
+	desc = "rp_recovered_claims_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_recovered_claimed }
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = rp_recovered_peace_with_berlin_tt
+			NOT = {
+				c:PRU ?= { has_war_with = ROOT }
+			}
+			NOT = {
+				c:GER ?= { has_war_with = ROOT }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_recovered_claims_tt
+			rp_recovered_claim_all = yes
+		}
+		change_infamy = 10
+		rp_recovered_anger_berlin = { VALUE = -30 }
+		hidden_effect = {
+			set_variable = rp_recovered_claimed
+		}
+	}
+}
+
+rp_recovered_ministry_button = {
+	name = "rp_recovered_ministry_button"
+	desc = "rp_recovered_ministry_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_holds_recovered_land_tt
+			rp_holds_recovered_land = yes
+		}
+		bureaucracy >= 0
+		NOT = { has_modifier = modifier_rp_recovered_ministry }
+	}
+
+	selected = {
+		has_modifier = modifier_rp_recovered_ministry
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_recovered_ministry
+			days = long_modifier_time
+		}
+	}
+}
+
+rp_recovered_schools_button = {
+	name = "rp_recovered_schools_button"
+	desc = "rp_recovered_schools_button_desc"
+
+	cooldown = { days = 3650 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_holds_recovered_land_tt
+			rp_holds_recovered_land = yes
+		}
+		NOT = { has_law_or_variant = law_type:law_no_schools }
+		bureaucracy >= 0
+	}
+
+	selected = {
+		has_modifier = modifier_rp_recovered_teachers
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_recovered_teachers
+			days = long_modifier_time
+		}
+		every_scope_state = {
+			limit = { rp_state_is_recovered_land = yes }
+			add_modifier = {
+				name = modifier_rp_recovered_schools
+				days = long_modifier_time
+			}
+			rp_recovered_radicalize_state = yes
+		}
+		custom_tooltip = rp_recovered_schools_pressure_tt
+	}
+}
+
+rp_recovered_settlement_button = {
+	name = "rp_recovered_settlement_button"
+	desc = "rp_recovered_settlement_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = rp_recovered_settlement_possible_tt
+			any_scope_state = { rp_state_awaits_recovery_settlers = yes }
+			any_scope_state = { rp_state_is_heartland = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_settlement_costs
+			days = very_short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		rp_recovered_settle = yes
+	}
+}
+
+rp_recovered_census_button = {
+	name = "rp_recovered_census_button"
+	desc = "rp_recovered_census_button_desc"
+
+	cooldown = { days = 3650 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_holds_recovered_land_tt
+			rp_holds_recovered_land = yes
+		}
+		bureaucracy >= 0
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_recovered_census_tt
+			rp_recovered_hold_census = yes
+		}
+		every_scope_state = {
+			limit = { rp_state_is_recovered_land = yes }
+			add_modifier = {
+				name = modifier_rp_recovered_census
+				days = normal_modifier_time
+			}
+		}
+		custom_tooltip = rp_recovered_census_pressure_tt
+	}
+}
+
+rp_recovered_homelands_button = {
+	name = "rp_recovered_homelands_button"
+	desc = "rp_recovered_homelands_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_recovered_homelands_possible_tt
+			any_scope_state = { rp_state_can_become_recovered_homeland = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = {
+				any_scope_state = {
+					rp_state_can_become_recovered_homeland = yes
+					rp_recovered_native_share >= rp_homeland_polish_share
+				}
+			}
+			add = 80
+		}
+	}
+
+	effect = {
+		every_scope_state = {
+			limit = { rp_state_can_become_recovered_homeland = yes }
+			if = {
+				limit = { rp_recovered_native_share >= rp_homeland_polish_share }
+				add_modifier = {
+					name = modifier_rp_recovered_homeland
+					days = long_modifier_time
+				}
+				rp_recovered_radicalize_state = yes
+			}
+			else = {
+				add_modifier = {
+					name = modifier_rp_contested_homeland
+					days = long_modifier_time
+				}
+				rp_nations_radicalize_contested_homeland = yes
+			}
+			add_loyalists_in_state = { value = medium_radicals culture = cu:polish }
+			state_region = { add_homeland = cu:polish }
+		}
+	}
+}

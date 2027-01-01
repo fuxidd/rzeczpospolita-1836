@@ -1,0 +1,22 @@
+﻿# Used by je_rp_lambert_league
+
+# Members needed to proclaim the League of Nations, the Commonwealth not included
+rp_lambert_league_goal = 4
+
+rp_lambert_members = {
+	value = 0
+	every_country = {
+		limit = { has_variable = rp_lambert_member }
+		add = 1
+	}
+}
+
+rp_lambert_progress = {
+	value = rp_lambert_members
+	max = rp_lambert_league_goal
+}
+
+rp_lambert_left = {
+	value = rp_lambert_league_goal
+	subtract = rp_lambert_progress
+}

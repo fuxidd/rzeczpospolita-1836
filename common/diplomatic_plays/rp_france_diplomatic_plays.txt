@@ -1,0 +1,56 @@
+﻿# Started only by events rp_france
+dp_rp_france_restoration = {
+	war_goal = rp_france_restore_bonaparte
+
+	requires_interest_marker = no
+
+	texture = "gfx/interface/icons/war_goals/regime_change.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		aggressive_diplomatic_plays_permitted = yes
+		NOT = { is_subject_of = scope:target_country }
+		scope:target_country = {
+			NOT = { is_subject_of = root }
+		}
+	}
+
+	ai_acceptance_max = 10
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}
+
+dp_rp_france_coalition = {
+	war_goal = rp_france_break_union
+
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+
+	texture = "gfx/interface/icons/war_goals/liberate_subject.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {
+		NOT = { is_subject_of = scope:target_country }
+		scope:target_country = {
+			NOT = { is_subject_of = root }
+		}
+	}
+
+	ai_acceptance_max = 25
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}

@@ -1,0 +1,105 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_saxony_macros.txt
+namespace = rp_saxony_debug
+
+# First circle goes to Saxony
+rp_saxony_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		exists = c:SAX
+	}
+
+	immediate = {
+		rp_saxon_debug_take = { STATE = STATE_SAXONY }
+		rp_saxon_debug_take = { STATE = STATE_HESSE }
+	}
+}
+
+# Second circle goes to Saxony
+rp_saxony_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		exists = c:SAX
+	}
+
+	immediate = {
+		rp_saxon_debug_take = { STATE = STATE_HANNOVER }
+		rp_saxon_debug_take = { STATE = STATE_BRUNSWICK }
+		rp_saxon_debug_take = { STATE = STATE_MECKLENBURG }
+		rp_saxon_debug_take = { STATE = STATE_ELBE }
+	}
+}
+
+# Third circle goes to Saxony
+rp_saxony_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		exists = c:SAX
+	}
+
+	immediate = {
+		rp_saxon_debug_take = { STATE = STATE_FRANCONIA }
+		rp_saxon_debug_take = { STATE = STATE_BAVARIA }
+		rp_saxon_debug_take = { STATE = STATE_WURTTEMBERG }
+		rp_saxon_debug_take = { STATE = STATE_BADEN }
+	}
+}
+
+# Lands of Prussia and the Danish duchies goes to Saxony
+rp_saxony_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		exists = c:SAX
+	}
+
+	immediate = {
+		rp_saxon_debug_take = { STATE = STATE_ANHALT }
+		rp_saxon_debug_take = { STATE = STATE_WESTPHALIA }
+		rp_saxon_debug_take = { STATE = STATE_RUHR }
+		rp_saxon_debug_take = { STATE = STATE_NORTH_RHINE }
+		rp_saxon_debug_take = { STATE = STATE_RHINELAND }
+		rp_saxon_debug_take = { STATE = STATE_SCHLESWIG_HOLSTEIN }
+	}
+}
+
+# Skips the wait for nationalism
+rp_saxony_debug.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		add_technology_researched = nationalism
+	}
+}
+
+# Bohemia and Moravia go to the Commonwealth
+rp_saxony_debug.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		s:STATE_BOHEMIA = {
+			every_scope_state = {
+				limit = {
+					NOT = { owner = ROOT }
+				}
+				set_state_owner = ROOT
+			}
+		}
+		s:STATE_MORAVIA = {
+			every_scope_state = {
+				limit = {
+					NOT = { owner = ROOT }
+				}
+				set_state_owner = ROOT
+			}
+		}
+	}
+}

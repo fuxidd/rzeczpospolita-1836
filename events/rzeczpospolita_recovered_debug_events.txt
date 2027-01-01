@@ -1,0 +1,104 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_recovered_macros.txt
+namespace = rp_recovered_debug
+
+# Unitary Poland at once, with the homelands commission already closed
+rp_recovered_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_variable = rp_nations_path }
+			}
+			rp_nations_choose_unitary = yes
+		}
+		if = {
+			limit = {
+				var:rp_nations_path ?= flag:unitary
+				NOT = { has_variable = rp_unitary_proclaimed }
+			}
+			if = {
+				limit = {
+					NOT = { has_technology_researched = nationalism }
+				}
+				add_technology_researched = nationalism
+			}
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_rp_unitary_poland }
+				}
+				add_journal_entry = { type = je_rp_unitary_poland }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = rp_homelands_closed }
+			}
+			set_variable = rp_homelands_closed
+		}
+		trigger_event = { id = rp_unitary.1 popup = yes }
+	}
+}
+
+# All the western lands go to the Commonwealth and are incorporated
+rp_recovered_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		rp_france_debug_take = { STATE = STATE_WEST_PRUSSIA }
+		rp_france_debug_take = { STATE = STATE_EAST_PRUSSIA }
+		rp_france_debug_take = { STATE = STATE_POMERANIA }
+		rp_france_debug_take = { STATE = STATE_LUBUSZ_LAND }
+		rp_france_debug_take = { STATE = STATE_LOWER_SILESIA }
+		rp_france_debug_take = { STATE = STATE_UPPER_SILESIA }
+		rp_france_debug_take = { STATE = STATE_LUSATIA }
+		every_scope_state = {
+			limit = {
+				rp_state_is_recovered_land = yes
+				is_incorporated = no
+			}
+			set_state_type = incorporated
+		}
+	}
+}
+
+# Three quarters of the Germans in the western lands become Polish
+rp_recovered_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		every_scope_state = {
+			limit = { rp_state_is_recovered_land = yes }
+			every_scope_pop = {
+				limit = { culture = cu:north_german }
+				change_pop_culture = {
+					target = cu:polish
+					value = 0.75
+				}
+			}
+		}
+	}
+}
+
+# The finale
+rp_recovered_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		trigger_event = { id = rp_recovered.10 popup = yes }
+	}
+}
+
+# Whose is the Oder? Needs the union with Saxony and both journal entries
+rp_recovered_debug.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		trigger_event = { id = rp_recovered.11 popup = yes }
+	}
+}

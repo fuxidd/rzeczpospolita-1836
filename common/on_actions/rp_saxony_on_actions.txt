@@ -1,0 +1,55 @@
+﻿on_monthly_pulse_country = {
+	on_actions = {
+		rp_saxon_crown_upkeep
+		rp_saxon_commonwealth_upkeep
+		rp_saxon_bohemian_question
+	}
+}
+
+# Root = Saxony, or the Germany it has become
+rp_saxon_crown_upkeep = {
+	trigger = {
+		rp_is_wettin_crown = yes
+		OR = {
+			rp_wettin_crown_in_union = yes
+			has_modifier = modifier_rp_saxon_lands
+		}
+	}
+	effect = {
+		rp_saxon_refresh_loyalty = yes
+	}
+}
+
+# Root = the Commonwealth. The glory of two crowns ends together with the union, however it ended
+rp_saxon_commonwealth_upkeep = {
+	trigger = {
+		has_modifier = modifier_rp_saxon_two_crowns
+		rp_has_wettin_union = no
+	}
+	effect = {
+		remove_modifier = modifier_rp_saxon_two_crowns
+	}
+}
+
+# Root = the Commonwealth. Bohemia and Moravia are in our hands, before or after the unification of Germany
+rp_saxon_bohemian_question = {
+	trigger = {
+		rp_has_wettin_union = yes
+		is_subject = no
+		is_at_war = no
+		country_has_monarchy_law = yes
+		rp_habsburg_holds_bohemia = yes
+		NOR = {
+			has_variable = rp_saxon_bohemia_settled
+			has_variable = rp_saxon_bohemia_pending
+		}
+		NOT = {
+			c:BOH ?= { is_subject_type = subject_type_personal_union }
+		}
+	}
+	effect = {
+		# Keeps the event from being sent again while it waits for an answer
+		set_variable = { name = rp_saxon_bohemia_pending days = 180 }
+		trigger_event = { id = rp_saxony.13 popup = yes }
+	}
+}

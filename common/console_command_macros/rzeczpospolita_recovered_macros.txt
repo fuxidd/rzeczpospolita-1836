@@ -1,0 +1,40 @@
+﻿# Testing only. Available in the console when the game runs in debug mode. Pause the game first.
+plc_west_start = {
+	args = 0
+	commands = {
+		"event rp_recovered_debug.1 PLC"
+	}
+	description = "Recovered Lands: proclaim unitary Poland"
+}
+
+plc_west_take = {
+	args = 0
+	commands = {
+		"event rp_recovered_debug.2 PLC"
+	}
+	description = "Recovered Lands: take and incorporate all the western lands"
+}
+
+plc_west_poles = {
+	args = 0
+	commands = {
+		"event rp_recovered_debug.3 PLC"
+	}
+	description = "Recovered Lands: three quarters of the Germans in the western lands become Polish"
+}
+
+plc_west_finale = {
+	args = 0
+	commands = {
+		"event rp_recovered_debug.4 PLC"
+	}
+	description = "Recovered Lands: the congress in Gniezno"
+}
+
+plc_west_oder = {
+	args = 0
+	commands = {
+		"event rp_recovered_debug.5 PLC"
+	}
+	description = "Recovered Lands: whose is the Oder, needs a Wettin king and both journal entries"
+}

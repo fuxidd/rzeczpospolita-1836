@@ -1,0 +1,47 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_election_macros.txt
+namespace = plc_election_debug
+
+# Wettin support +25
+plc_election_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_plc_great_election }
+			je:je_plc_great_election = {
+				add_progress = { value = 25 name = wettyn_progress_bar }
+			}
+		}
+	}
+}
+
+# Czartoryski support +25
+plc_election_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_plc_great_election }
+			je:je_plc_great_election = {
+				add_progress = { value = 25 name = czartoryski_progress_bar }
+			}
+		}
+	}
+}
+
+# Bonaparte support +25
+plc_election_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_plc_great_election }
+			je:je_plc_great_election = {
+				add_progress = { value = 25 name = bonaparte_progress_bar }
+			}
+		}
+	}
+}

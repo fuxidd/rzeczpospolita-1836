@@ -1,0 +1,21 @@
+﻿REPLACE:PLC = {
+	color = { 219 31 62 }
+
+	country_type = recognized
+
+	tier = kingdom
+
+	cultures = { polish lithuanian }
+	religion = catholic
+	capital = STATE_GREATER_POLAND
+}
+
+# Cesarstwo Rzeczypospolitej
+RZC = {
+	color = { 160 16 48 }
+	country_type = recognized
+	tier = empire
+	cultures = { polish lithuanian }
+	religion = catholic
+	capital = STATE_GREATER_POLAND
+}

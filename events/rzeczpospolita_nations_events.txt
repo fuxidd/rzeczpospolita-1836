@@ -1,0 +1,144 @@
+﻿# Events of je_rp_question_of_nations
+namespace = rp_nations
+
+# The court raises the question of the nations
+rp_nations.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_nations.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_nations.1.d_habsburg
+				trigger = { var:rp_nations_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = rp_nations.1.d_wettyn
+				trigger = { var:rp_nations_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = rp_nations.1.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_nations.1.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_nations.1.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_nations.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_question_of_nations
+		NOT = { has_variable = rp_nations_path }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_nations.1.a
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_multicultural }
+		}
+		rp_nations_choose_unitary = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 60
+			}
+		}
+	}
+
+	option = {
+		name = rp_nations.1.b
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_ethnostate }
+			rp_king_forces_unitary = no
+		}
+		rp_nations_choose_federation = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 60
+			}
+		}
+	}
+
+	option = {
+		name = rp_nations.1.c
+		default_option = yes
+		custom_tooltip = rp_nations_decide_later_tt
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# Bonaparte signs the decree without waiting for the Sejm
+rp_nations.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_nations.2.t
+	desc = rp_nations.2.d
+	flavor = rp_nations.2.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_question_of_nations
+		NOT = { has_variable = rp_nations_path }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_nations.2.a
+		default_option = yes
+		rp_nations_choose_unitary = yes
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_nations.2.b
+		rp_nations_choose_unitary = yes
+		add_modifier = {
+			name = modifier_rp_old_statutes_kept
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:lithuanian }
+		ai_chance = {
+			base = 30
+		}
+	}
+}

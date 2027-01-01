@@ -1,0 +1,77 @@
+﻿# 19 stanow, wymagane 75% (15)
+RZC = {
+	states = {
+		STATE_COURLAND
+		STATE_LITHUANIA
+		STATE_VILNIUS
+		STATE_BREST
+		STATE_VOLHYNIA
+		STATE_EAST_GALICIA
+		STATE_WEST_GALICIA
+		STATE_LESSER_POLAND
+		STATE_MAZOVIA
+		STATE_GREATER_POLAND
+		STATE_POSEN
+		STATE_EAST_PRUSSIA
+		STATE_WEST_PRUSSIA
+		STATE_LOWER_SILESIA
+		STATE_UPPER_SILESIA
+		STATE_KIEV
+		STATE_MINSK
+		STATE_VITEBSK
+		STATE_MOGILEV
+	}
+
+	required_states_fraction = 0.75
+
+	potential = {
+		c:PLC ?= this
+	}
+
+	possible = {
+		is_subject = no
+		# Granted by je_rp_road_to_empire
+		custom_tooltip = {
+			text = rp_imperial_title_recognized_tt
+			has_variable = rp_imperial_title_recognized
+		}
+		custom_tooltip = {
+			text = rp_two_of_four_tt
+			OR = {
+				AND = {
+					owns_entire_state_region = STATE_WEST_PRUSSIA
+					owns_entire_state_region = STATE_UPPER_SILESIA
+				}
+				AND = {
+					owns_entire_state_region = STATE_WEST_PRUSSIA
+					owns_entire_state_region = STATE_MINSK
+				}
+				AND = {
+					owns_entire_state_region = STATE_WEST_PRUSSIA
+					owns_entire_state_region = STATE_KIEV
+				}
+				AND = {
+					owns_entire_state_region = STATE_UPPER_SILESIA
+					owns_entire_state_region = STATE_MINSK
+				}
+				AND = {
+					owns_entire_state_region = STATE_UPPER_SILESIA
+					owns_entire_state_region = STATE_KIEV
+				}
+				AND = {
+					owns_entire_state_region = STATE_MINSK
+					owns_entire_state_region = STATE_KIEV
+				}
+			}
+		}
+		custom_tooltip = {
+			text = rp_prussia_not_great_power_tt
+			OR = {
+				exists = c:GER
+				NOT = { c:PRU ?= { country_rank >= rank_value:great_power } }
+			}
+		}
+	}
+
+	ai_will_do = { always = yes }
+}

@@ -1,0 +1,406 @@
+﻿### For je_rp_question_of_nations
+
+rp_choose_unitary_button = {
+	name = "rp_choose_unitary_button"
+	desc = "rp_choose_unitary_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_nations_path }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_not_multicultural_or_decree_tt
+			OR = {
+				rp_king_forces_unitary = yes
+				NOT = { has_law_or_variant = law_type:law_multicultural }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 2
+		if = {
+			limit = { rp_king_favours_unitary = yes }
+			add = 30
+		}
+		else_if = {
+			limit = { rp_king_favours_federation = yes }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		rp_nations_choose_unitary = yes
+	}
+}
+
+rp_choose_federation_button = {
+	name = "rp_choose_federation_button"
+	desc = "rp_choose_federation_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_nations_path }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_not_ethnostate_tt
+			NOT = { has_law_or_variant = law_type:law_ethnostate }
+		}
+		custom_tooltip = {
+			text = rp_king_allows_federation_tt
+			rp_king_forces_unitary = no
+		}
+	}
+
+	ai_chance = {
+		value = 2
+		if = {
+			limit = { rp_king_favours_federation = yes }
+			add = 30
+		}
+		else_if = {
+			limit = { rp_king_favours_unitary = yes }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		rp_nations_choose_federation = yes
+	}
+}
+
+### For je_rp_unitary_poland and je_rp_polish_homelands
+
+rp_polish_schools_button = {
+	name = "rp_polish_schools_button"
+	desc = "rp_polish_schools_button_desc"
+
+	cooldown = { days = 3650 }
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = rp_unification_needs_nationalism_tt
+			OR = {
+				has_variable = rp_unitary_proclaimed
+				has_technology_researched = nationalism
+			}
+		}
+		NOT = { has_law_or_variant = law_type:law_no_schools }
+		bureaucracy >= 0
+	}
+
+	selected = {
+		has_modifier = modifier_rp_polish_schools
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_polish_schools
+			days = long_modifier_time
+		}
+		rp_nations_radicalize_minorities_small = yes
+		custom_tooltip = rp_polish_schools_pressure_tt
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_gain_5_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = 5 name = rp_unification_progress_bar }
+				}
+			}
+		}
+	}
+}
+
+rp_settlement_button = {
+	name = "rp_settlement_button"
+	desc = "rp_settlement_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = rp_unification_needs_nationalism_tt
+			OR = {
+				has_variable = rp_unitary_proclaimed
+				has_technology_researched = nationalism
+			}
+		}
+		in_default = no
+		custom_tooltip = {
+			text = rp_settlement_possible_tt
+			any_scope_state = { rp_state_needs_settlers = yes }
+			any_scope_state = { rp_state_is_heartland = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_settlement_costs
+			days = very_short_modifier_time
+			multiplier = money_amount_multiplier_medium
+		}
+		rp_nations_settle_borderlands = yes
+	}
+}
+
+rp_add_homelands_button = {
+	name = "rp_add_homelands_button"
+	desc = "rp_add_homelands_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = rp_add_homelands_possible_tt
+			any_scope_state = { rp_state_can_become_homeland = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = {
+				any_scope_state = { rp_state_can_become_undisputed_homeland = yes }
+			}
+			add = 80
+		}
+	}
+
+	effect = {
+		rp_homelands_declare = { WHICH = rp_state_can_become_homeland }
+	}
+}
+
+rp_close_homelands_button = {
+	name = "rp_close_homelands_button"
+	desc = "rp_close_homelands_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_homelands_closed }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_homeland_added_tt
+			OR = {
+				has_variable = rp_homeland_added
+				AND = {
+					has_variable = rp_homelands_months_left
+					var:rp_homelands_months_left <= rp_homelands_last_term
+				}
+			}
+		}
+		custom_tooltip = {
+			text = rp_no_contested_homelands_tt
+			NOT = {
+				any_scope_state = { rp_state_is_contested_homeland = yes }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 5
+	}
+
+	effect = {
+		custom_tooltip = rp_close_homelands_tt
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_rp_recovered_lands }
+				NOT = { has_variable = rp_recovered_done }
+				NOT = { var:rp_oder_choice ?= flag:saxony }
+			}
+			custom_tooltip = rp_close_homelands_recovered_tt
+		}
+		set_variable = rp_homelands_closed
+	}
+}
+
+### For je_rp_federation
+
+rp_ruthenian_privileges_button = {
+	name = "rp_ruthenian_privileges_button"
+	desc = "rp_ruthenian_privileges_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_accord_ruthenian }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_holds_ruthenia_tt
+			rp_holds_ruthenia = yes
+		}
+		custom_tooltip = {
+			text = rp_privileges_once_tt
+			NOT = { has_variable = rp_privileges_ruthenian }
+		}
+		bureaucracy >= 0
+	}
+
+	selected = {
+		has_variable = rp_privileges_ruthenian
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		set_variable = rp_privileges_ruthenian
+		add_modifier = {
+			name = modifier_rp_ruthenian_privileges
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:ukrainian }
+		add_loyalists = { value = small_radicals culture = cu:byelorussian }
+		custom_tooltip = {
+			text = rp_ruthenian_gain_10_tt
+			je:je_rp_federation ?= {
+				add_progress = { value = 10 name = rp_ruthenian_accord_progress_bar }
+			}
+		}
+	}
+}
+
+rp_latvian_privileges_button = {
+	name = "rp_latvian_privileges_button"
+	desc = "rp_latvian_privileges_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_accord_latvian }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_holds_latvia_tt
+			rp_holds_latvia = yes
+		}
+		custom_tooltip = {
+			text = rp_privileges_once_tt
+			NOT = { has_variable = rp_privileges_latvian }
+		}
+		bureaucracy >= 0
+	}
+
+	selected = {
+		has_variable = rp_privileges_latvian
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		set_variable = rp_privileges_latvian
+		add_modifier = {
+			name = modifier_rp_latvian_privileges
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:latvian }
+		custom_tooltip = {
+			text = rp_latvian_gain_10_tt
+			je:je_rp_federation ?= {
+				add_progress = { value = 10 name = rp_latvian_accord_progress_bar }
+			}
+		}
+	}
+}
+
+rp_silesian_privileges_button = {
+	name = "rp_silesian_privileges_button"
+	desc = "rp_silesian_privileges_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_accord_silesian }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_holds_silesia_tt
+			rp_holds_silesia = yes
+		}
+		custom_tooltip = {
+			text = rp_privileges_once_tt
+			NOT = { has_variable = rp_privileges_silesian }
+		}
+		bureaucracy >= 0
+	}
+
+	selected = {
+		has_variable = rp_privileges_silesian
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		set_variable = rp_privileges_silesian
+		add_modifier = {
+			name = modifier_rp_silesian_privileges
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:silesian }
+		custom_tooltip = {
+			text = rp_silesian_gain_10_tt
+			je:je_rp_federation ?= {
+				add_progress = { value = 10 name = rp_silesian_accord_progress_bar }
+			}
+		}
+	}
+}
+
+rp_close_federation_button = {
+	name = "rp_close_federation_button"
+	desc = "rp_close_federation_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_federation_closed }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_accord_ruthenian_tt
+			has_variable = rp_accord_ruthenian
+		}
+	}
+
+	# The AI ends the talks only when nobody else is left to talk to
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					has_variable = rp_accord_latvian
+					rp_holds_latvia = no
+				}
+				OR = {
+					has_variable = rp_accord_silesian
+					rp_holds_silesia = no
+				}
+			}
+			add = 5
+		}
+	}
+
+	effect = {
+		custom_tooltip = rp_close_federation_tt
+		set_variable = rp_federation_closed
+	}
+}

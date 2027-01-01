@@ -1,0 +1,28 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_crisis_macros.txt
+namespace = rp_crisis_debug
+
+# Opens the crisis
+rp_crisis_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = rp_crisis_over }
+			remove_variable = rp_crisis_over
+		}
+		set_variable = rp_crisis_republicans_backed
+	}
+}
+
+# Crisis +25
+rp_crisis_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		je:je_rp_crisis_monarchy ?= {
+			add_progress = { value = 25 name = rp_crisis_progress_bar }
+		}
+	}
+}

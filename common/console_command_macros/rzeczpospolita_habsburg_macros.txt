@@ -1,0 +1,48 @@
+﻿# Testing only. Available in the console when the game runs in debug mode. Pause the game first.
+plc_habsburg_council = {
+	args = 0
+	commands = {
+		"event rp_habsburg.1 PLC"
+	}
+	description = "The Third Crown: open the family council at once"
+}
+
+plc_habsburg_trust = {
+	args = 0
+	commands = {
+		"event rp_habsburg_debug.1 PLC"
+	}
+	description = "The Third Crown: full trust of Vienna"
+}
+
+plc_habsburg_support = {
+	args = 0
+	commands = {
+		"event rp_habsburg_debug.2 PLC"
+	}
+	description = "The Third Crown: full support in Bohemia and Hungary"
+}
+
+plc_habsburg_prague = {
+	args = 0
+	commands = {
+		"event rp_habsburg_debug.3 PLC"
+	}
+	description = "The Third Crown: take Bohemia and Moravia"
+}
+
+plc_habsburg_buda = {
+	args = 0
+	commands = {
+		"event rp_habsburg_debug.4 PLC"
+	}
+	description = "The Third Crown: Hungary becomes independent and friendly"
+}
+
+plc_habsburg_vienna = {
+	args = 0
+	commands = {
+		"event rp_habsburg_debug.5 PLC"
+	}
+	description = "The Third Crown: take the hereditary lands of Austria"
+}

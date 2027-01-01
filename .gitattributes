@@ -1,0 +1,4 @@
+# Paradox script is byte-sensitive (UTF-8 with BOM): never convert encoding or line endings.
+* -text
+*.dds binary
+*.png binary

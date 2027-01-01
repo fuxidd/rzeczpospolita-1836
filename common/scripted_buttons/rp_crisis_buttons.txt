@@ -1,0 +1,184 @@
+﻿### For je_rp_crisis_monarchy and je_rp_crisis_insurrection
+
+rp_crisis_sejm_button = {
+	name = "rp_crisis_sejm_button"
+	desc = "rp_crisis_sejm_button_desc"
+
+	cooldown = { days = 1095 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		is_at_war = no
+		NOT = { has_modifier = modifier_rp_crisis_state_of_emergency }
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_crisis_loss_12_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -12 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_extraordinary_sejm
+			days = 730
+		}
+	}
+}
+
+rp_crisis_privileges_button = {
+	name = "rp_crisis_privileges_button"
+	desc = "rp_crisis_privileges_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = {
+		rp_crisis_magnates_lead = yes
+	}
+
+	possible = {
+		NOT = { has_modifier = modifier_rp_crisis_magnates_humbled }
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_crisis_loss_15_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -15 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_privileges
+			days = normal_modifier_time
+		}
+	}
+}
+
+rp_crisis_emergency_button = {
+	name = "rp_crisis_emergency_button"
+	desc = "rp_crisis_emergency_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		NOT = { has_modifier = modifier_rp_crisis_extraordinary_sejm }
+	}
+
+	ai_chance = {
+		value = 20
+	}
+
+	effect = {
+		if = {
+			limit = { has_journal_entry = je_rp_crisis_monarchy }
+			custom_tooltip = {
+				text = rp_crisis_loss_15_tt
+				je:je_rp_crisis_monarchy ?= {
+					add_progress = { value = -15 name = rp_crisis_progress_bar }
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_state_of_emergency
+			days = 730
+		}
+		add_radicals = {
+			value = small_radicals
+		}
+	}
+}
+
+rp_crisis_republicans_button = {
+	name = "rp_crisis_republicans_button"
+	desc = "rp_crisis_republicans_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		NOT = { has_modifier = modifier_rp_crisis_state_of_emergency }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_crisis_gain_15_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = 15 name = rp_crisis_progress_bar }
+			}
+		}
+		custom_tooltip = {
+			text = rp_crisis_republicans_lead_tt
+			set_variable = rp_crisis_republicans_backed
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = { is_political_movement_type = movement_radical }
+				}
+			}
+			create_political_movement = { type = movement_radical }
+		}
+	}
+}
+
+rp_crisis_yield_button = {
+	name = "rp_crisis_yield_button"
+	desc = "rp_crisis_yield_button_desc"
+
+	cooldown = { days = 365 }
+
+	visible = {
+		has_variable = rp_crisis_revolt
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_crisis_not_yet_war_tt
+			NOT = {
+				any_enemy_in_war = { is_revolutionary = yes }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+
+		custom_tooltip = {
+			text = rp_crisis_yield_tt
+			if = {
+				limit = { var:rp_crisis_revolt ?= flag:rokosz }
+				rp_crisis_close_insurrection = yes
+				trigger_event = { id = rp_crisis.21 popup = yes }
+			}
+			else = {
+				rp_crisis_close_insurrection = yes
+				trigger_event = { id = rp_crisis.30 popup = yes }
+			}
+		}
+	}
+}

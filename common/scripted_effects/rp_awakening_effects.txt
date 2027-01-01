@@ -1,0 +1,578 @@
+﻿# Used by je_rp_awakening
+
+# Scope: country. Parameter: CULTURE. Nations that rule the country have no separatist movement of their own
+rp_awakening_strengthen_movement = {
+	if = {
+		limit = {
+			NOT = { country_has_primary_culture = cu:$CULTURE$ }
+			any_scope_state = {
+				state_region = { is_homeland = cu:$CULTURE$ }
+				culture_percent_state = {
+					target = cu:$CULTURE$
+					value >= 0.2
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_political_movement = {
+						is_political_movement_type = movement_cultural_minority
+						culture = cu:$CULTURE$
+					}
+				}
+			}
+			create_political_movement = {
+				type = movement_cultural_minority
+				culture = cu:$CULTURE$
+			}
+		}
+		random_political_movement = {
+			limit = {
+				is_political_movement_type = movement_cultural_minority
+				culture = cu:$CULTURE$
+			}
+			add_modifier = {
+				name = modifier_rp_awakening_underground
+				days = long_modifier_time
+			}
+		}
+	}
+}
+
+# Scope: country. Parameter: CULTURE
+rp_awakening_start_national_awakening = {
+	if = {
+		limit = {
+			cu:$CULTURE$ = {
+				culture_has_national_awakening = no
+				culture_national_awakening_occurred = no
+			}
+		}
+		start_national_awakening = {
+			culture = cu:$CULTURE$
+			months = 120
+		}
+	}
+}
+
+# The two policies exclude each other
+rp_awakening_adopt_societies = {
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_surveillance }
+		remove_modifier = modifier_rp_awakening_surveillance
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_societies
+		days = long_modifier_time
+	}
+}
+
+rp_awakening_adopt_surveillance = {
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_societies }
+		remove_modifier = modifier_rp_awakening_societies
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_surveillance
+		days = long_modifier_time
+	}
+}
+
+# A satisfied nation gets in the way of the unitary state, a quiet one makes it look closer than it is
+rp_awakening_unification_gain = {
+	if = {
+		limit = { has_journal_entry = je_rp_unitary_poland }
+		custom_tooltip = {
+			text = rp_unification_gain_3_tt
+			je:je_rp_unitary_poland = {
+				add_progress = { value = 3 name = rp_unification_progress_bar }
+			}
+		}
+	}
+}
+
+rp_awakening_unification_loss = {
+	if = {
+		limit = { has_journal_entry = je_rp_unitary_poland }
+		custom_tooltip = {
+			text = rp_unification_loss_5_tt
+			je:je_rp_unitary_poland = {
+				add_progress = { value = -5 name = rp_unification_progress_bar }
+			}
+		}
+	}
+}
+
+# Lithuanian demands
+rp_awakening_lithuanian_grant = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_granted_tt
+		set_variable = rp_awakening_lithuanian_granted
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_lithuanian_refused }
+		remove_modifier = modifier_rp_awakening_lithuanian_refused
+	}
+	add_modifier = { name = modifier_rp_awakening_lithuanian_rights }
+	add_loyalists = { value = large_radicals culture = cu:lithuanian }
+	rp_awakening_unification_loss = yes
+}
+
+rp_awakening_lithuanian_commission = {
+	remove_variable = rp_awakening_vote
+	set_variable = rp_awakening_lithuanian_commission
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_loss_40_tt
+		je:je_rp_awakening ?= {
+			add_progress = { value = -40 name = rp_awakening_lithuanian_progress_bar }
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_commission
+		days = normal_modifier_time
+	}
+	add_radicals = { value = medium_radicals culture = cu:lithuanian }
+}
+
+rp_awakening_lithuanian_refuse = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_refused_tt
+		set_variable = rp_awakening_lithuanian_refused
+	}
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_loss_50_tt
+		je:je_rp_awakening ?= {
+			add_progress = { value = -50 name = rp_awakening_lithuanian_progress_bar }
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_lithuanian_refused
+		days = long_modifier_time
+	}
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_state_defiance_tt
+		set_variable = rp_awakening_lithuanian_refusal_felt
+		rp_awakening_refresh_states = yes
+	}
+	add_radicals = { value = large_radicals culture = cu:lithuanian }
+	rp_awakening_strengthen_movement = { CULTURE = lithuanian }
+	rp_awakening_lithuanian_leader = yes
+}
+
+rp_awakening_lithuanian_suppress = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_suppressed_tt
+		set_variable = rp_awakening_lithuanian_suppressed
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_lithuanian_refused }
+		remove_modifier = modifier_rp_awakening_lithuanian_refused
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_lithuanian_silenced
+		days = very_long_modifier_time
+	}
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_state_silenced_tt
+		rp_awakening_refresh_states = yes
+	}
+	custom_tooltip = rp_awakening_uprising_risk_tt
+	add_radicals = { value = very_large_radicals culture = cu:lithuanian }
+	rp_awakening_strengthen_movement = { CULTURE = lithuanian }
+	rp_awakening_start_national_awakening = { CULTURE = lithuanian }
+}
+
+# The leader of the movement appears after the first refusal
+rp_awakening_lithuanian_leader = {
+	if = {
+		limit = {
+			game_date >= 1848.1.1
+			game_date < 1887.9.26
+			NOT = { is_template_used = rp_mikalojus_akelaitis }
+		}
+		create_character = { template = rp_mikalojus_akelaitis }
+	}
+}
+
+# Ruthenian demands
+rp_awakening_ruthenian_grant = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_granted_tt
+		set_variable = rp_awakening_ruthenian_granted
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_ruthenian_refused }
+		remove_modifier = modifier_rp_awakening_ruthenian_refused
+	}
+	add_modifier = { name = modifier_rp_awakening_ruthenian_rights }
+	add_loyalists = { value = large_radicals culture = cu:ukrainian }
+	add_loyalists = { value = large_radicals culture = cu:byelorussian }
+	if = {
+		limit = {
+			has_journal_entry = je_rp_federation
+			NOT = { has_variable = rp_accord_ruthenian }
+		}
+		custom_tooltip = {
+			text = rp_awakening_ruthenian_accord_gain_tt
+			je:je_rp_federation = {
+				add_progress = { value = 20 name = rp_ruthenian_accord_progress_bar }
+			}
+		}
+	}
+	rp_awakening_unification_loss = yes
+}
+
+rp_awakening_ruthenian_commission = {
+	remove_variable = rp_awakening_vote
+	set_variable = rp_awakening_ruthenian_commission
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_loss_40_tt
+		je:je_rp_awakening ?= {
+			add_progress = { value = -40 name = rp_awakening_ruthenian_progress_bar }
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_commission
+		days = normal_modifier_time
+	}
+	add_radicals = { value = medium_radicals culture = cu:ukrainian }
+	add_radicals = { value = medium_radicals culture = cu:byelorussian }
+}
+
+rp_awakening_ruthenian_refuse = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_refused_tt
+		set_variable = rp_awakening_ruthenian_refused
+	}
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_loss_50_tt
+		je:je_rp_awakening ?= {
+			add_progress = { value = -50 name = rp_awakening_ruthenian_progress_bar }
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_ruthenian_refused
+		days = long_modifier_time
+	}
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_state_defiance_tt
+		set_variable = rp_awakening_ruthenian_refusal_felt
+		rp_awakening_refresh_states = yes
+	}
+	add_radicals = { value = large_radicals culture = cu:ukrainian }
+	rp_awakening_strengthen_movement = { CULTURE = ukrainian }
+	add_radicals = { value = large_radicals culture = cu:byelorussian }
+	rp_awakening_strengthen_movement = { CULTURE = byelorussian }
+	rp_awakening_ruthenian_leader = yes
+}
+
+rp_awakening_ruthenian_suppress = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_suppressed_tt
+		set_variable = rp_awakening_ruthenian_suppressed
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_ruthenian_refused }
+		remove_modifier = modifier_rp_awakening_ruthenian_refused
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_ruthenian_silenced
+		days = very_long_modifier_time
+	}
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_state_silenced_tt
+		rp_awakening_refresh_states = yes
+	}
+	custom_tooltip = rp_awakening_uprising_risk_tt
+	add_radicals = { value = very_large_radicals culture = cu:ukrainian }
+	rp_awakening_strengthen_movement = { CULTURE = ukrainian }
+	rp_awakening_start_national_awakening = { CULTURE = ukrainian }
+	add_radicals = { value = very_large_radicals culture = cu:byelorussian }
+	rp_awakening_strengthen_movement = { CULTURE = byelorussian }
+	rp_awakening_start_national_awakening = { CULTURE = byelorussian }
+}
+
+# The leader of the movement appears after the first refusal
+rp_awakening_ruthenian_leader = {
+	if = {
+		limit = {
+			game_date >= 1836.1.1
+			game_date < 1888.5.13
+			NOT = { is_template_used = rp_yakiv_holovatsky }
+		}
+		create_character = { template = rp_yakiv_holovatsky }
+	}
+}
+
+# Latvian demands
+rp_awakening_latvian_grant = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_latvian_granted_tt
+		set_variable = rp_awakening_latvian_granted
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_latvian_refused }
+		remove_modifier = modifier_rp_awakening_latvian_refused
+	}
+	add_modifier = { name = modifier_rp_awakening_latvian_rights }
+	add_loyalists = { value = large_radicals culture = cu:latvian }
+	if = {
+		limit = {
+			has_journal_entry = je_rp_federation
+			NOT = { has_variable = rp_accord_latvian }
+		}
+		custom_tooltip = {
+			text = rp_awakening_latvian_accord_gain_tt
+			je:je_rp_federation = {
+				add_progress = { value = 20 name = rp_latvian_accord_progress_bar }
+			}
+		}
+	}
+	rp_awakening_unification_loss = yes
+}
+
+rp_awakening_latvian_commission = {
+	remove_variable = rp_awakening_vote
+	set_variable = rp_awakening_latvian_commission
+	custom_tooltip = {
+		text = rp_awakening_latvian_loss_40_tt
+		je:je_rp_awakening ?= {
+			add_progress = { value = -40 name = rp_awakening_latvian_progress_bar }
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_commission
+		days = normal_modifier_time
+	}
+	add_radicals = { value = medium_radicals culture = cu:latvian }
+}
+
+rp_awakening_latvian_refuse = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_latvian_refused_tt
+		set_variable = rp_awakening_latvian_refused
+	}
+	custom_tooltip = {
+		text = rp_awakening_latvian_loss_50_tt
+		je:je_rp_awakening ?= {
+			add_progress = { value = -50 name = rp_awakening_latvian_progress_bar }
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_latvian_refused
+		days = long_modifier_time
+	}
+	custom_tooltip = {
+		text = rp_awakening_latvian_state_defiance_tt
+		set_variable = rp_awakening_latvian_refusal_felt
+		rp_awakening_refresh_states = yes
+	}
+	add_radicals = { value = large_radicals culture = cu:latvian }
+	rp_awakening_strengthen_movement = { CULTURE = latvian }
+	rp_awakening_latvian_leader = yes
+}
+
+rp_awakening_latvian_suppress = {
+	remove_variable = rp_awakening_vote
+	custom_tooltip = {
+		text = rp_awakening_latvian_suppressed_tt
+		set_variable = rp_awakening_latvian_suppressed
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_latvian_refused }
+		remove_modifier = modifier_rp_awakening_latvian_refused
+	}
+	add_modifier = {
+		name = modifier_rp_awakening_latvian_silenced
+		days = very_long_modifier_time
+	}
+	custom_tooltip = {
+		text = rp_awakening_latvian_state_silenced_tt
+		rp_awakening_refresh_states = yes
+	}
+	custom_tooltip = rp_awakening_uprising_risk_tt
+	add_radicals = { value = very_large_radicals culture = cu:latvian }
+	rp_awakening_strengthen_movement = { CULTURE = latvian }
+	rp_awakening_start_national_awakening = { CULTURE = latvian }
+}
+
+# The leader of the movement appears after the first refusal
+rp_awakening_latvian_leader = {
+	if = {
+		limit = {
+			game_date >= 1844.1.1
+			game_date < 1891.12.7
+			NOT = { is_template_used = rp_krisjanis_valdemars }
+		}
+		create_character = { template = rp_krisjanis_valdemars }
+	}
+}
+
+# Scope: country. The homelands feel the refusal or the silence for as long as the country modifier lasts. Run monthly, so
+# that states gained or lost later follow too
+rp_awakening_refresh_states = {
+	every_scope_state = {
+		if = {
+			limit = { rp_awakening_state_is_silenced = yes }
+			if = {
+				limit = { has_modifier = modifier_rp_awakening_state_defiance }
+				remove_modifier = modifier_rp_awakening_state_defiance
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = modifier_rp_awakening_state_silenced }
+				}
+				add_modifier = {
+					name = modifier_rp_awakening_state_silenced
+					days = normal_modifier_time
+				}
+			}
+		}
+		else_if = {
+			limit = { rp_awakening_state_is_defiant = yes }
+			if = {
+				limit = { has_modifier = modifier_rp_awakening_state_silenced }
+				remove_modifier = modifier_rp_awakening_state_silenced
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = modifier_rp_awakening_state_defiance }
+				}
+				add_modifier = {
+					name = modifier_rp_awakening_state_defiance
+					days = normal_modifier_time
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { has_modifier = modifier_rp_awakening_state_silenced }
+				remove_modifier = modifier_rp_awakening_state_silenced
+			}
+			if = {
+				limit = { has_modifier = modifier_rp_awakening_state_defiance }
+				remove_modifier = modifier_rp_awakening_state_defiance
+			}
+		}
+	}
+}
+
+# Scope: country. Parameter: CULTURE. The movement gets three years to turn into a secession
+rp_awakening_raise_culture = {
+	if = {
+		limit = {
+			NOT = { country_has_primary_culture = cu:$CULTURE$ }
+		}
+		rp_awakening_strengthen_movement = { CULTURE = $CULTURE$ }
+		every_political_movement = {
+			limit = {
+				is_political_movement_type = movement_cultural_minority
+				culture = cu:$CULTURE$
+			}
+			add_modifier = {
+				name = modifier_rp_awakening_insurrection
+				days = 1095
+			}
+		}
+		every_scope_state = {
+			limit = {
+				state_region = { is_homeland = cu:$CULTURE$ }
+			}
+			add_radicals_in_state = { value = large_radicals culture = cu:$CULTURE$ }
+		}
+	}
+}
+
+# The Lithuanian homelands on the brink
+rp_awakening_lithuanian_concede = {
+	hidden_effect = {
+		set_variable = rp_awakening_vote
+		remove_variable = rp_awakening_lithuanian_suppressed
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_lithuanian_silenced }
+		remove_modifier = modifier_rp_awakening_lithuanian_silenced
+	}
+	rp_awakening_lithuanian_grant = yes
+	add_modifier = {
+		name = modifier_rp_awakening_late_concession
+		days = long_modifier_time
+	}
+	hidden_effect = { rp_awakening_refresh_states = yes }
+}
+
+rp_awakening_lithuanian_rise = {
+	custom_tooltip = {
+		text = rp_awakening_lithuanian_rise_tt
+		# No second rising of the same nation for ten years
+		set_variable = { name = rp_awakening_lithuanian_quiet days = 3650 }
+		set_variable = { name = rp_awakening_uprising days = 1095 }
+		rp_awakening_raise_culture = { CULTURE = lithuanian }
+	}
+}
+
+# The Ruthenian homelands on the brink
+rp_awakening_ruthenian_concede = {
+	hidden_effect = {
+		set_variable = rp_awakening_vote
+		remove_variable = rp_awakening_ruthenian_suppressed
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_ruthenian_silenced }
+		remove_modifier = modifier_rp_awakening_ruthenian_silenced
+	}
+	rp_awakening_ruthenian_grant = yes
+	add_modifier = {
+		name = modifier_rp_awakening_late_concession
+		days = long_modifier_time
+	}
+	hidden_effect = { rp_awakening_refresh_states = yes }
+}
+
+rp_awakening_ruthenian_rise = {
+	custom_tooltip = {
+		text = rp_awakening_ruthenian_rise_tt
+		# No second rising of the same nation for ten years
+		set_variable = { name = rp_awakening_ruthenian_quiet days = 3650 }
+		set_variable = { name = rp_awakening_uprising days = 1095 }
+		rp_awakening_raise_culture = { CULTURE = ukrainian }
+		rp_awakening_raise_culture = { CULTURE = byelorussian }
+	}
+}
+
+# The Latvian homelands on the brink
+rp_awakening_latvian_concede = {
+	hidden_effect = {
+		set_variable = rp_awakening_vote
+		remove_variable = rp_awakening_latvian_suppressed
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_awakening_latvian_silenced }
+		remove_modifier = modifier_rp_awakening_latvian_silenced
+	}
+	rp_awakening_latvian_grant = yes
+	add_modifier = {
+		name = modifier_rp_awakening_late_concession
+		days = long_modifier_time
+	}
+	hidden_effect = { rp_awakening_refresh_states = yes }
+}
+
+rp_awakening_latvian_rise = {
+	custom_tooltip = {
+		text = rp_awakening_latvian_rise_tt
+		# No second rising of the same nation for ten years
+		set_variable = { name = rp_awakening_latvian_quiet days = 3650 }
+		set_variable = { name = rp_awakening_uprising days = 1095 }
+		rp_awakening_raise_culture = { CULTURE = latvian }
+	}
+}

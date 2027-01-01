@@ -1,0 +1,503 @@
+﻿# Remembers which outcome of the Great Election shapes the court's view on the nations of the Commonwealth
+rp_nations_set_house = {
+	# The election or the fall of the previous king has already settled it. The reign bonus may still wait for the
+	# answer to the election event, and the old king may still sit on the throne
+	if = {
+		limit = {
+			has_variable = rp_nations_house
+			NOT = { var:rp_nations_house ?= flag:other }
+		}
+		set_variable = { name = rp_nations_house value = var:rp_nations_house }
+	}
+	else_if = {
+		limit = { ruler ?= { has_variable = rp_habsburg_dynasty } }
+		set_variable = { name = rp_nations_house value = flag:habsburg }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_wettyn_rule }
+		set_variable = { name = rp_nations_house value = flag:wettyn }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_czartoryski_rule }
+		set_variable = { name = rp_nations_house value = flag:czartoryski }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_bonaparte_rule }
+		set_variable = { name = rp_nations_house value = flag:bonaparte }
+	}
+	else = {
+		set_variable = { name = rp_nations_house value = flag:other }
+	}
+}
+
+rp_nations_choose_unitary = {
+	set_variable = { name = rp_nations_path value = flag:unitary }
+	# je_rp_unitary_poland opens by itself once nationalism has been researched
+	if = {
+		limit = {
+			NOT = { has_technology_researched = nationalism }
+		}
+		custom_tooltip = rp_unification_waits_tt
+	}
+	if = {
+		limit = { rp_king_favours_unitary = yes }
+		add_modifier = {
+			name = modifier_rp_crown_supports_course
+			days = long_modifier_time
+		}
+	}
+	else_if = {
+		limit = { rp_king_favours_federation = yes }
+		add_modifier = {
+			name = modifier_rp_crown_resists_course
+			days = long_modifier_time
+		}
+	}
+}
+
+rp_nations_choose_federation = {
+	set_variable = { name = rp_nations_path value = flag:federation }
+	add_journal_entry = { type = je_rp_federation }
+	if = {
+		limit = { rp_king_favours_federation = yes }
+		add_modifier = {
+			name = modifier_rp_crown_supports_course
+			days = long_modifier_time
+		}
+	}
+	else_if = {
+		limit = { rp_king_favours_unitary = yes }
+		add_modifier = {
+			name = modifier_rp_crown_resists_course
+			days = long_modifier_time
+		}
+	}
+}
+
+# Primary cultures follow the chosen path. Run monthly, because the formation of the empire resets them
+rp_nations_sync_cultures = {
+	if = {
+		limit = {
+			has_variable = rp_unitary_proclaimed
+			any_primary_culture = {
+				NOT = { this = cu:polish }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:polish }
+			}
+			add_primary_culture = cu:polish
+		}
+		every_primary_culture = {
+			limit = {
+				NOT = { this = cu:polish }
+			}
+			save_temporary_scope_as = rp_culture_to_remove
+			ROOT = { remove_primary_culture = scope:rp_culture_to_remove }
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rp_accord_ruthenian
+			NOT = { country_has_primary_culture = cu:ukrainian }
+		}
+		add_primary_culture = cu:ukrainian
+	}
+	if = {
+		limit = {
+			has_variable = rp_accord_ruthenian
+			NOT = { country_has_primary_culture = cu:byelorussian }
+		}
+		add_primary_culture = cu:byelorussian
+	}
+	if = {
+		limit = {
+			has_variable = rp_accord_latvian
+			NOT = { country_has_primary_culture = cu:latvian }
+		}
+		add_primary_culture = cu:latvian
+	}
+	if = {
+		limit = {
+			has_variable = rp_accord_silesian
+			NOT = { country_has_primary_culture = cu:silesian }
+		}
+		add_primary_culture = cu:silesian
+	}
+}
+
+# The most Polish of the mixed states receives settlers from the mostly Polish ones
+rp_nations_settle_borderlands = {
+	ordered_scope_state = {
+		limit = { rp_state_needs_settlers = yes }
+		order_by = "culture_percent_state(cu:polish)"
+		position = 0
+		check_range_bounds = no
+		save_scope_as = rp_settlement_state
+		add_modifier = {
+			name = modifier_rp_borderland_settlement
+			days = normal_modifier_time
+		}
+		rp_nations_radicalize_state = yes
+	}
+	custom_tooltip = {
+		text = rp_settlers_arrive_tt
+		every_scope_state = {
+			limit = { rp_state_is_heartland = yes }
+			every_scope_pop = {
+				limit = {
+					culture = cu:polish
+					OR = {
+						is_pop_type = peasants
+						is_pop_type = farmers
+						is_pop_type = laborers
+					}
+				}
+				move_partial_pop = {
+					state = scope:rp_settlement_state
+					population_ratio = rp_settler_ratio
+				}
+			}
+		}
+	}
+}
+
+# Scope: state
+rp_nations_radicalize_state = {
+	add_radicals_in_state = { value = large_radicals culture = cu:lithuanian }
+	add_radicals_in_state = { value = large_radicals culture = cu:ukrainian }
+	add_radicals_in_state = { value = large_radicals culture = cu:byelorussian }
+	add_radicals_in_state = { value = large_radicals culture = cu:latvian }
+}
+
+# The proclamation without compromise
+rp_nations_radicalize_minorities_large = {
+	add_radicals = { value = huge_radicals culture = cu:lithuanian }
+	add_radicals = { value = very_large_radicals culture = cu:ukrainian }
+	add_radicals = { value = very_large_radicals culture = cu:byelorussian }
+	add_radicals = { value = very_large_radicals culture = cu:latvian }
+}
+
+# The gradual proclamation
+rp_nations_radicalize_minorities_medium = {
+	add_radicals = { value = very_large_radicals culture = cu:lithuanian }
+	add_radicals = { value = large_radicals culture = cu:ukrainian }
+	add_radicals = { value = large_radicals culture = cu:byelorussian }
+	add_radicals = { value = large_radicals culture = cu:latvian }
+}
+
+# The commission convenes, Polish becomes the only language of schools and offices
+rp_nations_radicalize_minorities_small = {
+	add_radicals = { value = large_radicals culture = cu:lithuanian }
+	add_radicals = { value = medium_radicals culture = cu:ukrainian }
+	add_radicals = { value = medium_radicals culture = cu:byelorussian }
+	add_radicals = { value = medium_radicals culture = cu:latvian }
+}
+
+# After the proclamation minorities assimilate in their homelands too, but over generations. A nation in turmoil holds on
+# to its language, and above 25% nothing changes any more
+rp_nations_polonise_states = {
+	every_scope_state = {
+		limit = { rp_state_is_minority_homeland = yes }
+		if = {
+			limit = { turmoil >= 0.25 }
+			if = {
+				limit = { has_modifier = modifier_rp_polonisation_calm }
+				remove_modifier = modifier_rp_polonisation_calm
+			}
+			if = {
+				limit = { has_modifier = modifier_rp_polonisation_resisted }
+				remove_modifier = modifier_rp_polonisation_resisted
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = modifier_rp_polonisation_halted }
+				}
+				add_modifier = {
+					name = modifier_rp_polonisation_halted
+					days = normal_modifier_time
+				}
+			}
+		}
+		else_if = {
+			limit = { turmoil >= 0.1 }
+			if = {
+				limit = { has_modifier = modifier_rp_polonisation_calm }
+				remove_modifier = modifier_rp_polonisation_calm
+			}
+			if = {
+				limit = { has_modifier = modifier_rp_polonisation_halted }
+				remove_modifier = modifier_rp_polonisation_halted
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = modifier_rp_polonisation_resisted }
+				}
+				add_modifier = {
+					name = modifier_rp_polonisation_resisted
+					days = normal_modifier_time
+				}
+			}
+		}
+		else_if = {
+			limit = { always = yes }
+			if = {
+				limit = { has_modifier = modifier_rp_polonisation_resisted }
+				remove_modifier = modifier_rp_polonisation_resisted
+			}
+			if = {
+				limit = { has_modifier = modifier_rp_polonisation_halted }
+				remove_modifier = modifier_rp_polonisation_halted
+			}
+			if = {
+				limit = {
+					NOT = { has_modifier = modifier_rp_polonisation_calm }
+				}
+				add_modifier = {
+					name = modifier_rp_polonisation_calm
+					days = normal_modifier_time
+				}
+			}
+		}
+	}
+}
+
+# Resistance lasts as long as the polonisation does. States already on the edge are left to the political movements,
+# so this pressure alone never closes the way to a new homeland. A nation whose demands have been granted stays calm
+rp_nations_pressure = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				turmoil < 0.2
+				AND = {
+					turmoil < 0.35
+					owner ?= { rp_unification_under_way = yes }
+				}
+			}
+		}
+		if = {
+			limit = {
+				owner ?= {
+					NOT = { has_variable = rp_awakening_lithuanian_granted }
+				}
+			}
+			add_radicals_in_state = { value = rp_nations_pressure_value culture = cu:lithuanian }
+		}
+		if = {
+			limit = {
+				owner ?= {
+					NOT = { has_variable = rp_awakening_ruthenian_granted }
+				}
+			}
+			add_radicals_in_state = { value = rp_nations_pressure_value culture = cu:ukrainian }
+			add_radicals_in_state = { value = rp_nations_pressure_value culture = cu:byelorussian }
+		}
+		if = {
+			limit = {
+				owner ?= {
+					NOT = { has_variable = rp_awakening_latvian_granted }
+				}
+			}
+			add_radicals_in_state = { value = rp_nations_pressure_value culture = cu:latvian }
+		}
+	}
+}
+
+# A settled national question strengthens the claim to the imperial title
+rp_nations_support_empire = {
+	if = {
+		limit = {
+			has_journal_entry = je_rp_road_to_empire
+			NOT = { has_variable = rp_imperial_title_recognized }
+		}
+		custom_tooltip = {
+			text = rp_empire_gain_10_tt
+			je:je_rp_road_to_empire = {
+				add_progress = { value = 10 name = rp_imperial_title_progress_bar }
+			}
+		}
+	}
+}
+
+# ROOT = the Commonwealth. Campaigns in which the court was read before the election event had been answered
+rp_nations_correct_house = {
+	if = {
+		limit = { has_modifier = modifier_plc_wettyn_rule }
+		rp_crisis_set_house = { HOUSE = wettyn }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_czartoryski_rule }
+		rp_crisis_set_house = { HOUSE = czartoryski }
+	}
+	else_if = {
+		limit = { has_modifier = modifier_plc_bonaparte_rule }
+		rp_crisis_set_house = { HOUSE = bonaparte }
+	}
+	# The crown takes the side it should have taken when the course was chosen
+	if = {
+		limit = { has_modifier = modifier_rp_crown_supports_course }
+		remove_modifier = modifier_rp_crown_supports_course
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_crown_resists_course }
+		remove_modifier = modifier_rp_crown_resists_course
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					var:rp_nations_path ?= flag:unitary
+					rp_king_favours_unitary = yes
+				}
+				AND = {
+					var:rp_nations_path ?= flag:federation
+					rp_king_favours_federation = yes
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crown_supports_course
+			days = long_modifier_time
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = {
+					var:rp_nations_path ?= flag:unitary
+					rp_king_favours_federation = yes
+				}
+				AND = {
+					var:rp_nations_path ?= flag:federation
+					rp_king_favours_unitary = yes
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crown_resists_course
+			days = long_modifier_time
+		}
+	}
+	# A Bonaparte should have signed the decree already
+	if = {
+		limit = {
+			rp_king_forces_unitary = yes
+			has_journal_entry = je_rp_question_of_nations
+			NOT = { has_variable = rp_nations_path }
+		}
+		trigger_event = { id = rp_nations.2 popup = yes }
+	}
+}
+
+# Scope: state. A homeland declared over the heads of the local majority
+rp_nations_radicalize_contested_homeland = {
+	add_radicals_in_state = { value = huge_radicals culture = cu:lithuanian }
+	add_radicals_in_state = { value = huge_radicals culture = cu:ukrainian }
+	add_radicals_in_state = { value = huge_radicals culture = cu:byelorussian }
+	add_radicals_in_state = { value = huge_radicals culture = cu:latvian }
+	add_radicals_in_state = { value = huge_radicals culture = cu:north_german }
+}
+
+# States that meet the conditions become Polish homelands. $WHICH$ is a state trigger
+rp_homelands_declare = {
+	set_variable = rp_homeland_added
+	every_scope_state = {
+		limit = { $WHICH$ = yes }
+		if = {
+			limit = {
+				culture_percent_state = {
+					target = cu:polish
+					value >= rp_homeland_polish_share
+				}
+			}
+			add_modifier = {
+				name = modifier_rp_new_homeland
+				days = long_modifier_time
+			}
+			rp_nations_radicalize_state = yes
+		}
+		else = {
+			add_modifier = {
+				name = modifier_rp_contested_homeland
+				days = long_modifier_time
+			}
+			rp_nations_radicalize_contested_homeland = yes
+		}
+		add_loyalists_in_state = { value = medium_radicals culture = cu:polish }
+		state_region = { add_homeland = cu:polish }
+	}
+}
+
+# Run monthly by je_rp_polish_homelands. The commission closes by itself and declares the states with a Polish majority.
+# Those where Poles are a minority are left to the player
+rp_homelands_commission_month = {
+	if = {
+		limit = {
+			NOT = { has_variable = rp_homelands_months_left }
+		}
+		set_variable = { name = rp_homelands_months_left value = rp_homelands_term }
+	}
+	else = {
+		change_variable = { name = rp_homelands_months_left subtract = 1 }
+	}
+	if = {
+		limit = {
+			rp_homelands_are_settled = yes
+			rp_homelands_nothing_left = yes
+		}
+		set_variable = { name = rp_homelands_months_left value = 0 }
+	}
+	else_if = {
+		limit = {
+			has_variable = rp_homeland_added
+			rp_homelands_are_settled = yes
+			var:rp_homelands_months_left > rp_homelands_last_term
+		}
+		set_variable = { name = rp_homelands_months_left value = rp_homelands_last_term }
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = rp_homelands_closed }
+			var:rp_homelands_months_left <= 0
+		}
+		if = {
+			limit = {
+				any_scope_state = { rp_state_can_become_undisputed_homeland = yes }
+			}
+			rp_homelands_declare = { WHICH = rp_state_can_become_undisputed_homeland }
+		}
+		set_variable = rp_homelands_closed
+	}
+}
+
+# Run monthly by je_rp_federation. The union sejm closes by itself, but never before the Ruthenian accord or during a vote
+rp_federation_sejm_month = {
+	if = {
+		limit = { has_variable = rp_accord_ruthenian }
+		if = {
+			limit = {
+				NOT = { has_variable = rp_federation_months_left }
+			}
+			set_variable = { name = rp_federation_months_left value = rp_federation_term }
+		}
+		else = {
+			change_variable = { name = rp_federation_months_left subtract = 1 }
+		}
+		if = {
+			limit = {
+				rp_federation_nation_waits = no
+				var:rp_federation_months_left > rp_federation_last_term
+			}
+			set_variable = { name = rp_federation_months_left value = rp_federation_last_term }
+		}
+		if = {
+			limit = {
+				var:rp_federation_months_left <= 0
+				NOT = { has_variable = rp_nations_vote }
+				NOT = { has_variable = rp_federation_closed }
+			}
+			set_variable = rp_federation_closed
+		}
+	}
+}

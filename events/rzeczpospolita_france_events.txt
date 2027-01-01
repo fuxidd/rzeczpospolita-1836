@@ -1,0 +1,1977 @@
+﻿# Events of je_rp_france_eagle and je_rp_france_new_duchy
+namespace = rp_france
+
+# The emigres come to Warsaw
+rp_france.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.1.t
+	desc = rp_france.1.d
+	flavor = rp_france.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_france.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -15 }
+		}
+		custom_tooltip = rp_france_opens_tt
+		ai_chance = {
+			base = 80
+		}
+	}
+
+	option = {
+		name = rp_france.1.b
+		custom_tooltip = {
+			text = rp_france_closes_tt
+			set_variable = rp_france_closed
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 30 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 10 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = 10 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# The King of the French protests
+rp_france.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.2.t
+	desc = rp_france.2.d
+	flavor = rp_france.2.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_french_ruler
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+		exists = c:FRA
+	}
+
+	immediate = {
+		c:FRA ?= {
+			ruler ?= { save_scope_as = rp_french_ruler }
+		}
+	}
+
+	option = {
+		name = rp_france.2.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -40 }
+		}
+		add_modifier = {
+			name = modifier_rp_france_spies_expelled
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_france.2.b
+		custom_tooltip = {
+			text = rp_france_lose_10_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -10 name = rp_france_support_bar }
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 10 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 5 }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# A French plot in Warsaw
+rp_france.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.3.t
+	desc = rp_france.3.d
+	flavor = rp_france.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitators_sneaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 2920 }
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+		has_variable = rp_france_protested
+		exists = c:FRA
+	}
+
+	option = {
+		name = rp_france.3.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 365
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = modifier_rp_france_spies_expelled
+			days = normal_modifier_time
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -15 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_france.3.b
+		add_modifier = {
+			name = modifier_rp_france_plot
+			days = 1095
+		}
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_france.3.c
+		add_modifier = {
+			name = modifier_rp_france_network_exposed
+			days = 730
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# London and Vienna guard the balance of power
+rp_france.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.4.t
+	desc = rp_france.4.d
+	flavor = rp_france.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	option = {
+		name = rp_france.4.a
+		default_option = yes
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = -25 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = -25 }
+		}
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_warned
+			days = 1825
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_france.4.b
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 10 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = 10 }
+		}
+		custom_tooltip = {
+			text = rp_france_lose_10_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -10 name = rp_france_support_bar }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Root = Great Britain, scope:rp_france_asker = the Commonwealth. The ashes of the Emperor
+rp_france.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.5.t
+	desc = rp_france.5.d
+	flavor = rp_france.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = { has_global_variable = fra_return_of_napoleon_ashes }
+	}
+
+	option = {
+		name = rp_france.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_ashes_granted_tt
+			scope:rp_france_asker ?= {
+				trigger_event = { id = rp_france.6 days = 30 popup = yes }
+			}
+		}
+		scope:rp_france_asker ?= {
+			change_relations = { country = ROOT value = 10 }
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					scope:rp_france_asker ?= { relations:root >= relations_threshold:cordial }
+				}
+				add = 30
+			}
+			modifier = {
+				trigger = {
+					scope:rp_france_asker ?= { relations:root < relations_threshold:poor }
+				}
+				add = -30
+			}
+		}
+	}
+
+	option = {
+		name = rp_france.5.b
+		custom_tooltip = {
+			text = rp_france_ashes_refused_tt
+			scope:rp_france_asker ?= {
+				trigger_event = { id = rp_france.7 days = 30 popup = yes }
+			}
+		}
+		scope:rp_france_asker ?= {
+			change_relations = { country = ROOT value = -10 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The coffin sails from Saint Helena
+rp_france.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.6.t
+	desc = rp_france.6.d
+	flavor = rp_france.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = { has_global_variable = fra_return_of_napoleon_ashes }
+	}
+
+	option = {
+		name = rp_france.6.a
+		default_option = yes
+		trigger = { exists = c:FRA }
+		custom_tooltip = {
+			text = rp_france_ashes_settled_tt
+			set_global_variable = fra_return_of_napoleon_ashes
+			set_variable = rp_france_ashes_paris
+		}
+		custom_tooltip = {
+			text = rp_france_gain_15_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 15 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_ashes_in_paris
+			days = 3650
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_france.6.b
+		custom_tooltip = {
+			text = rp_france_ashes_settled_tt
+			set_global_variable = fra_return_of_napoleon_ashes
+			set_variable = rp_france_ashes_warsaw
+		}
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_ashes_in_warsaw
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -20 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# London refuses
+rp_france.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.7.t
+	desc = rp_france.7.d
+	flavor = rp_france.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_france.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = -10 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_france.7.b
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 5 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Newspapers under a false bottom
+rp_france.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.8.t
+	desc = rp_france.8.d
+	flavor = rp_france.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 2920 }
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	option = {
+		name = rp_france.8.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_gain_8_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 8 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 365
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_france.8.b
+		custom_tooltip = {
+			text = rp_france_gain_3_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 3 name = rp_france_support_bar }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The veterans
+rp_france.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.9.t
+	desc = rp_france.9.d
+	flavor = rp_france.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	option = {
+		name = rp_france.9.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_france_veterans
+			days = 1825
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 365
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_france.9.b
+		custom_tooltip = {
+			text = rp_france_gain_8_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 8 name = rp_france_support_bar }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The hour of the eagle: three roads to Paris
+rp_france.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.10.t
+	desc = rp_france.10.d
+	flavor = rp_france.10.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+		rp_france_can_act = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+		set_variable = { name = rp_france_choosing days = 180 }
+	}
+
+	# A few officers and one garrison
+	option = {
+		name = rp_france.10.a
+		default_option = yes
+		trigger = {
+			rp_france_ai_leaves_players_alone = yes
+			rp_france_support_holds = yes
+		}
+		if = {
+			limit = { rp_france_coup_chance >= 65 }
+			custom_tooltip = rp_france_coup_chance_high_tt
+		}
+		else_if = {
+			limit = { rp_france_coup_chance >= 45 }
+			custom_tooltip = rp_france_coup_chance_even_tt
+		}
+		else = {
+			custom_tooltip = rp_france_coup_chance_low_tt
+		}
+		custom_tooltip = {
+			text = rp_france_coup_tt
+			set_variable = { name = rp_france_moving days = 180 }
+			random_list = {
+				1 = {
+					modifier = {
+						add = rp_france_coup_chance
+					}
+					set_variable = { name = rp_france_path value = flag:coup }
+					set_variable = { name = rp_france_victory_pending days = 365 }
+					trigger_event = { id = rp_france.20 days = 30 popup = yes }
+				}
+				99 = {
+					modifier = {
+						add = rp_france_coup_risk
+					}
+					trigger_event = { id = rp_france.12 days = 30 popup = yes }
+				}
+			}
+		}
+		hidden_effect = { remove_variable = rp_france_choosing }
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	# The barricades
+	option = {
+		name = rp_france.10.b
+		trigger = {
+			rp_france_ai_leaves_players_alone = yes
+			rp_france_support_holds = yes
+		}
+		custom_tooltip = {
+			text = rp_france_revolution_tt
+			rp_france_start_revolution = yes
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 1095
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -30 }
+		}
+		hidden_effect = { remove_variable = rp_france_choosing }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	# Open war
+	option = {
+		name = rp_france.10.c
+		trigger = {
+			rp_france_ai_leaves_players_alone = yes
+			rp_france_support_holds = yes
+			c:FRA ?= {
+				NOT = { has_truce_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = rp_france_war_tt
+			set_variable = rp_france_war
+			create_diplomatic_play = {
+				name = rp_france_restoration_war
+				type = dp_rp_france_restoration
+				target_country = c:FRA
+			}
+		}
+		hidden_effect = { remove_variable = rp_france_choosing }
+		ai_chance = {
+			base = 5
+		}
+	}
+
+	option = {
+		name = rp_france.10.g
+		custom_tooltip = rp_france_wait_tt
+		hidden_effect = { remove_variable = rp_france_choosing }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The coup fails
+rp_france.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.12.t
+	desc = rp_france.12.d
+	flavor = rp_france.12.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_france_bonaparte_reigns = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+		set_variable = rp_france_coup_failed
+		# Until the king answers, see rp_france_regroup, nobody offers him the next attempt too early
+		if = {
+			limit = { has_variable = rp_france_moving }
+			remove_variable = rp_france_moving
+		}
+		set_variable = { name = rp_france_reckoning days = 180 }
+	}
+
+	option = {
+		name = rp_france.12.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_lose_40_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -40 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_boulogne
+			days = 1825
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -60 }
+		}
+		change_infamy = 10
+		custom_tooltip = {
+			text = rp_france_sejm_restless_tt
+			trigger_event = { id = rp_france.16 days = 120 popup = yes }
+		}
+		hidden_effect = { rp_france_regroup = yes }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_france.12.b
+		custom_tooltip = {
+			text = rp_france_lose_60_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -60 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_disowned
+			days = 1825
+		}
+		add_modifier = {
+			name = modifier_rp_france_network_exposed
+			days = 1095
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -30 }
+		}
+		change_infamy = 5
+		hidden_effect = { rp_france_regroup = yes }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The barricades of Paris
+rp_france.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.13.t
+	desc = rp_france.13.d
+	flavor = rp_france.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_france_revolution
+		exists = c:FRA
+	}
+
+	option = {
+		name = rp_france.13.a
+		default_option = yes
+		trigger = {
+			is_at_war = no
+			is_subject = no
+			c:FRA ?= {
+				NOT = { has_truce_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = rp_france_join_rising_tt
+			save_scope_as = rp_france_backer
+			random_diplomatic_play = {
+				limit = {
+					is_diplomatic_play_type = dp_revolution
+					target ?= { c:FRA ?= this }
+				}
+				add_initiator_backers = { scope:rp_france_backer }
+			}
+		}
+		change_infamy = 5
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_france.13.b
+		custom_tooltip = rp_france_volunteers_tt
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+# The rising fades away or is put down
+rp_france.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.14.t
+	desc = rp_france.14.d
+	flavor = rp_france.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_cops_march"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_france.14.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_lose_50_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -50 name = rp_france_support_bar }
+			}
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -30 }
+		}
+		add_modifier = {
+			name = modifier_rp_france_lost_war
+			days = 1095
+		}
+		hidden_effect = { rp_france_regroup = yes }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_france.14.b
+		custom_tooltip = {
+			text = rp_france_lose_60_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -60 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		add_modifier = {
+			name = modifier_rp_france_veterans
+			days = normal_modifier_time
+		}
+		hidden_effect = { rp_france_regroup = yes }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The war for Paris ends without the crown
+rp_france.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.15.t
+	desc = rp_france.15.d
+	flavor = rp_france.15.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_france.15.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_lose_60_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = -60 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_lost_war
+			days = 1825
+		}
+		custom_tooltip = {
+			text = rp_france_sejm_restless_tt
+			trigger_event = { id = rp_france.16 days = 120 popup = yes }
+		}
+		hidden_effect = { rp_france_regroup = yes }
+	}
+}
+
+# The Sejm asks whose king he is
+rp_france.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.16.t
+	desc = rp_france.16.d
+	flavor = rp_france.16.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_france_bonaparte_reigns = yes
+		is_subject = no
+		government_legitimacy < 60
+		NOT = { has_variable = rp_france_throne_won }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_france.16.a
+		default_option = yes
+		add_radicals = { value = medium_radicals }
+		custom_tooltip = {
+			text = rp_france_crisis_grows_tt
+			if = {
+				limit = { has_journal_entry = je_rp_crisis_monarchy }
+				je:je_rp_crisis_monarchy ?= {
+					add_progress = { value = 20 name = rp_crisis_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_france.16.b
+		custom_tooltip = {
+			text = rp_france_renounces_tt
+			set_variable = rp_france_closed
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 20 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = 10 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_france.16.c
+		custom_tooltip = {
+			text = rp_france_abdicates_tt
+			trigger_event = { id = rp_crisis.21 days = 7 popup = yes }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# The eagle returns: three endings
+rp_france.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_france.20.d_coup
+				trigger = { var:rp_france_path ?= flag:coup }
+			}
+			triggered_desc = {
+				desc = rp_france.20.d_revolution
+				trigger = { var:rp_france_path ?= flag:revolution }
+			}
+			triggered_desc = {
+				desc = rp_france.20.d_war
+				trigger = { var:rp_france_path ?= flag:war }
+			}
+			triggered_desc = {
+				desc = rp_france.20.d_own
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_france.20.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_france_bonaparte_reigns = yes
+		NOT = { has_variable = rp_france_throne_won }
+		exists = c:FRA
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+		c:FRA ?= { save_scope_as = rp_france_country }
+	}
+
+	# Two crowns
+	option = {
+		name = rp_france.20.a
+		trigger = {
+			is_subject = no
+			c:FRA ?= {
+				is_subject = no
+				is_player = no
+			}
+			NOT = { var:rp_france_path ?= flag:own }
+		}
+		custom_tooltip = {
+			text = rp_france_two_crowns_tt
+			rp_france_win_throne = { LEAGUE = union }
+			rp_france_unite_crowns = yes
+		}
+		add_modifier = {
+			name = modifier_rp_france_two_crowns
+		}
+		change_infamy = 45
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = -60 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = -60 }
+		}
+		if = {
+			limit = {
+				exists = c:PRU
+				NOT = { c:PRU ?= this }
+			}
+			change_relations = { country = c:PRU value = -60 }
+		}
+		if = {
+			limit = {
+				exists = c:RUS
+				NOT = { c:RUS ?= this }
+			}
+			change_relations = { country = c:RUS value = -40 }
+		}
+		custom_tooltip = {
+			text = rp_france_coalition_looms_tt
+			save_scope_as = rp_france_crowns
+			every_country = {
+				limit = { rp_france_guards_balance = yes }
+				trigger_event = { id = rp_france.30 days = 60 popup = yes }
+			}
+			trigger_event = { id = rp_france.31 days = 180 }
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	# A relative on the French throne
+	option = {
+		name = rp_france.20.b
+		default_option = yes
+		trigger = {
+			NOT = { var:rp_france_path ?= flag:own }
+		}
+		custom_tooltip = {
+			text = rp_france_relative_tt
+			rp_france_win_throne = { LEAGUE = relative }
+			c:FRA ?= { rp_france_seat_relative = yes }
+		}
+		custom_tooltip = {
+			text = rp_france_alliance_tt
+			c:FRA ?= { change_relations = { country = ROOT value = 100 } }
+			rp_france_sign_alliance = yes
+		}
+		custom_tooltip = {
+			text = rp_france_young_empire_tt
+			c:FRA ?= { rp_france_guard_empire = yes }
+		}
+		add_modifier = {
+			name = modifier_rp_france_family_pact
+		}
+		change_infamy = 10
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = -15 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = -20 }
+		}
+		if = {
+			limit = {
+				exists = c:PRU
+				NOT = { c:PRU ?= this }
+			}
+			change_relations = { country = c:PRU value = -20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	# The king leaves
+	option = {
+		name = rp_france.20.c
+		trigger = {
+			NOT = { var:rp_france_path ?= flag:own }
+		}
+		custom_tooltip = {
+			text = rp_france_king_leaves_tt
+			rp_france_win_throne = { LEAGUE = king }
+			rp_france_seat_our_king = yes
+		}
+		custom_tooltip = {
+			text = rp_france_alliance_tt
+			c:FRA ?= { change_relations = { country = ROOT value = 100 } }
+			rp_france_sign_alliance = yes
+		}
+		custom_tooltip = {
+			text = rp_france_young_empire_tt
+			c:FRA ?= { rp_france_guard_empire = yes }
+		}
+		add_modifier = {
+			name = modifier_rp_france_gratitude
+			days = 7300
+		}
+		change_infamy = 5
+		custom_tooltip = {
+			text = rp_france_new_election_tt
+			trigger_event = { id = rp_france.21 days = 1 }
+			trigger_event = { id = rp_crisis.21 days = 3 popup = yes }
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	# France has done it without us
+	option = {
+		name = rp_france.20.g
+		trigger = {
+			var:rp_france_path ?= flag:own
+		}
+		custom_tooltip = {
+			text = rp_france_own_tt
+			rp_france_win_throne = { LEAGUE = relative }
+		}
+		custom_tooltip = {
+			text = rp_france_alliance_tt
+			c:FRA ?= { change_relations = { country = ROOT value = 80 } }
+			rp_france_sign_alliance = yes
+		}
+		custom_tooltip = {
+			text = rp_france_young_empire_tt
+			c:FRA ?= { rp_france_guard_empire = yes }
+		}
+		add_modifier = {
+			name = modifier_rp_france_family_pact
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# Hidden: the day after the king has left, both countries stand on their own
+rp_france.21 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = rp_france_throne_won
+		exists = c:FRA
+	}
+
+	immediate = {
+		rp_france_leave_french_union = yes
+		if = {
+			limit = {
+				NOT = {
+					c:FRA ?= { ruler_is_bonapartist = yes }
+				}
+			}
+			c:FRA ?= { rp_france_return_exiled_king = yes }
+		}
+		if = {
+			limit = { has_variable = rp_france_alliance_due }
+			rp_france_sign_alliance = yes
+		}
+	}
+}
+
+# Root = a great power, scope:rp_france_crowns = the Commonwealth
+rp_france.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.30.t
+	desc = rp_france.30.d
+	flavor = rp_france.30.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		scope:rp_france_crowns ?= { rp_france_in_union = yes }
+		rp_france_guards_balance = yes
+		NOT = { has_war_with = scope:rp_france_crowns }
+	}
+
+	option = {
+		name = rp_france.30.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_join_coalition_tt
+			set_variable = { name = rp_france_coalition days = 730 }
+		}
+		ai_chance = {
+			base = 45
+			modifier = {
+				trigger = {
+					scope:rp_france_crowns ?= { relations:root < relations_threshold:poor }
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					scope:rp_france_crowns ?= { relations:root >= relations_threshold:cordial }
+				}
+				add = -35
+			}
+			modifier = {
+				trigger = { is_at_war = yes }
+				add = -30
+			}
+		}
+	}
+
+	option = {
+		name = rp_france.30.b
+		scope:rp_france_crowns ?= {
+			change_relations = { country = ROOT value = 20 }
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+# Hidden: counts the envoys
+rp_france.31 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		rp_france_in_union = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_country = { has_variable = rp_france_coalition }
+			}
+			trigger_event = { id = rp_france.32 popup = yes }
+		}
+		else = {
+			trigger_event = { id = rp_france.33 popup = yes }
+		}
+	}
+}
+
+# The ultimatum of the powers
+rp_france.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.32.t
+	desc = rp_france.32.d
+	flavor = rp_france.32.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_france_in_union = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+		ordered_country = {
+			limit = { has_variable = rp_france_coalition }
+			order_by = prestige
+			position = 0
+			save_scope_as = rp_france_strongest
+		}
+	}
+
+	option = {
+		name = rp_france.32.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_defy_tt
+			rp_france_coalition_strikes = yes
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_france.32.b
+		custom_tooltip = {
+			text = rp_france_yield_tt
+			rp_france_dissolve_union = yes
+			rp_france_sign_alliance = yes
+			hidden_effect = { rp_france_forget_coalition = yes }
+		}
+		change_infamy = -25
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 20 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = 20 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Europe grumbles and stays at home
+rp_france.33 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.33.t
+	desc = rp_france.33.d
+	flavor = rp_france.33.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		rp_france_in_union = yes
+	}
+
+	option = {
+		name = rp_france.33.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_france_union_defended
+			days = 3650
+		}
+	}
+}
+
+# The powers tear the crowns apart
+rp_france.34 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.34.t
+	desc = rp_france.34.d
+	flavor = rp_france.34.f
+
+	duration = 3
+
+	event_image = {
+		video = "ip4_abdication"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_france.34.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_france_lost_war
+			days = 3650
+		}
+		add_radicals = { value = small_radicals }
+	}
+}
+
+# The coalition goes home
+rp_france.35 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.35.t
+	desc = rp_france.35.d
+	flavor = rp_france.35.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		rp_france_in_union = yes
+	}
+
+	option = {
+		name = rp_france.35.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_france_union_defended
+			days = 3650
+		}
+		change_infamy = -15
+	}
+}
+
+# Paris changes its mind
+rp_france.36 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.36.t
+	desc = rp_france.36.d
+	flavor = rp_france.36.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_france.36.a
+		default_option = yes
+		custom_tooltip = rp_france_league_over_tt
+	}
+}
+
+# The exiles write to Warsaw after the fall of the empire
+rp_france.37 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.37.t
+	desc = rp_france.37.d
+	flavor = rp_france.37.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_france_empire_is_lost = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	# Once more
+	option = {
+		name = rp_france.37.a
+		custom_tooltip = {
+			text = rp_france_reopens_tt
+			rp_france_reopen = yes
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 1095
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -20 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	# Later
+	option = {
+		name = rp_france.37.b
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_letter_later_tt
+			set_variable = { name = rp_france_quiet days = 1825 }
+			remove_variable = rp_france_letter_sent
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	# Never again
+	option = {
+		name = rp_france.37.c
+		custom_tooltip = {
+			text = rp_france_renounces_tt
+			set_variable = rp_france_closed
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 30 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 10 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# What is left of the network
+rp_france.38 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		je:je_rp_france_eagle ?= {
+			add_progress = { value = 20 name = rp_france_support_bar }
+		}
+	}
+}
+
+# The map of 1807
+rp_france.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.40.t
+	desc = rp_france.40.d
+	flavor = rp_france.40.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_art_gallery"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_france_league
+	}
+
+	option = {
+		name = rp_france.40.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_claims_tt
+			rp_france_claim_west = yes
+		}
+		if = {
+			limit = {
+				exists = c:PRU
+				NOT = { c:PRU ?= this }
+			}
+			change_relations = { country = c:PRU value = -20 }
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 15 }
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+
+	option = {
+		name = rp_france.40.b
+		if = {
+			limit = {
+				exists = c:PRU
+				NOT = { c:PRU ?= this }
+			}
+			change_relations = { country = c:PRU value = 20 }
+		}
+		add_modifier = {
+			name = modifier_rp_france_campaign
+			days = 1825
+		}
+		custom_tooltip = rp_france_claims_later_tt
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# The Confederation of the Rhine
+rp_france.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.41.t
+	desc = rp_france.41.d
+	flavor = rp_france.41.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_france_league
+		exists = c:FRA
+		NOT = { exists = c:RHN }
+		any_country = { rp_france_rhine_candidate = yes }
+	}
+
+	immediate = {
+		set_variable = { name = rp_france_rhine_choosing days = 180 }
+	}
+
+	option = {
+		name = rp_france.41.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_france_rhine_founded_tt
+			rp_france_found_rhine = yes
+		}
+		change_infamy = 20
+		if = {
+			limit = {
+				exists = c:PRU
+				NOT = { c:PRU ?= this }
+			}
+			change_relations = { country = c:PRU value = -50 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = -40 }
+		}
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = -30 }
+		}
+		hidden_effect = { remove_variable = rp_france_rhine_choosing }
+		ai_chance = {
+			base = 90
+		}
+	}
+
+	option = {
+		name = rp_france.41.b
+		custom_tooltip = rp_france_rhine_later_tt
+		hidden_effect = { remove_variable = rp_france_rhine_choosing }
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# The new Duchy
+rp_france.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_france.42.t
+	desc = rp_france.42.d
+	flavor = rp_france.42.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_french_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_france.42.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_france_new_duchy
+			days = 3650
+		}
+		add_loyalists = { value = small_radicals }
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = 20 }
+		}
+	}
+
+	option = {
+		name = rp_france.42.b
+		add_modifier = {
+			name = modifier_rp_france_new_duchy
+			days = 3650
+		}
+		change_infamy = -10
+		if = {
+			limit = {
+				exists = c:GBR
+				NOT = { c:GBR ?= this }
+			}
+			change_relations = { country = c:GBR value = 20 }
+		}
+		if = {
+			limit = {
+				exists = c:AUS
+				NOT = { c:AUS ?= this }
+			}
+			change_relations = { country = c:AUS value = 20 }
+		}
+	}
+}

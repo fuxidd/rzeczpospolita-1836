@@ -1,0 +1,10 @@
+﻿# The Archduchy of Austria under the Polish line of the Habsburgs, see rp_habsburg_restore_austria.
+# A tag of its own, because the Habsburg Monarchy (AUS) may survive without Vienna
+OES = {
+	color = { 196 92 96 }
+	country_type = recognized
+	tier = grand_principality
+	cultures = { south_german }
+	religion = catholic
+	capital = STATE_AUSTRIA
+}

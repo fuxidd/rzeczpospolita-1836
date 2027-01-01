@@ -1,0 +1,3 @@
+﻿l_polish:
+ TRIGGER_RP_COUNTRY_VAR_EQUAL:0 "Zmienna państwa ma wymaganą wartość"
+ TRIGGER_RP_COUNTRY_VAR_EQUAL_NOT:0 "Zmienna państwa #b nie#! ma podanej wartości"

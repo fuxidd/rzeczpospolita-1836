@@ -1,0 +1,11 @@
+﻿# Testing only. Used by events rp_russia_debug
+rp_russia_debug_take = {
+	s:$STATE$ = {
+		every_scope_state = {
+			limit = {
+				NOT = { owner = ROOT }
+			}
+			set_state_owner = ROOT
+		}
+	}
+}

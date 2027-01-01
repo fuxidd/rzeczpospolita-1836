@@ -1,0 +1,72 @@
+﻿# Testing only. Available in the console when the game runs in debug mode. Pause the game first.
+plc_france = {
+	args = 0
+	commands = {
+		"event rp_france_debug.1 PLC"
+	}
+	description = "The Eagle over the Seine: support +25"
+}
+
+plc_france_full = {
+	args = 0
+	commands = {
+		"event rp_france_debug.2 PLC"
+	}
+	description = "The Eagle over the Seine: support 100 and the choice of the road"
+}
+
+plc_france_win = {
+	args = 0
+	commands = {
+		"event rp_france_debug.3 PLC"
+	}
+	description = "The Eagle over the Seine: a successful coup and the three endings"
+}
+
+plc_france_fail = {
+	args = 0
+	commands = {
+		"event rp_france_debug.4 PLC"
+	}
+	description = "The Eagle over the Seine: a failed coup"
+}
+
+plc_france_ashes = {
+	args = 0
+	commands = {
+		"event rp_france_debug.8 PLC"
+	}
+	description = "The Eagle over the Seine: London gives back the ashes"
+}
+
+plc_france_coalition = {
+	args = 0
+	commands = {
+		"event rp_france_debug.5 PLC"
+	}
+	description = "The Eagle over the Seine: the powers form a coalition against the union"
+}
+
+plc_france_west = {
+	args = 0
+	commands = {
+		"event rp_france_debug.6 PLC"
+	}
+	description = "The Eagle over the Seine: take West Prussia"
+}
+
+plc_france_rhine = {
+	args = 0
+	commands = {
+		"event rp_france_debug.7 PLC"
+	}
+	description = "The Eagle over the Seine: found the Confederation of the Rhine"
+}
+
+plc_france_fall = {
+	args = 0
+	commands = {
+		"event rp_france_debug.9 PLC"
+	}
+	description = "The Eagle over the Seine: the empire falls and the exiles write to Warsaw"
+}

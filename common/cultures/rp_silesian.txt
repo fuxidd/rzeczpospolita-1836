@@ -1,0 +1,97 @@
+﻿silesian= {
+	color= rgb{ 90 160 220 }
+	religion = catholic
+	heritage = heritage_west_slavic
+	language = language_west_slavic
+
+	obsessions = {
+		liquor
+	}
+
+	traditions = { }
+	male_common_first_names = {
+		Adam Aleksander Antoni Agenor Apolinary
+		Boleslaw Bonawentura Bronislaw Bohdan
+		Celestyn Cezary
+		Dezydery
+		Edmund Edward Emil Eustachy Emilian Emeryk
+		Felicjan Franciszek Feliks Ferdynand Filip Fryderyk
+		Gustaw
+		Henryk
+		Ignacy
+		Jakub Jan Jedrzej Juliusz Jozef_2 JarosL_aw Jonasz
+		Karol Kazimierz Klemens Konstanty Kleofas
+		Lech Leon_2 Leopold Lucjan Ludwik Lubomir
+		Maciej Marceli Marian Mariusz Melchior Michal Mieczyslaw Maksymilian
+		Oswald
+		Rodryg Roman Romuald
+		Samuel Stanislaw Stefan
+		Tadeusz Tomasz Teofil
+		Waclaw Wilhelm Witold Wladyslaw Wojciech Walenty Wiktor WL_odzimierz Walerian
+		Zygmunt
+	}
+	female_common_first_names = {
+		Anna
+		Barbara BronisL_awa
+		Eleonora Elzbieta Emilia Ewelina
+		Franciszka
+		Gertruda Gabriela
+		Helena
+		Izabela
+		Jozefa Justyna Jolanta
+		Karolina Konstancja
+		Leokadia
+		Maria Marianna
+		Paula
+		Regina
+		Stefania Sibylla Salomea
+		Teresa Teofila Tekla
+		Ursula
+		Wiktoria Wanda
+		Zofia
+	}
+	noble_last_names = {
+		Axentowicz
+		Bor-Komorowski Brzezinski BniN_ski Bortkiewicz Borch
+		Chodkiewicz CzetwertyN_ski Chmielowski Cybulski Czaplic CheL_chowski
+		Dunin Domeyko Dabrowski Dymsha
+		Fidzer Fornalski
+		Glowacki GoL_uchowski Gisiler Godlewski
+		Hauke-Boask Horodecki Hutten-Czapski
+		Iwaszkiewicz
+		JeL_owicki
+		Kalinowski Kowalewski Kurdwanowski KrzyZ_anowski
+		Lankowski L_ubieN_ski
+		Maklowicz MaL_achowski Mystkowski MielZ_yN_ski
+		OgiN_ski
+		Pilsudski Plater Potocki PapE_e PrzyL_uski
+		Radziwill Rola-Zymierski Rydz-Smigly de_Rostwo-Suski Rosenwerth RO_mmel RyL_L_o
+		Sapieha Sanguszko SobaN_ski Szembek Skoryna Szlichtyng SkL_odowski
+		Tutkowski Tur
+		Wielopolski Wieniawa-Dlugoszowski WaN_kowicz WodziN_ski Wikszemski
+		Z_O_L_kiewski
+	}
+	common_last_names = {
+		Adamczak Ader Axentowicz Bem Brzoska Bukowicz Baziak BaL_ucki
+		Bartoszewicz Chalasinski Chlaposwski Chlopicki Chrzanowski Cejzik CzyrniaN_ski Dembinski
+		Drzymala Dobrowolski Dziadulski Dietl ErtmaN_ski Estreicher Fabrycy Gerbich
+		Gloger Hoechsmann Idzikowski Iwanowski Jasinski Jaworski Klicki Kostrzewski
+		Konopczynski Krukowiecki Kruszewski Kozlowski Konarzewski KostrzE_bski KrzemiN_ski Komorowski
+		KrO_likiwicz Langiewicz L_ukaszewicz L_azarski Madalinski Mieroslawski Mikolajczyk Mokronowski
+		Marek Niepokolczycki Nowak Ostrowski OL_dak Pac Poniatowski Preadzynski
+		Piwnicki Rokossowski Rybinski Rozicky Sanguszko Skrzynecki Soltyk Sowinski
+		SoS_nicki S_wiE_tochowski Szelestowski Szenajch SzydL_owski S_witek Szulski Szymczyk
+		Stankiewicz Szosland Taczaneowski Traugutt Twardowski Wawrzecki Wybicki Wysocki
+		Weiss Zajaczek Zaluski Zamoyski Zeligowski Ziffer Zabielski Balaban
+		Basch Breisky Celovsky Dvorak Fibich Gajda Gellner Hrdlicka
+		Halek Jirecek Kadlec Kafka Koller Krizkovsky Kucera Kuchar
+		Lederer Makosky Mik Moravec Nemecek Neruda Novotny Novacek
+		Popper Radecky Rokytansky Safranek Safarik Schack Schubert Skoda
+		Skuhersky Smetana Snejdarek Suk Svoboda Syrovy Tomasek Tyl
+		Vitasek Vorisek Wankel Weber Zoubek Zibrt Zivr
+	}
+	ethnicities = {
+		1 = slavic
+	}
+	graphics = european
+}

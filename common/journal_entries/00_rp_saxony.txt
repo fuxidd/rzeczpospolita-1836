@@ -1,0 +1,484 @@
+﻿# With a Wettin on the Polish throne, the Commonwealth unites Germany for Saxony, claim by claim
+je_rp_saxon_germany = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+		c:SAX ?= { rp_wettin_crown_in_union = yes }
+		NOT = { exists = c:GER }
+		NOR = {
+			has_variable = rp_saxon_declined
+			has_variable = rp_saxon_germany_proclaimed
+		}
+	}
+
+	possible = {
+		is_subject = no
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			c:SAX ?= { set_variable = rp_wettin_crown }
+			rp_saxon_count_regions = yes
+		}
+		# A union restored after an interregnum picks up where the last one ended
+		if = {
+			limit = {
+				NOT = { has_variable = rp_saxon_stage }
+			}
+			set_variable = { name = rp_saxon_stage value = 1 }
+			trigger_event = { id = rp_saxony.1 days = 14 popup = yes }
+		}
+	}
+
+	scripted_button = rp_saxon_proclaim_button
+	scripted_button = rp_saxon_invite_button
+	scripted_button = rp_saxon_hand_over_button
+	scripted_button = rp_saxon_privileges_button
+
+	current_value = {
+		value = rp_saxon_progress_value
+	}
+
+	goal_add_value = {
+		value = rp_saxon_progress_left
+	}
+
+	progressbar = yes
+
+	progress_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_12_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 12
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_11_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 11
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_10_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 10
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_9_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 9
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_8_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 8
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_7_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 7
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_6_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 6
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_5_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 5
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_4_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 4
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_3_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_2_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_1_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_0_of_12
+				trigger = {
+					var:rp_oder_choice ?= flag:poland
+					rp_saxon_progress_value >= 0
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_10_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 10
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_9_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 9
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_8_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 8
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_7_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 7
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_6_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 6
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_5_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 5
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_4_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 4
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_3_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_2_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_1_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_0_of_10
+				trigger = {
+					var:rp_oder_choice ?= flag:saxony
+					rp_saxon_progress_value >= 0
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_13
+				trigger = { rp_saxon_progress_value >= 13 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_12
+				trigger = { rp_saxon_progress_value >= 12 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_11
+				trigger = { rp_saxon_progress_value >= 11 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_10
+				trigger = { rp_saxon_progress_value >= 10 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_9
+				trigger = { rp_saxon_progress_value >= 9 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_8
+				trigger = { rp_saxon_progress_value >= 8 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_7
+				trigger = { rp_saxon_progress_value >= 7 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_6
+				trigger = { rp_saxon_progress_value >= 6 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_5
+				trigger = { rp_saxon_progress_value >= 5 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_4
+				trigger = { rp_saxon_progress_value >= 4 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_3
+				trigger = { rp_saxon_progress_value >= 3 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_2
+				trigger = { rp_saxon_progress_value >= 2 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_1
+				trigger = { rp_saxon_progress_value >= 1 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_progress_0
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_saxon_germany_status_4
+				trigger = { var:rp_saxon_stage ?= 4 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_status_3
+				trigger = { var:rp_saxon_stage ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_status_2
+				trigger = { var:rp_saxon_stage ?= 2 }
+			}
+			triggered_desc = {
+				desc = je_rp_saxon_germany_status_1
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Blue: held by Saxony or by us. Amber: claimed by Saxony. Grey: a later circle
+	map_color = {
+		if = {
+			limit = {
+				rp_state_can_go_to_saxony = yes
+				owner ?= {
+					OR = {
+						rp_is_wettin_crown = yes
+						rp_is_commonwealth = yes
+					}
+				}
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				rp_state_can_go_to_saxony = yes
+				exists = c:SAX
+				has_claim_by = c:SAX
+			}
+			value = "russification_amber"
+		}
+		# The Bohemian crown is claimed by us, not by Saxony
+		else_if = {
+			limit = {
+				rp_state_is_bohemian_crown = yes
+				owner ?= {
+					OR = {
+						rp_is_commonwealth = yes
+						overlord ?= { rp_is_commonwealth = yes }
+					}
+				}
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				rp_state_is_bohemian_crown = yes
+				OR = {
+					AND = {
+						exists = c:PLC
+						has_claim_by = c:PLC
+					}
+					AND = {
+						exists = c:RZC
+						has_claim_by = c:RZC
+					}
+				}
+			}
+			value = "russification_amber"
+		}
+		else_if = {
+			limit = { rp_state_is_saxon_goal = yes }
+			value = "grey_observer"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { rp_state_in_saxon_circle_1 = yes }
+			custom_tooltip_no_bullet = rp_saxon_map_1_tt
+		}
+		if = {
+			limit = { rp_state_in_saxon_circle_2 = yes }
+			custom_tooltip_no_bullet = rp_saxon_map_2_tt
+		}
+		if = {
+			limit = { rp_state_in_saxon_circle_3 = yes }
+			custom_tooltip_no_bullet = rp_saxon_map_3_tt
+		}
+		if = {
+			limit = { rp_state_in_saxon_circle_4 = yes }
+			custom_tooltip_no_bullet = rp_saxon_map_4_tt
+		}
+		if = {
+			limit = { rp_state_is_bohemian_crown = yes }
+			custom_tooltip_no_bullet = rp_saxon_map_bohemia_tt
+		}
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			rp_saxon_count_regions = yes
+			rp_saxon_move_bohemian_claims = yes
+			# Saxony has formed Germany by itself
+			if = {
+				limit = {
+					NOT = { has_variable = rp_saxon_germany_proclaimed }
+					NOT = { has_variable = rp_saxon_proclamation_pending }
+					c:GER ?= { rp_wettin_crown_in_union = yes }
+				}
+				set_variable = { name = rp_saxon_proclamation_pending days = 180 }
+				trigger_event = { id = rp_saxony.5 popup = yes }
+			}
+			else_if = {
+				limit = {
+					var:rp_saxon_stage ?= 1
+					rp_saxon_progress_value >= rp_saxon_north_goal
+				}
+				set_variable = { name = rp_saxon_stage value = 2 }
+				trigger_event = { id = rp_saxony.2 popup = yes }
+			}
+			else_if = {
+				limit = {
+					var:rp_saxon_stage ?= 2
+					rp_saxon_progress_value >= rp_saxon_south_goal
+				}
+				set_variable = { name = rp_saxon_stage value = 3 }
+				trigger_event = { id = rp_saxony.3 popup = yes }
+			}
+			else_if = {
+				limit = {
+					var:rp_saxon_stage ?= 3
+					rp_saxon_progress_value >= rp_saxon_prussia_goal
+				}
+				set_variable = { name = rp_saxon_stage value = 4 }
+				trigger_event = { id = rp_saxony.4 popup = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			88 = 0
+			3 = rp_saxony.6
+			3 = rp_saxony.7
+			3 = rp_saxony.8
+			3 = rp_saxony.9
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_saxon_germany_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_saxon_germany_goal_tt
+				has_variable = rp_saxon_germany_proclaimed
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_saxon_germany_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_saxon_germany_failed
+		trigger = {
+			hidden_trigger = {
+				NOT = { has_variable = rp_saxon_germany_proclaimed }
+			}
+			custom_tooltip = {
+				text = je_rp_saxon_germany_fail_tt
+				OR = {
+					rp_has_wettin_union = no
+					has_variable = rp_saxon_declined
+					is_subject = yes
+					AND = {
+						exists = c:GER
+						c:GER ?= { rp_is_wettin_crown = no }
+					}
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_saxon_germany_fail_effect_tt
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

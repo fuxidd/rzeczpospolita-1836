@@ -1,0 +1,18 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_habsburg_inheritance }
+}
+
+# Nastepca Habsburga na tronie dziedziczy przynaleznosc do dynastii
+rp_habsburg_inheritance = {
+	trigger = {
+		OR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+		ruler ?= { has_variable = rp_habsburg_dynasty }
+		exists = heir
+	}
+	effect = {
+		heir = { set_variable = rp_habsburg_dynasty }
+	}
+}

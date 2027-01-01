@@ -1,0 +1,162 @@
+﻿REPLACE:GER = {
+	geographic_region = rp_geographic_region_germany_formation
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_germany
+	leadership_play = dp_leadership_germany
+
+	required_states_fraction = 0.73
+
+	potential = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { has_technology_researched = nationalism }
+
+	possible = {
+		OR = {
+			has_technology_researched = pan-nationalism
+			custom_tooltip = {
+				text = je_german_unification_idea_trigger_desc
+				has_variable = je_german_unification_idea
+			}
+		}
+		custom_tooltip = {
+			text = no_confederation_of_the_rhine_tt
+			NOT = {
+				exists = c:RHN
+			}
+		}
+		custom_tooltip = {
+			text = no_dual_or_triple_monarchy_tt
+			NOR = {
+				has_government_type = gov_dual_monarchy
+				has_government_type = gov_triple_monarchy
+			}
+		}
+		NOT = {
+			c:KUK ?= this
+		}
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		country_rank >= rank_value:major_power
+	}
+
+	can_be_unification_target = {
+		NOR = {
+			has_government_type = gov_dual_monarchy
+			has_government_type = gov_triple_monarchy
+		}
+	}
+
+	should_target_state_in_unification_play = {}
+}
+
+# Follows the split of Pomerania and Brandenburg
+REPLACE:PRU = {
+	states = {
+		STATE_BRANDENBURG
+		STATE_LUBUSZ_LAND
+		STATE_LUSATIA
+		STATE_POMERANIA
+		STATE_HITHER_POMERANIA
+		STATE_WEST_PRUSSIA
+		STATE_EAST_PRUSSIA
+		STATE_LOWER_SILESIA
+		STATE_UPPER_SILESIA
+		STATE_POSEN
+	}
+
+	required_states_fraction = 0.8
+
+	potential = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = yes }
+}
+
+# The Commonwealth never turns into a German state itself, not even when it owns enough German land. The Confederation of
+# the Rhine is founded through je_rp_france_new_duchy. Other countries form these as before
+REPLACE:RHN = {
+	states = {
+		STATE_HESSE
+		STATE_SAXONY
+		STATE_SCHLESWIG_HOLSTEIN
+		STATE_ANHALT
+		STATE_FRANCONIA
+		STATE_BAVARIA
+		STATE_BRUNSWICK
+		STATE_HANNOVER
+		STATE_BADEN
+		STATE_WURTTEMBERG
+		STATE_RUHR
+		STATE_WESTPHALIA
+		STATE_ELBE
+		STATE_MECKLENBURG
+	}
+
+	required_states_fraction = 0.75
+
+	potential = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = yes }
+
+	possible = {
+		has_technology_researched = nationalism
+		NOR = {
+			c:PRU ?= this
+			c:AUS ?= this
+			c:NGF ?= this
+			c:SGF ?= this
+		}
+	}
+}
+
+REPLACE:NGF = {
+	use_culture_states = yes
+
+	required_states_fraction = 0.75
+
+	potential = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+
+	ai_will_do = { always = yes }
+}
+
+REPLACE:SGF = {
+	use_culture_states = yes
+
+	required_states_fraction = 0.75
+
+	potential = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = yes }
+}

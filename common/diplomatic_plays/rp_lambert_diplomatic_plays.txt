@@ -1,0 +1,24 @@
+﻿# Started only by events rp_lambert. The initiator is the empire, the target is the nation that has risen
+dp_rp_lambert_rising = {
+	war_goal = annex_country
+
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	initiator_can_add_war_goals = no
+
+	texture = "gfx/interface/icons/war_goals/liberate_country.dds"
+
+	selectable_in_lens = {
+		always = no
+	}
+
+	possible = {}
+
+	ai_acceptance_max = 10
+
+	on_weekly_pulse = {}
+
+	on_war_begins = {}
+
+	on_war_end = {}
+}

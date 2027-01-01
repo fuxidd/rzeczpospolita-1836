@@ -1,0 +1,377 @@
+﻿# With a Bonaparte on the Polish throne, the emigres in Warsaw look towards Paris
+je_rp_france_eagle = {
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_france_bonaparte_reigns = yes
+		exists = c:FRA
+		NOR = {
+			has_variable = rp_france_closed
+			has_variable = rp_france_throne_won
+		}
+	}
+
+	possible = {
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_variable = rp_france_intro_shown }
+			}
+			set_variable = rp_france_intro_shown
+			rp_france_claim_identity = yes
+			trigger_event = { id = rp_france.1 days = 14 popup = yes }
+		}
+	}
+
+	scripted_progress_bar = rp_france_support_bar
+
+	scripted_button = rp_france_decide_button
+	scripted_button = rp_france_agents_button
+	scripted_button = rp_france_press_button
+	scripted_button = rp_france_legion_button
+	scripted_button = rp_france_ashes_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_war
+				trigger = { has_variable = rp_france_war }
+			}
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_barricades
+				trigger = {
+					has_variable = rp_france_revolution
+					rp_france_civil_war_ongoing = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_revolution
+				trigger = { has_variable = rp_france_revolution }
+			}
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_coup
+				trigger = { has_variable = rp_france_moving }
+			}
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_ready
+				trigger = {
+					scope:journal_entry = { "scripted_bar_progress(rp_france_support_bar)" >= 100 }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_high
+				trigger = {
+					scope:journal_entry = { "scripted_bar_progress(rp_france_support_bar)" >= 50 }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_france_eagle_status_low
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			# Whatever brought the Bonapartes back to Paris, their first letter goes to Warsaw
+			if = {
+				limit = {
+					rp_france_empire_restored = yes
+					NOR = {
+						has_variable = rp_france_victory_pending
+						has_variable = rp_france_moving
+						has_variable = rp_france_war
+					}
+				}
+				set_variable = { name = rp_france_victory_pending days = 365 }
+				if = {
+					limit = { has_variable = rp_france_revolution }
+					set_variable = { name = rp_france_path value = flag:revolution }
+				}
+				else = {
+					set_variable = { name = rp_france_path value = flag:own }
+				}
+				trigger_event = { id = rp_france.20 popup = yes }
+			}
+			else_if = {
+				limit = { has_variable = rp_france_revolution }
+				rp_france_stoke_revolution = yes
+				if = {
+					limit = {
+						rp_france_civil_war_ongoing = no
+						NOT = { has_variable = rp_france_victory_pending }
+						OR = {
+							has_variable = rp_france_rising
+							NOT = { has_variable = rp_france_revolution_timer }
+						}
+					}
+					rp_france_end_conspiracy = yes
+					# Until the king answers, see rp_france_regroup
+					set_variable = { name = rp_france_reckoning days = 180 }
+					trigger_event = { id = rp_france.14 popup = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = rp_france_war
+					NOT = { has_variable = rp_france_victory_pending }
+					NOT = {
+						any_diplomatic_play = {
+							is_diplomatic_play_type = dp_rp_france_restoration
+							any_scope_play_involved = { this = ROOT }
+						}
+					}
+					NOT = { has_war_with = c:FRA }
+				}
+				rp_france_end_conspiracy = yes
+				# Until the king answers, see rp_france_regroup
+				set_variable = { name = rp_france_reckoning days = 180 }
+				trigger_event = { id = rp_france.15 popup = yes }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = rp_france_ready_told }
+					NOT = { has_variable = rp_france_choosing }
+					scope:journal_entry = { "scripted_bar_progress(rp_france_support_bar)" >= 100 }
+					rp_france_can_act = yes
+				}
+				set_variable = rp_france_ready_told
+				trigger_event = { id = rp_france.10 popup = yes }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = rp_france_warning_given }
+					scope:journal_entry = { "scripted_bar_progress(rp_france_support_bar)" >= 50 }
+				}
+				set_variable = rp_france_warning_given
+				trigger_event = { id = rp_france.4 popup = yes }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = rp_france_protested }
+					scope:journal_entry = { "scripted_bar_progress(rp_france_support_bar)" >= 25 }
+				}
+				set_variable = rp_france_protested
+				trigger_event = { id = rp_france.2 popup = yes }
+			}
+		}
+		random_events = {
+			88 = 0
+			4 = rp_france.3
+			4 = rp_france.8
+			4 = rp_france.9
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_france_eagle_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_france_eagle_goal_tt
+				has_variable = rp_france_throne_won
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_france_eagle_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_france_eagle_failed
+		trigger = {
+			hidden_trigger = {
+				NOT = { has_variable = rp_france_throne_won }
+			}
+			custom_tooltip = {
+				text = je_rp_france_eagle_fail_tt
+				OR = {
+					rp_france_bonaparte_reigns = no
+					has_variable = rp_france_closed
+					is_subject = yes
+					NOT = { exists = c:FRA }
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_france_eagle_fail_effect_tt
+				rp_france_end_conspiracy = yes
+			}
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# With France on our side the map of 1807 can be drawn again, this time to the sea. The goal is Royal Prussia, the lands
+# further west belong to je_rp_recovered_lands
+je_rp_france_new_duchy = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = rp_france_throne_won
+		has_variable = rp_france_league
+		NOT = { has_variable = rp_france_duchy_done }
+	}
+
+	possible = {
+		is_subject = no
+		is_revolutionary = no
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_variable = rp_france_duchy_opened }
+			}
+			set_variable = rp_france_duchy_opened
+			# Only older campaigns have claims to give up, see rp_france_trim_claims
+			set_variable = rp_france_claims_trimmed
+			trigger_event = { id = rp_france.40 days = 60 popup = yes }
+		}
+	}
+
+	scripted_button = rp_france_rhine_button
+	scripted_button = rp_france_campaign_button
+
+	current_value = {
+		value = rp_france_duchy_progress
+		# The goal of an entry opened by an older version stays at 5
+		if = {
+			limit = { has_variable = rp_france_duchy_old_goal }
+			multiply = 2.5
+		}
+	}
+
+	goal_add_value = {
+		value = rp_france_duchy_left
+	}
+
+	progressbar = yes
+
+	progress_desc = je_rp_france_new_duchy_progress
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_france_new_duchy_status_last
+				trigger = {
+					rp_france_rhine_stands = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_france_new_duchy_status_lands
+				trigger = {
+					NOT = { owns_entire_state_region = STATE_WEST_PRUSSIA }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_france_new_duchy_status_rhine
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Blue: ours. Amber: still foreign
+	map_color = {
+		if = {
+			limit = {
+				rp_france_state_is_goal = yes
+				owner ?= { rp_is_commonwealth = yes }
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = { rp_france_state_is_goal = yes }
+			value = "russification_amber"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { rp_france_state_is_goal = yes }
+			custom_tooltip_no_bullet = rp_france_map_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_france_new_duchy_completed
+		trigger = {
+			hidden_trigger = { has_variable = rp_france_league }
+			owns_entire_state_region = STATE_WEST_PRUSSIA
+			custom_tooltip = {
+				text = je_rp_france_new_duchy_rhine_tt
+				rp_france_rhine_stands = yes
+			}
+		}
+		effect = {
+			hidden_effect = {
+				set_variable = rp_france_duchy_done
+			}
+			trigger_event = { id = rp_france.42 popup = yes }
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_france_new_duchy_failed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_france_new_duchy_fail_tt
+				OR = {
+					NOT = { has_variable = rp_france_league }
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_france_new_duchy_fail_effect_tt
+			hidden_effect = {
+				if = {
+					limit = { has_variable = rp_france_duchy_old_goal }
+					remove_variable = rp_france_duchy_old_goal
+				}
+			}
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

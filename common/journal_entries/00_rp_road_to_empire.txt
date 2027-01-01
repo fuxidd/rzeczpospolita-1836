@@ -1,0 +1,126 @@
+﻿# Opens after the Great Election and leads to the formation of RZC (common/country_formation/rp_formables.txt)
+je_rp_road_to_empire = {
+	icon = "gfx/interface/icons/event_icons/rp_eagle_and_pahonia.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		c:PLC ?= this
+		has_variable = plc_election_finished
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	possible = {
+		is_subject = no
+		country_has_monarchy_law = yes
+		country_rank >= rank_value:major_power
+	}
+
+	immediate = {
+		rp_empire_set_house = yes
+		trigger_event = { id = rp_empire.1 popup = yes }
+	}
+
+	scripted_progress_bar = rp_imperial_title_progress_bar
+
+	scripted_button = rp_empire_ask_aus_button
+	scripted_button = rp_empire_ask_pru_button
+	scripted_button = rp_empire_ask_rus_button
+	scripted_button = rp_empire_coronation_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_road_to_empire_status_recognized
+				trigger = { has_variable = rp_imperial_title_recognized }
+			}
+			triggered_desc = {
+				desc = je_rp_road_to_empire_status_opposed
+				trigger = {
+					any_country = {
+						rp_empire_neighbour = yes
+						has_variable = rp_empire_opposed
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_road_to_empire_status_open
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_variable = rp_imperial_title_recognized }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_imperial_title_progress_bar)" >= 100
+					}
+				}
+				trigger_event = { id = rp_empire.20 popup = yes }
+			}
+		}
+		random_events = {
+			85 = 0
+			10 = rp_empire.5
+			10 = rp_empire.6
+			10 = rp_empire.7
+			10 = rp_empire.8
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_road_to_empire_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_road_to_empire_goal_tt
+				c:RZC ?= this
+			}
+		}
+		effect = {
+			trigger_event = { id = rp_empire.30 days = 14 popup = yes }
+			hidden_effect = {
+				rp_empire_clear_stances = yes
+				remove_variable = rp_empire_coronation_prepared
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_road_to_empire_failed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_road_to_empire_fail_tt
+				OR = {
+					NOT = { country_has_monarchy_law = yes }
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_road_to_empire_fail_effect_tt
+			hidden_effect = {
+				rp_empire_clear_stances = yes
+				remove_variable = rp_imperial_title_recognized
+				remove_variable = rp_empire_coronation_prepared
+				remove_variable = rp_empire_house
+			}
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

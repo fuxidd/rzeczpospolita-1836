@@ -1,0 +1,102 @@
+﻿# Created only by rp_crisis_start_rokosz
+movement_rp_confederation = {
+	category = movement_category_ideological
+
+	ideology = ideology_rp_confederation_movement
+	character_ideologies = {
+		ideology_traditionalist
+	}
+
+	creation_trigger = {
+		has_variable = rp_crisis_revolt
+		var:rp_crisis_revolt ?= flag:rokosz
+	}
+	creation_weight = {
+		value = 100
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	disband_trigger = {
+		OR = {
+			NOT = { has_variable = rp_crisis_revolt }
+			has_council_republic_law = yes
+		}
+	}
+
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_traditionalist
+			has_ideology = ideology:ideology_royalist
+		}
+	}
+	character_support_weight = {
+		value = 200
+	}
+
+	pop_support_trigger = {
+		NOT = { is_pop_type = slaves }
+		culture = {
+			is_primary_culture_of = root.owner
+		}
+	}
+
+	pop_support_factors = {
+		movement_support_low_urbanization
+		movement_support_aristocrats
+		movement_support_clergymen
+		movement_support_officers
+		movement_support_farmers
+	}
+
+	pop_support_weight = {
+		add = {
+			value = 2
+			desc = "POP_BASE_SUPPORT"
+		}
+
+		if = {
+			limit = { is_pop_type = aristocrats }
+			add = {
+				value = 80
+				desc = "POP_ARISTOCRATS"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = clergymen }
+			add = {
+				value = 25
+				desc = "POP_CLERGYMEN"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = officers }
+			add = {
+				value = 25
+				desc = "POP_OFFICERS"
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = farmers }
+			add = {
+				value = 20
+				desc = "POP_FARMERS"
+			}
+		}
+	}
+
+	revolution = {
+		possible = {
+			political_movement_support >= 0.02
+		}
+
+		weight = {
+			value = 100
+		}
+	}
+
+	additional_radicalism_factors = {
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}

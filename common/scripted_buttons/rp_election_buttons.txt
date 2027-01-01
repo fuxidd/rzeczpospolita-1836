@@ -1,0 +1,169 @@
+﻿### For je_plc_great_election
+
+plc_election_wettyn_button = {
+	name = "plc_election_wettyn_button"
+	desc = "plc_election_wettyn_button_desc"
+
+	visible = {
+		owner = {
+			NOT = { has_variable = plc_election_finished }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = plc_election_support_once_tt
+			NOT = { has_variable = plc_supported_once_wettyn }
+		}
+		any_interest_group = {
+			is_in_government = yes
+			OR = { is_interest_group_type = ig_landowners is_interest_group_type = ig_devout }
+		}
+	}
+
+	selected = {
+		has_variable = plc_supporting_wettyn
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { var:plc_election_ai ?= flag:wettyn }
+			add = 100
+		}
+	}
+
+	effect = {
+		set_variable = plc_supporting_wettyn
+		set_variable = plc_supported_once_wettyn
+		remove_variable = plc_supporting_czartoryski
+		remove_variable = plc_supporting_bonaparte
+		custom_tooltip = {
+			text = plc_election_wettyn_support_tt
+			je:je_plc_great_election = {
+				add_progress = { value = 10 name = wettyn_progress_bar }
+			}
+		}
+		every_interest_group = {
+			limit = {
+				NOR = { is_interest_group_type = ig_landowners is_interest_group_type = ig_devout }
+			}
+			add_modifier = {
+				name = rp_election_snubbed
+				days = 365
+			}
+		}
+	}
+}
+
+plc_election_czartoryski_button = {
+	name = "plc_election_czartoryski_button"
+	desc = "plc_election_czartoryski_button_desc"
+
+	visible = {
+		owner = {
+			NOT = { has_variable = plc_election_finished }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = plc_election_support_once_tt
+			NOT = { has_variable = plc_supported_once_czartoryski }
+		}
+		any_interest_group = {
+			is_in_government = yes
+			OR = { is_interest_group_type = ig_industrialists is_interest_group_type = ig_intelligentsia }
+		}
+	}
+
+	selected = {
+		has_variable = plc_supporting_czartoryski
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { var:plc_election_ai ?= flag:czartoryski }
+			add = 100
+		}
+	}
+
+	effect = {
+		set_variable = plc_supporting_czartoryski
+		set_variable = plc_supported_once_czartoryski
+		remove_variable = plc_supporting_wettyn
+		remove_variable = plc_supporting_bonaparte
+		custom_tooltip = {
+			text = plc_election_czartoryski_support_tt
+			je:je_plc_great_election = {
+				add_progress = { value = 10 name = czartoryski_progress_bar }
+			}
+		}
+		every_interest_group = {
+			limit = {
+				NOR = { is_interest_group_type = ig_industrialists is_interest_group_type = ig_intelligentsia }
+			}
+			add_modifier = {
+				name = rp_election_snubbed
+				days = 365
+			}
+		}
+	}
+}
+
+plc_election_bonaparte_button = {
+	name = "plc_election_bonaparte_button"
+	desc = "plc_election_bonaparte_button_desc"
+
+	visible = {
+		owner = {
+			NOT = { has_variable = plc_election_finished }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = plc_election_support_once_tt
+			NOT = { has_variable = plc_supported_once_bonaparte }
+		}
+		any_interest_group = {
+			is_in_government = yes
+			OR = { is_interest_group_type = ig_armed_forces is_interest_group_type = ig_petty_bourgeoisie }
+		}
+	}
+
+	selected = {
+		has_variable = plc_supporting_bonaparte
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { var:plc_election_ai ?= flag:bonaparte }
+			add = 100
+		}
+	}
+
+	effect = {
+		set_variable = plc_supporting_bonaparte
+		set_variable = plc_supported_once_bonaparte
+		remove_variable = plc_supporting_wettyn
+		remove_variable = plc_supporting_czartoryski
+		custom_tooltip = {
+			text = plc_election_bonaparte_support_tt
+			je:je_plc_great_election = {
+				add_progress = { value = 10 name = bonaparte_progress_bar }
+			}
+		}
+		every_interest_group = {
+			limit = {
+				NOR = { is_interest_group_type = ig_armed_forces is_interest_group_type = ig_petty_bourgeoisie }
+			}
+			add_modifier = {
+				name = rp_election_snubbed
+				days = 365
+			}
+		}
+	}
+}

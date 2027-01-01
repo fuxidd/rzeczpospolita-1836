@@ -1,0 +1,549 @@
+﻿### For je_rp_lambert_network
+
+rp_lambert_belgrade_button = {
+	name = "rp_lambert_belgrade_button"
+	desc = "rp_lambert_belgrade_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		NOT = { has_variable = rp_lambert_balkans }
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = rp_lambert_balkans_not_ready_tt
+			NOT = {
+				je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_balkans_bar)" >= 100 }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_balkans_gain_12_tt
+			rp_lambert_add_balkans = { VALUE = 12 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_8_tt
+			rp_lambert_add_suspicion = { VALUE = 8 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_agents_belgrade
+			days = 730
+		}
+		if = {
+			limit = { exists = c:SER }
+			change_relations = { country = c:SER value = 10 }
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -10 }
+		}
+	}
+}
+
+rp_lambert_circassia_button = {
+	name = "rp_lambert_circassia_button"
+	desc = "rp_lambert_circassia_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		NOT = { has_variable = rp_lambert_caucasus }
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = rp_lambert_caucasus_not_ready_tt
+			NOT = {
+				je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_caucasus_bar)" >= 100 }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_caucasus_gain_12_tt
+			rp_lambert_add_caucasus = { VALUE = 12 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_8_tt
+			rp_lambert_add_suspicion = { VALUE = 8 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_agents_caucasus
+			days = 730
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+	}
+}
+
+rp_lambert_salon_button = {
+	name = "rp_lambert_salon_button"
+	desc = "rp_lambert_salon_button_desc"
+
+	cooldown = { days = 1460 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		in_default = no
+		NOT = { has_modifier = modifier_rp_lambert_salon }
+		NOT = { has_modifier = modifier_rp_lambert_expenses }
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_15_tt
+			rp_lambert_add_suspicion = { VALUE = -15 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_salon
+			days = 1095
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 15 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+	}
+}
+
+rp_lambert_raise_balkans_button = {
+	name = "rp_lambert_raise_balkans_button"
+	desc = "rp_lambert_raise_balkans_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_lambert_balkans }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_balkans_ready_tt
+			je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_balkans_bar)" >= 100 }
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_raise_balkans_tt
+			set_variable = { name = rp_lambert_pending days = 180 }
+			trigger_event = { id = rp_lambert.10 popup = yes }
+		}
+	}
+}
+
+rp_lambert_raise_caucasus_button = {
+	name = "rp_lambert_raise_caucasus_button"
+	desc = "rp_lambert_raise_caucasus_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_lambert_caucasus }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_caucasus_ready_tt
+			je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_caucasus_bar)" >= 100 }
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_raise_caucasus_tt
+			set_variable = { name = rp_lambert_pending days = 180 }
+			trigger_event = { id = rp_lambert.11 popup = yes }
+		}
+	}
+}
+
+### For je_rp_lambert_league
+
+rp_lambert_proclaim_button = {
+	name = "rp_lambert_proclaim_button"
+	desc = "rp_lambert_proclaim_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_enough_members_tt
+			rp_lambert_members >= rp_lambert_league_goal
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_proclaim_tt
+			set_variable = { name = rp_lambert_pending days = 180 }
+			trigger_event = { id = rp_lambert.30 popup = yes }
+		}
+	}
+}
+
+rp_lambert_invite_button = {
+	name = "rp_lambert_invite_button"
+	desc = "rp_lambert_invite_button_desc"
+
+	cooldown = { days = 90 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_someone_to_invite_tt
+			any_country = { rp_lambert_can_be_invited = yes }
+		}
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 80
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_invite_tt
+			set_variable = { name = rp_lambert_pending days = 60 }
+			save_scope_as = rp_lambert_host
+			# The nations we have helped to free come first
+			if = {
+				limit = {
+					any_country = {
+						has_variable = rp_lambert_liberated
+						rp_lambert_can_be_invited = yes
+					}
+				}
+				random_country = {
+					limit = {
+						has_variable = rp_lambert_liberated
+						rp_lambert_can_be_invited = yes
+					}
+					save_scope_as = rp_lambert_invited
+				}
+			}
+			else = {
+				random_country = {
+					limit = { rp_lambert_can_be_invited = yes }
+					save_scope_as = rp_lambert_invited
+				}
+			}
+			scope:rp_lambert_invited ?= {
+				trigger_event = { id = rp_lambert.20 days = 7 popup = yes }
+			}
+		}
+	}
+}
+
+rp_lambert_treasury_button = {
+	name = "rp_lambert_treasury_button"
+	desc = "rp_lambert_treasury_button_desc"
+
+	cooldown = { days = 1095 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		in_default = no
+		NOT = { has_modifier = modifier_rp_lambert_treasury }
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_lambert_treasury
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		custom_tooltip = {
+			text = rp_lambert_treasury_tt
+			every_country = {
+				limit = {
+					OR = {
+						has_variable = rp_lambert_member
+						has_variable = rp_lambert_liberated
+						c:SER ?= this
+						c:GRE ?= this
+						c:SAR ?= this
+						c:ROM ?= this
+						c:WAL ?= this
+						c:MOL ?= this
+						c:SWE ?= this
+						c:GBR ?= this
+						c:FRA ?= this
+					}
+				}
+				change_relations = { country = ROOT value = 20 }
+			}
+		}
+	}
+}
+
+### For je_rp_lambert_london
+
+rp_lambert_dinner_button = {
+	name = "rp_lambert_dinner_button"
+	desc = "rp_lambert_dinner_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = rp_lambert_london_not_full_tt
+			NOT = {
+				je:je_rp_lambert_london ?= { "scripted_bar_progress(rp_lambert_london_bar)" >= 100 }
+			}
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_reachable_tt
+			rp_lambert_london_reachable = yes
+		}
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_london_gain_10_tt
+			rp_lambert_add_london = { VALUE = 10 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+	}
+}
+
+rp_lambert_portfolio_button = {
+	name = "rp_lambert_portfolio_button"
+	desc = "rp_lambert_portfolio_button_desc"
+
+	cooldown = { days = 1095 }
+
+	visible = {
+		exists = c:RUS
+	}
+
+	possible = {
+		in_default = no
+		custom_tooltip = {
+			text = rp_lambert_london_not_full_tt
+			NOT = {
+				je:je_rp_lambert_london ?= { "scripted_bar_progress(rp_lambert_london_bar)" >= 100 }
+			}
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_reachable_tt
+			rp_lambert_london_reachable = yes
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_london_gain_12_tt
+			rp_lambert_add_london = { VALUE = 12 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_network }
+			custom_tooltip = {
+				text = rp_lambert_suspicion_gain_8_tt
+				rp_lambert_add_suspicion = { VALUE = 8 }
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+	}
+}
+
+rp_lambert_trade_button = {
+	name = "rp_lambert_trade_button"
+	desc = "rp_lambert_trade_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_lambert_london_trade }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_london_at_30_tt
+			je:je_rp_lambert_london ?= { "scripted_bar_progress(rp_lambert_london_bar)" >= 30 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_reachable_tt
+			rp_lambert_london_reachable = yes
+		}
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 80
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_trade_button_tt
+			set_variable = { name = rp_lambert_pending days = 180 }
+			trigger_event = { id = rp_lambert.40 popup = yes }
+		}
+	}
+}
+
+rp_lambert_credit_button = {
+	name = "rp_lambert_credit_button"
+	desc = "rp_lambert_credit_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_lambert_london_credit }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_london_at_60_tt
+			je:je_rp_lambert_london ?= { "scripted_bar_progress(rp_lambert_london_bar)" >= 60 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_reachable_tt
+			rp_lambert_london_reachable = yes
+		}
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 80
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_credit_button_tt
+			set_variable = { name = rp_lambert_pending days = 180 }
+			trigger_event = { id = rp_lambert.41 popup = yes }
+		}
+	}
+}
+
+rp_lambert_guarantee_button = {
+	name = "rp_lambert_guarantee_button"
+	desc = "rp_lambert_guarantee_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_lambert_london_answered }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_lambert_london_at_100_tt
+			je:je_rp_lambert_london ?= { "scripted_bar_progress(rp_lambert_london_bar)" >= 100 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_reachable_tt
+			rp_lambert_london_reachable = yes
+		}
+		custom_tooltip = {
+			text = rp_lambert_not_pending_tt
+			NOT = { has_variable = rp_lambert_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 80
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_lambert_guarantee_button_tt
+			set_variable = { name = rp_lambert_pending days = 180 }
+			trigger_event = { id = rp_lambert.42 popup = yes }
+		}
+	}
+}

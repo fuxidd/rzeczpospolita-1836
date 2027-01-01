@@ -1,0 +1,904 @@
+﻿# Events of je_rp_road_to_empire
+namespace = rp_empire
+
+# The claim is raised
+rp_empire.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_empire.1.d_habsburg
+				trigger = { var:rp_empire_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = rp_empire.1.d_wettyn
+				trigger = { var:rp_empire_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = rp_empire.1.d_czartoryski
+				trigger = { var:rp_empire_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_empire.1.d_bonaparte
+				trigger = { var:rp_empire_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_empire.1.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_empire.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_empire.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_empire_gain_10_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 10 name = rp_imperial_title_progress_bar }
+			}
+		}
+		custom_tooltip = {
+			text = rp_empire_courts_learn_30_tt
+			every_country = {
+				limit = { rp_empire_neighbour = yes }
+				trigger_event = { id = rp_empire.2 days = 30 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_empire.1.b
+		custom_tooltip = {
+			text = rp_empire_courts_learn_365_tt
+			every_country = {
+				limit = { rp_empire_neighbour = yes }
+				trigger_event = { id = rp_empire.2 days = 365 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_empire.1.c
+		trigger = {
+			var:rp_empire_house ?= flag:habsburg
+			c:AUS ?= { relations:root >= relations_threshold:cordial }
+		}
+		c:AUS ?= {
+			custom_tooltip = {
+				text = rp_empire_stance_recognized_tt
+				set_variable = rp_empire_recognized
+			}
+		}
+		change_relations = { country = c:AUS value = 10 }
+		add_modifier = {
+			name = modifier_rp_empire_habsburg_blessing
+			days = normal_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_empire_courts_learn_30_tt
+			every_country = {
+				limit = { rp_empire_neighbour = yes }
+				trigger_event = { id = rp_empire.2 days = 30 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+# Root: Russia, Prussia, Germany or Austria. The court learns of the claim
+rp_empire.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.2.t
+	desc = rp_empire.2.d
+	flavor = rp_empire.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:PLC
+		c:PLC ?= {
+			has_journal_entry = je_rp_road_to_empire
+			NOT = { has_variable = rp_imperial_title_recognized }
+		}
+		NOR = {
+			has_variable = rp_empire_recognized
+			has_variable = rp_empire_opposed
+		}
+	}
+
+	option = {
+		name = rp_empire.2.a
+		custom_tooltip = {
+			text = rp_empire_stance_recognized_tt
+			remove_variable = rp_empire_opposed
+			set_variable = rp_empire_recognized
+		}
+		change_relations = { country = c:PLC value = 20 }
+		hidden_effect = {
+			save_scope_as = rp_neighbour_scope
+			c:PLC ?= {
+				trigger_event = { id = rp_empire.3 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { c:PLC ?= { var:rp_empire_house ?= flag:habsburg } c:AUS ?= this }
+				add = 80
+			}
+			modifier = {
+				trigger = { c:PLC ?= { relations:root >= relations_threshold:amicable } }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = rp_empire.2.b
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_empire.2.c
+		default_option = yes
+		custom_tooltip = {
+			text = rp_empire_stance_opposed_tt
+			remove_variable = rp_empire_recognized
+			set_variable = rp_empire_opposed
+		}
+		change_relations = { country = c:PLC value = -20 }
+		hidden_effect = {
+			save_scope_as = rp_neighbour_scope
+			c:PLC ?= {
+				trigger_event = { id = rp_empire.4 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { c:PLC ?= { relations:root <= relations_threshold:poor } }
+				add = 40
+			}
+			modifier = {
+				trigger = { c:RUS ?= this }
+				add = 20
+			}
+			modifier = {
+				trigger = { c:PLC ?= { var:rp_empire_house ?= flag:czartoryski } c:RUS ?= this }
+				add = 20
+			}
+			modifier = {
+				trigger = { c:PLC ?= { var:rp_empire_house ?= flag:wettyn } c:PRU ?= this }
+				add = 20
+			}
+			modifier = {
+				trigger = { c:PLC ?= { var:rp_empire_house ?= flag:bonaparte } }
+				add = 20
+			}
+		}
+	}
+}
+
+# A court recognizes the title. scope:rp_neighbour_scope is set by the sender
+rp_empire.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.3.t
+	desc = rp_empire.3.d
+	flavor = rp_empire.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	option = {
+		name = rp_empire.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_empire_gain_5_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 5 name = rp_imperial_title_progress_bar }
+			}
+		}
+	}
+}
+
+# A court opposes the title
+rp_empire.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.4.t
+	desc = rp_empire.4.d
+	flavor = rp_empire.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	option = {
+		name = rp_empire.4.a
+		default_option = yes
+		custom_tooltip = rp_empire_opposed_monthly_tt
+	}
+}
+
+# An opposing court delivers a note
+rp_empire.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.5.t
+	desc = rp_empire.5.d
+	flavor = rp_empire.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 1095 }
+
+	trigger = {
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+		any_country = {
+				rp_empire_neighbour = yes
+				has_variable = rp_empire_opposed
+				NOT = { has_war_with = ROOT }
+				NOT = { has_truce_with = ROOT }
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				rp_empire_neighbour = yes
+				has_variable = rp_empire_opposed
+				NOT = { has_war_with = ROOT }
+				NOT = { has_truce_with = ROOT }
+			}
+			save_scope_as = rp_neighbour_scope
+		}
+	}
+
+	option = {
+		name = rp_empire.5.a
+		change_relations = { country = scope:rp_neighbour_scope value = -15 }
+		custom_tooltip = {
+			text = rp_empire_gain_5_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 5 name = rp_imperial_title_progress_bar }
+			}
+		}
+		custom_tooltip = {
+			text = rp_empire_may_use_force_tt
+			scope:rp_neighbour_scope = {
+				trigger_event = { id = rp_empire.12 days = 14 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_empire.5.b
+		default_option = yes
+		change_relations = { country = scope:rp_neighbour_scope value = 15 }
+		custom_tooltip = {
+			text = rp_empire_loss_15_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = -15 name = rp_imperial_title_progress_bar }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = {
+		name = rp_empire.5.c
+		custom_tooltip = {
+			text = rp_empire_opposition_withdrawn_tt
+			scope:rp_neighbour_scope = { remove_variable = rp_empire_opposed }
+		}
+		add_modifier = {
+			name = modifier_rp_empire_concessions
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# Republican pamphlets
+rp_empire.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.6.t
+	desc = rp_empire.6.d
+	flavor = rp_empire.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	option = {
+		name = rp_empire.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_empire_gain_5_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 5 name = rp_imperial_title_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_empire_pamphlets_banned
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_empire.6.b
+		custom_tooltip = {
+			text = rp_empire_loss_5_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = -5 name = rp_imperial_title_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_empire_charter
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Lithuania asks for its place in the title
+rp_empire.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.7.t
+	desc = rp_empire.7.d
+	flavor = rp_empire.7.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/rp_empire_vilnius.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_eagle_and_pahonia.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		NOR = {
+			has_variable = rp_unitary_proclaimed
+			has_variable = rp_accord_ruthenian
+		}
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+		owns_entire_state_region = STATE_VILNIUS
+	}
+
+	option = {
+		name = rp_empire.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_empire_gain_8_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 8 name = rp_imperial_title_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_empire_two_nations
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_empire.7.b
+		add_modifier = {
+			name = modifier_rp_empire_one_crown
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The regalia
+rp_empire.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.8.t
+	desc = rp_empire.8.d
+	flavor = rp_empire.8.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/rp_empire_wawel.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	option = {
+		name = rp_empire.8.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_empire_gain_8_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 8 name = rp_imperial_title_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_coronation_preparations
+			days = very_short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_empire.8.b
+		custom_tooltip = {
+			text = rp_empire_gain_2_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 2 name = rp_imperial_title_progress_bar }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Root: neighbour. The Commonwealth asks for recognition
+rp_empire.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.11.t
+	desc = rp_empire.11.d
+	flavor = rp_empire.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:PLC
+		c:PLC ?= {
+			has_journal_entry = je_rp_road_to_empire
+			NOT = { has_variable = rp_imperial_title_recognized }
+		}
+		NOT = { has_variable = rp_empire_recognized }
+	}
+
+	option = {
+		name = rp_empire.11.a
+		custom_tooltip = {
+			text = rp_empire_stance_recognized_tt
+			remove_variable = rp_empire_opposed
+			set_variable = rp_empire_recognized
+		}
+		change_relations = { country = c:PLC value = 10 }
+		hidden_effect = {
+			save_scope_as = rp_neighbour_scope
+			c:PLC ?= {
+				trigger_event = { id = rp_empire.3 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { c:PLC ?= { relations:root >= relations_threshold:amicable } }
+				add = 40
+			}
+			modifier = {
+				trigger = { has_truce_with = c:PLC }
+				add = 50
+			}
+			modifier = {
+				trigger = { c:PLC ?= { var:rp_empire_house ?= flag:habsburg } c:AUS ?= this }
+				add = 40
+			}
+		}
+	}
+
+	option = {
+		name = rp_empire.11.b
+		default_option = yes
+		hidden_effect = {
+			save_scope_as = rp_neighbour_scope
+			c:PLC ?= {
+				trigger_event = { id = rp_empire.13 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Root: neighbour. The Commonwealth has rejected our note
+rp_empire.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.12.t
+	desc = rp_empire.12.d
+	flavor = rp_empire.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:PLC
+		c:PLC ?= {
+			has_journal_entry = je_rp_road_to_empire
+			NOT = { has_variable = rp_imperial_title_recognized }
+		}
+		has_variable = rp_empire_opposed
+	}
+
+	option = {
+		name = rp_empire.12.a
+		trigger = {
+			rp_empire_can_use_force = yes
+		}
+		create_diplomatic_play = {
+			type = dp_humiliation
+			target_country = c:PLC
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				trigger = { country_rank >= rank_value:great_power }
+				add = 15
+			}
+		}
+	}
+
+	option = {
+		name = rp_empire.12.b
+		default_option = yes
+		custom_tooltip = rp_empire_no_force_tt
+		ai_chance = {
+			base = 75
+		}
+	}
+}
+
+# The request is declined
+rp_empire.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.13.t
+	desc = rp_empire.13.d
+	flavor = rp_empire.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_road_to_empire
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	option = {
+		name = rp_empire.13.a
+		default_option = yes
+		custom_tooltip = rp_empire_ask_again_tt
+	}
+}
+
+# The title is recognized, RZC can be formed
+rp_empire.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.20.t
+	desc = rp_empire.20.d
+	flavor = rp_empire.20.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		set_variable = rp_imperial_title_recognized
+		ruler ?= { save_scope_as = rp_ruler_scope }
+		every_country = {
+			limit = {
+				rp_empire_neighbour = yes
+				has_variable = rp_empire_opposed
+			}
+			change_relations = { country = ROOT value = -15 }
+		}
+		rp_empire_clear_stances = yes
+	}
+
+	option = {
+		name = rp_empire.20.a
+		default_option = yes
+		custom_tooltip = rp_empire_formation_unlocked_tt
+		add_loyalists = {
+			value = small_radicals
+			culture = cu:polish
+		}
+	}
+}
+
+# The coronation, after RZC is formed
+rp_empire.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_empire.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_empire.30.d_habsburg
+				trigger = { var:rp_empire_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = rp_empire.30.d_wettyn
+				trigger = { var:rp_empire_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = rp_empire.30.d_czartoryski
+				trigger = { var:rp_empire_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_empire.30.d_bonaparte
+				trigger = { var:rp_empire_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_empire.30.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_empire.30.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/rp_empire_coronation.dds"
+	}
+
+	minor_left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		c:RZC ?= this
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_empire.30.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_empire_grand_coronation
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_rp_coronation_preparations
+			days = very_short_modifier_time
+			multiplier = money_amount_multiplier_large
+		}
+		if = {
+			limit = { var:rp_empire_house ?= flag:habsburg }
+			add_modifier = {
+				name = modifier_rp_empire_house_habsburg
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = { var:rp_empire_house ?= flag:wettyn }
+			add_modifier = {
+				name = modifier_rp_empire_house_wettyn
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = { var:rp_empire_house ?= flag:czartoryski }
+			add_modifier = {
+				name = modifier_rp_empire_house_czartoryski
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = { var:rp_empire_house ?= flag:bonaparte }
+			add_modifier = {
+				name = modifier_rp_empire_house_bonaparte
+				days = long_modifier_time
+			}
+		}
+		else = {
+			add_modifier = {
+				name = modifier_rp_empire_house_other
+				days = long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_empire.30.b
+		add_modifier = {
+			name = modifier_rp_empire_modest_coronation
+			days = long_modifier_time
+		}
+		if = {
+			limit = { var:rp_empire_house ?= flag:habsburg }
+			add_modifier = {
+				name = modifier_rp_empire_house_habsburg
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = { var:rp_empire_house ?= flag:wettyn }
+			add_modifier = {
+				name = modifier_rp_empire_house_wettyn
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = { var:rp_empire_house ?= flag:czartoryski }
+			add_modifier = {
+				name = modifier_rp_empire_house_czartoryski
+				days = long_modifier_time
+			}
+		}
+		else_if = {
+			limit = { var:rp_empire_house ?= flag:bonaparte }
+			add_modifier = {
+				name = modifier_rp_empire_house_bonaparte
+				days = long_modifier_time
+			}
+		}
+		else = {
+			add_modifier = {
+				name = modifier_rp_empire_house_other
+				days = long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}

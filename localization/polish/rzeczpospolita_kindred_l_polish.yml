@@ -1,0 +1,11 @@
+﻿l_polish:
+ rp_kindred.1.t:0 "Druga Polska"
+ rp_kindred.1.d:0 "[SCOPE.sState('rp_kindred_state').GetName]: powstańcy wygrali, obca administracja spakowała akta, a na mapie Europy są teraz dwa państwa, które nazywają się tak samo. Delegacja nowego rządu przyjechała do nas z aktem przyłączenia. Brakuje na nim tylko jednego podpisu."
+ rp_kindred.1.d_protected:0 "[SCOPE.sState('rp_kindred_state').GetName]: minęło pięć lat pod naszą opieką. Urzędy piszą już na naszych drukach, a na granicy celnicy znają się po imieniu. Tamtejszy rząd znów przysłał akt przyłączenia i pyta, na co właściwie jeszcze czekamy."
+ rp_kindred.1.f:0 "Poczta od miesięcy odsyła listy zaadresowane po prostu „Polska” z dopiskiem: „Proszę podać którą”."
+ rp_kindred.1.a:0 "Podpiszmy. Jedna Polska wystarczy."
+ rp_kindred.1.b:0 "Najpierw opieka, potem unia."
+ rp_kindred.1.c:0 "Niech na razie rządzą się sami."
+ rp_kindred_ask_again_tt:0 "Jeśli będzie panował pokój, delegacja wróci z tą samą prośbą za #v 5 lat#!."
+ modifier_rp_kindred_union:0 "Jedna Polska"
+ modifier_rp_kindred_union_desc:0 "Ziemia, która sama wywalczyła sobie wolność, z własnej woli przyłączyła się do Rzeczypospolitej."

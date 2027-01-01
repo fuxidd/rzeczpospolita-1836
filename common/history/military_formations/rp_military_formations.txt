@@ -1,0 +1,209 @@
+﻿MILITARY_FORMATIONS = {
+	c:PLC ?= {
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_eastern_europe
+			name = plc_army_west
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_POSEN
+				count = 10
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_LESSER_POLAND
+				count = 7
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_MAZOVIA
+				count = 7
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_POSEN
+				count = 3
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_LESSER_POLAND
+				count = 2
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_MAZOVIA
+				count = 1
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_POSEN
+				count = 2
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_LESSER_POLAND
+				count = 1
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_MAZOVIA
+				count = 2
+			}
+
+			save_scope_as = plc_army_west_scope
+		}
+		create_character = {
+			template = rp_jan_skrzynecki
+			save_scope_as = jan_skrzynecki_gen
+		}
+		scope:jan_skrzynecki_gen = {
+			transfer_to_formation = scope:plc_army_west_scope
+		}
+		create_character = {
+			template = rp_jozef_bem
+			save_scope_as = jozef_bem_gen
+		}
+		scope:jozef_bem_gen = {
+			transfer_to_formation = scope:plc_army_west_scope
+		}
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_eastern_europe
+			name = plc_army_east
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_VILNIUS
+				count = 8
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_VOLHYNIA
+				count = 6
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_MAZOVIA
+				count = 6
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_VILNIUS
+				count = 3
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_VOLHYNIA
+				count = 3
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_MAZOVIA
+				count = 1
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_VILNIUS
+				count = 1
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_VOLHYNIA
+				count = 1
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_MAZOVIA
+				count = 1
+			}
+
+			save_scope_as = plc_army_east_scope
+		}
+		create_character = {
+			template = rp_henryk_dembinski
+			save_scope_as = henryk_dembinski_gen
+		}
+		scope:henryk_dembinski_gen = {
+			transfer_to_formation = scope:plc_army_east_scope
+		}
+		create_character = {
+			template = rp_ignacy_pradzynski
+			save_scope_as = ignacy_pradzynski_gen
+		}
+		scope:ignacy_pradzynski_gen = {
+			transfer_to_formation = scope:plc_army_east_scope
+		}
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_eastern_europe
+			name = plc_corps_north
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_COURLAND
+				count = 6
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_line_infantry
+				state_region = s:STATE_MAZOVIA
+				count = 2
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_lancers
+				state_region = s:STATE_COURLAND
+				count = 1
+			}
+
+			combat_unit = {
+				type = unit_type:combat_unit_type_cannon_artillery
+				state_region = s:STATE_COURLAND
+				count = 1
+			}
+
+			save_scope_as = plc_corps_north_scope
+		}
+		create_character = {
+			template = rp_wojciech_chrzanowski
+			save_scope_as = wojciech_chrzanowski_gen
+		}
+		scope:wojciech_chrzanowski_gen = {
+			transfer_to_formation = scope:plc_corps_north_scope
+		}
+		create_military_formation = {
+			type = fleet
+			hq_region = sr:region_eastern_europe
+			name = "Flota_Baltycka"
+
+			ship = {
+				type = ship_type:ship_type_ship_of_the_line
+				state_region = s:STATE_COURLAND
+				flagship = yes
+				count = 1
+			}
+			ship = {
+				type = ship_type:ship_type_frigate
+				state_region = s:STATE_COURLAND
+				count = 6
+			}
+		}
+	}
+}

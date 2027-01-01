@@ -1,0 +1,31 @@
+﻿# Expected by the game for every culture, as in 07_culture_standard_of_living.txt, 10_culture_cultural_acceptance_modifiers.txt
+# and 11_culture_fervor_target_modifiers.txt
+silesian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_silesian_standard_of_living_add = 1
+}
+
+silesian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_silesian_standard_of_living_add = 1
+}
+
+silesian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_silesian_cultural_acceptance_add = 1
+}
+
+silesian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_silesian_cultural_acceptance_add = 1
+}
+
+silesian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_silesian_add = 1
+}
+
+silesian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_silesian_add = 1
+}

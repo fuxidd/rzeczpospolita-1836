@@ -1,0 +1,149 @@
+﻿### For je_rp_saxon_germany
+
+rp_saxon_proclaim_button = {
+	name = "rp_saxon_proclaim_button"
+	desc = "rp_saxon_proclaim_button_desc"
+
+	visible = {
+		var:rp_saxon_stage ?= 4
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_saxon_regions_goal_tt
+			rp_saxon_holds_enough = yes
+		}
+		custom_tooltip = {
+			text = rp_saxon_nationalism_tt
+			OR = {
+				has_technology_researched = nationalism
+				c:SAX ?= { has_technology_researched = nationalism }
+			}
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_saxon_no_germany_tt
+			NOT = { exists = c:GER }
+		}
+		custom_tooltip = {
+			text = rp_saxon_not_pending_tt
+			NOT = { has_variable = rp_saxon_proclamation_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_saxon_proclaim_tt
+			set_variable = { name = rp_saxon_proclamation_pending days = 180 }
+			trigger_event = { id = rp_saxony.5 popup = yes }
+		}
+	}
+}
+
+rp_saxon_invite_button = {
+	name = "rp_saxon_invite_button"
+	desc = "rp_saxon_invite_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		has_variable = rp_saxon_stage
+	}
+
+	possible = {
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_saxon_invite_possible_tt
+			any_country = {
+				rp_can_be_invited_by_saxony = yes
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_saxon_invite_tt
+			save_scope_as = rp_inviter
+			random_country = {
+				limit = { rp_can_be_invited_by_saxony = yes }
+				save_scope_as = rp_invited
+				trigger_event = { id = rp_saxony.10 days = 14 popup = yes }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_envoys
+			days = 730
+		}
+	}
+}
+
+rp_saxon_hand_over_button = {
+	name = "rp_saxon_hand_over_button"
+	desc = "rp_saxon_hand_over_button_desc"
+
+	visible = {
+		any_scope_state = {
+			rp_state_can_go_to_saxony = yes
+			rp_state_is_under_recovery = no
+		}
+	}
+
+	possible = {
+		is_at_war = no
+		exists = c:SAX
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_saxon_hand_over_tt
+			rp_saxon_hand_over_lands = yes
+			rp_saxon_count_regions = yes
+			c:SAX ?= { rp_saxon_refresh_loyalty = yes }
+		}
+	}
+}
+
+rp_saxon_privileges_button = {
+	name = "rp_saxon_privileges_button"
+	desc = "rp_saxon_privileges_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = {
+		exists = c:SAX
+	}
+
+	possible = {
+		in_default = no
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_privileges
+				days = normal_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+	}
+}

@@ -1,0 +1,8 @@
+﻿OES = {
+	# Red, white and red, the old colours of the archduchy
+	flag_definition = {
+		coa = AUS_republic
+		subject_canton = AUS_republic
+		priority = 1
+	}
+}

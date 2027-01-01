@@ -1,0 +1,28 @@
+﻿COUNTRIES = {
+	c:PLC ?= {
+		rp_effect_starting_technology_commonwealth = yes
+		effect_starting_politics_conservative = yes
+		set_tax_level = medium
+
+		activate_law = law_type:law_monarchy
+		activate_law = law_type:law_landed_voting
+		activate_law = law_type:law_freedom_of_conscience
+		activate_law = law_type:law_professional_army
+		activate_law = law_type:law_racial_segregation
+		activate_law = law_type:law_appointed_bureaucrats
+		activate_law = law_type:law_interventionism
+		activate_law = law_type:law_mercantilism
+		activate_law = law_type:law_land_based_taxation
+		activate_law = law_type:law_tenant_farmers
+		activate_law = law_type:law_local_police
+		activate_law = law_type:law_religious_schools
+		activate_law = law_type:law_censorship
+		activate_law = law_type:law_no_workers_rights
+		activate_law = law_type:law_no_womens_rights
+		activate_law = law_type:law_migration_controls
+
+		add_journal_entry = {
+			type = je_plc_great_election
+		}
+	}
+}

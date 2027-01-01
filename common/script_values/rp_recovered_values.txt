@@ -1,0 +1,109 @@
+﻿# Used by je_rp_recovered_lands
+
+# Share of Polish peasants, farmers and laborers that leaves the Polish heartland with every wave of settlement
+rp_recovered_settler_ratio = 0.02
+# Share of Silesians and Germans who declare themselves Polish in the census
+rp_recovered_census_silesian = 0.15
+rp_recovered_census_german = 0.03
+
+# Whole state regions of the realm of the Piasts
+rp_recovered_lands_goal = 6
+# New Polish homelands among the four lands that were not Polish in 1836
+rp_recovered_homelands_goal = 2
+
+# Scope: state. Poles and Silesians together, 0 to 1
+rp_recovered_native_share = {
+	value = 0
+	add = "culture_percent_state(cu:polish)"
+	add = "culture_percent_state(cu:silesian)"
+}
+
+# Scope: the Commonwealth. 0 to 6
+rp_recovered_lands_held = {
+	value = 0
+	if = {
+		limit = { owns_entire_state_region = STATE_WEST_PRUSSIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_POMERANIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_LUBUSZ_LAND }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_LOWER_SILESIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_UPPER_SILESIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_LUSATIA }
+		add = 1
+	}
+}
+
+# Scope: the Commonwealth. 0 to 4
+rp_recovered_homelands_held = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			rp_state_is_lost_piast_land = yes
+			state_region = { is_homeland = cu:polish }
+		}
+		add = 1
+	}
+}
+
+rp_recovered_progress = {
+	value = rp_recovered_homelands_held
+	max = rp_recovered_homelands_goal
+	add = rp_recovered_lands_held
+}
+
+rp_recovered_left = {
+	value = rp_recovered_lands_goal
+	add = rp_recovered_homelands_goal
+	subtract = rp_recovered_progress
+}
+
+# Scope: state. Share of the Germans that turns radical every half a year while the state is under the ministry
+rp_recovered_pressure_value = {
+	value = 0.01
+	if = {
+		limit = { has_modifier = modifier_rp_recovered_schools }
+		add = 0.01
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_recovered_census }
+		add = 0.01
+	}
+	if = {
+		limit = {
+			owner ?= { has_modifier = modifier_rp_recovered_course_firm }
+		}
+		add = 0.005
+	}
+	if = {
+		limit = {
+			owner ?= { has_modifier = modifier_rp_recovered_course_patient }
+		}
+		subtract = 0.005
+	}
+	# The police keeps the most outspoken off the streets
+	if = {
+		limit = {
+			owner ?= {
+				institution_investment_level = {
+					institution = institution_police
+					value >= 3
+				}
+			}
+		}
+		multiply = 0.6
+	}
+}

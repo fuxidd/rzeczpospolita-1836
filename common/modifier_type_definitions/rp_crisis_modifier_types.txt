@@ -1,0 +1,17 @@
+﻿# Expected by the game for every movement type, as in 08_movement_modifier_types.txt
+state_pop_support_movement_rp_confederation_add = {
+	decimals = 1
+	color = neutral
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_pop_support_movement_rp_confederation_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}

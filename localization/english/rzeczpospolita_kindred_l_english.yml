@@ -1,0 +1,11 @@
+﻿l_english:
+ rp_kindred.1.t:0 "The Other Poland"
+ rp_kindred.1.d:0 "[SCOPE.sState('rp_kindred_state').GetName]: the insurgents have won, the foreign administration has packed up its files, and the map of Europe now shows two states with the same name. A delegation of the new government has come to us with an act of union. It lacks only one signature."
+ rp_kindred.1.d_protected:0 "[SCOPE.sState('rp_kindred_state').GetName]: five years have passed under our protection. The offices already write on our forms, and the customs officers on the border are on first-name terms. The local government has sent the act of union again and asks what exactly we are still waiting for."
+ rp_kindred.1.f:0 "For months the post office has been returning letters addressed simply to “Poland” with the note: “Please specify which one.”"
+ rp_kindred.1.a:0 "Let us sign. One Poland is enough."
+ rp_kindred.1.b:0 "Protection first, union later."
+ rp_kindred.1.c:0 "Let them govern themselves for now."
+ rp_kindred_ask_again_tt:0 "If there is peace, the delegation will return with the same request in #v 5 years#!."
+ modifier_rp_kindred_union:0 "One Poland"
+ modifier_rp_kindred_union_desc:0 "A land that won its own freedom has joined the Commonwealth of its own free will."

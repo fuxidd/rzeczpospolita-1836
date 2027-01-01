@@ -1,0 +1,64 @@
+﻿# Used by the unitary and the federal path
+
+# Share of Poles above which a state can be declared a Polish homeland
+rp_homeland_claim_share = 0.3
+# Share above which Poles are no longer a minority: the declaration meets less resistance and settlement ends
+rp_homeland_polish_share = 0.5
+
+# States that are already mostly Polish send settlers, states below rp_homeland_polish_share receive them
+rp_heartland_polish_share = 0.7
+rp_settler_ratio = 0.01
+
+# Scope: state. Share of the minorities that turns radical every half a year while the state is being polonised
+rp_nations_pressure_value = {
+	value = 0.01
+	if = {
+		limit = {
+			owner ?= { has_modifier = modifier_rp_unitary_state }
+		}
+		add = 0.005
+	}
+	if = {
+		limit = {
+			owner ?= { has_modifier = modifier_rp_polish_schools }
+		}
+		add = 0.01
+	}
+	if = {
+		limit = {
+			owner ?= {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+		}
+		add = 0.005
+	}
+	if = {
+		limit = {
+			owner ?= { has_modifier = modifier_rp_native_language_tolerated }
+		}
+		subtract = 0.005
+	}
+	# The police keeps the most outspoken off the streets
+	if = {
+		limit = {
+			owner ?= {
+				institution_investment_level = {
+					institution = institution_police
+					value >= 3
+				}
+			}
+		}
+		multiply = 0.6
+	}
+}
+
+# Months. The homelands commission works for 15 years at most. Once its task is done, 5 more years are left for further homelands
+rp_homelands_term = 180
+rp_homelands_last_term = 60
+
+# Months. After the Ruthenian accord the union sejm sits for 15 years at most, 5 when no nation within our borders waits for an accord
+rp_federation_term = 180
+rp_federation_last_term = 60

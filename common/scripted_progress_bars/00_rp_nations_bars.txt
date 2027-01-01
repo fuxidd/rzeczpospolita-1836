@@ -1,0 +1,498 @@
+﻿### For je_rp_unitary_poland. A well-run unification takes about ten years
+
+rp_unification_progress_bar = {
+	name = "rp_unification_progress_bar"
+	desc = "rp_unification_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				is_subject = no
+			}
+			add = {
+				desc = "rp_unitary_from_commission"
+				value = 0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				government_legitimacy >= 50
+			}
+			add = {
+				desc = "rp_nations_from_legitimacy"
+				value = 0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				bureaucracy >= 0
+			}
+			add = {
+				desc = "rp_nations_from_bureaucracy"
+				value = 0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				institution_investment_level = {
+					institution = institution_schools
+					value >= 2
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_schools"
+				value = 0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				has_modifier = modifier_rp_polish_schools
+			}
+			add = {
+				desc = "rp_unitary_from_polish_schools"
+				value = 0.15
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_citizenship"
+				value = 0.15
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				culture_percent_country = {
+					target = cu:polish
+					value >= 0.6
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_majority"
+				value = 0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				rp_king_favours_unitary = yes
+			}
+			add = {
+				desc = "rp_nations_king_supports"
+				value = 0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				rp_king_favours_federation = yes
+			}
+			add = {
+				desc = "rp_nations_king_resists"
+				value = -0.1
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_open_citizenship"
+				value = -0.15
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+				any_scope_state = {
+					is_incorporated = yes
+					turmoil >= 0.25
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = -0.3
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+### For je_rp_federation
+
+# Bars shown together define their look with textures instead of default/default_green/default_bad:
+# the journal gives such bars a taller slot, so stacked bars keep an even gap.
+rp_ruthenian_accord_progress_bar = {
+	name = "rp_ruthenian_accord_progress_bar"
+	desc = "rp_ruthenian_accord_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				rp_holds_ruthenia = yes
+			}
+			add = {
+				desc = "rp_accord_from_ruthenia"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				government_legitimacy >= 50
+			}
+			add = {
+				desc = "rp_nations_from_legitimacy"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				bureaucracy >= 0
+			}
+			add = {
+				desc = "rp_nations_from_bureaucracy"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_privileges_ruthenian
+			}
+			add = {
+				desc = "rp_accord_from_privileges"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_accord_from_open_citizenship"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_king_favours_federation = yes
+			}
+			add = {
+				desc = "rp_nations_king_supports"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_king_favours_unitary = yes
+			}
+			add = {
+				desc = "rp_nations_king_resists"
+				value = -0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_accord_from_closed_citizenship"
+				value = -0.8
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					turmoil >= 0.25
+					state_region = {
+						OR = {
+							is_homeland = cu:ukrainian
+							is_homeland = cu:byelorussian
+						}
+					}
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_holds_ruthenia = no
+			}
+			add = {
+				desc = "rp_accord_without_ruthenia"
+				value = -5
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+rp_latvian_accord_progress_bar = {
+	name = "rp_latvian_accord_progress_bar"
+	desc = "rp_latvian_accord_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				rp_holds_latvia = yes
+			}
+			add = {
+				desc = "rp_accord_from_latvia"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				government_legitimacy >= 50
+			}
+			add = {
+				desc = "rp_nations_from_legitimacy"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				bureaucracy >= 0
+			}
+			add = {
+				desc = "rp_nations_from_bureaucracy"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_privileges_latvian
+			}
+			add = {
+				desc = "rp_accord_from_privileges"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_accord_from_open_citizenship"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_king_favours_federation = yes
+			}
+			add = {
+				desc = "rp_nations_king_supports"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_king_favours_unitary = yes
+			}
+			add = {
+				desc = "rp_nations_king_resists"
+				value = -0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_accord_from_closed_citizenship"
+				value = -0.8
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					turmoil >= 0.25
+					state_region = {
+						is_homeland = cu:latvian
+					}
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_holds_latvia = no
+			}
+			add = {
+				desc = "rp_accord_without_latvia"
+				value = -5
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+rp_silesian_accord_progress_bar = {
+	name = "rp_silesian_accord_progress_bar"
+	desc = "rp_silesian_accord_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				rp_holds_silesia = yes
+			}
+			add = {
+				desc = "rp_accord_from_silesia"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				government_legitimacy >= 50
+			}
+			add = {
+				desc = "rp_nations_from_legitimacy"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				bureaucracy >= 0
+			}
+			add = {
+				desc = "rp_nations_from_bureaucracy"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_privileges_silesian
+			}
+			add = {
+				desc = "rp_accord_from_privileges"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_accord_from_open_citizenship"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_king_favours_federation = yes
+			}
+			add = {
+				desc = "rp_nations_king_supports"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_king_favours_unitary = yes
+			}
+			add = {
+				desc = "rp_nations_king_resists"
+				value = -0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_accord_from_closed_citizenship"
+				value = -0.8
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					turmoil >= 0.25
+					state_region = {
+						is_homeland = cu:silesian
+					}
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				rp_holds_silesia = no
+			}
+			add = {
+				desc = "rp_accord_without_silesia"
+				value = -5
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

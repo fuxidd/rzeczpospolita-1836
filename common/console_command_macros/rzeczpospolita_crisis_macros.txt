@@ -1,0 +1,40 @@
+﻿# Testing only. Available in the console when the game runs in debug mode.
+plc_crisis_open = {
+	args = 0
+	commands = {
+		"event rp_crisis_debug.1 PLC"
+	}
+	description = "Crisis of the monarchy: opens the entry within a month"
+}
+
+plc_crisis = {
+	args = 0
+	commands = {
+		"event rp_crisis_debug.2 PLC"
+	}
+	description = "Crisis of the monarchy: crisis +25"
+}
+
+plc_revolution = {
+	args = 0
+	commands = {
+		"event rp_crisis.10 PLC"
+	}
+	description = "Crisis of the monarchy: the republican ultimatum"
+}
+
+plc_rokosz = {
+	args = 0
+	commands = {
+		"event rp_crisis.20 PLC"
+	}
+	description = "Crisis of the monarchy: the magnate ultimatum"
+}
+
+plc_republic = {
+	args = 0
+	commands = {
+		"event rp_crisis.30 PLC"
+	}
+	description = "Crisis of the monarchy: the republic is founded"
+}

@@ -1,0 +1,137 @@
+﻿# Used by je_rp_recovered_lands
+
+# Scope: state. The western lands of the first Piasts, and Prussia
+rp_state_is_recovered_land = {
+	OR = {
+		state_region = s:STATE_WEST_PRUSSIA
+		state_region = s:STATE_EAST_PRUSSIA
+		state_region = s:STATE_POMERANIA
+		state_region = s:STATE_LUBUSZ_LAND
+		state_region = s:STATE_LOWER_SILESIA
+		state_region = s:STATE_UPPER_SILESIA
+		state_region = s:STATE_LUSATIA
+	}
+}
+
+# Scope: state. Lands that were not Polish homelands in 1836
+rp_state_is_lost_piast_land = {
+	OR = {
+		state_region = s:STATE_POMERANIA
+		state_region = s:STATE_LUBUSZ_LAND
+		state_region = s:STATE_LOWER_SILESIA
+		state_region = s:STATE_LUSATIA
+	}
+}
+
+# Scope: state. Wanted both by unitary Poland and by the Germany of the Wettins, see rp_recovered.11
+rp_state_is_oder_land = {
+	OR = {
+		state_region = s:STATE_POMERANIA
+		state_region = s:STATE_LUBUSZ_LAND
+		state_region = s:STATE_LUSATIA
+	}
+}
+
+# Scope: state. The king has decided that this land belongs to Poland, so it no longer counts for Germany
+rp_state_is_reserved_for_poland = {
+	rp_state_is_oder_land = yes
+	OR = {
+		c:PLC ?= { var:rp_oder_choice ?= flag:poland }
+		c:RZC ?= { var:rp_oder_choice ?= flag:poland }
+	}
+}
+
+# Scope: the Commonwealth. The same king promises the Oder to Warsaw and to Dresden
+rp_oder_is_disputed = {
+	has_journal_entry = je_rp_recovered_lands
+	NOT = { has_variable = rp_oder_choice }
+	rp_has_wettin_union = yes
+	OR = {
+		has_journal_entry = je_rp_saxon_germany
+		has_variable = rp_saxon_germany_proclaimed
+		any_country = {
+			rp_wettin_crown_in_union = yes
+			any_scope_state = { rp_state_is_oder_land = yes }
+		}
+	}
+}
+
+# Scope: state. The Ministry of the Recovered Lands decides here, not the homelands commission
+rp_state_is_under_recovery = {
+	rp_state_is_recovered_land = yes
+	owner ?= { has_journal_entry = je_rp_recovered_lands }
+}
+
+# Scope: state. Can receive Polish settlers, also before it is incorporated
+rp_state_awaits_recovery_settlers = {
+	rp_state_is_recovered_land = yes
+	culture_percent_state = {
+		target = cu:polish
+		value < rp_homeland_polish_share
+	}
+	NOT = { has_modifier = modifier_rp_recovered_settlement }
+}
+
+# Scope: state. Silesians count together with Poles
+rp_state_can_become_recovered_homeland = {
+	rp_state_is_recovered_land = yes
+	is_incorporated = yes
+	turmoil < 0.25
+	rp_recovered_native_share >= rp_homeland_claim_share
+	state_region = {
+		NOT = { is_homeland = cu:polish }
+	}
+}
+
+# Scope: state. The same rule as for the vanilla name of Lower Silesia
+rp_owner_names_in_polish = {
+	owner = {
+		any_primary_culture = {
+			cu:polish ?= this
+		}
+		NOT = {
+			any_primary_culture = {
+				has_discrimination_trait = language_germanophone
+			}
+		}
+	}
+}
+
+# Scope: state
+rp_owner_names_in_german = {
+	owner = {
+		any_primary_culture = { has_discrimination_trait = language_germanophone }
+	}
+}
+
+# Scope: state. The names on the map no longer match the language of the owner
+rp_western_names_are_outdated = {
+	trigger_if = {
+		limit = { rp_owner_names_in_polish = yes }
+		NOT = { var:rp_names_given ?= flag:polish }
+	}
+	trigger_else_if = {
+		limit = { rp_owner_names_in_german = yes }
+		NOT = { var:rp_names_given ?= flag:german }
+	}
+	trigger_else = {
+		NOT = { var:rp_names_given ?= flag:other }
+	}
+}
+
+# Scope: state
+rp_state_has_western_names = {
+	state_region = {
+		OR = {
+			s:STATE_POMERANIA ?= this
+			s:STATE_HITHER_POMERANIA ?= this
+			s:STATE_LUBUSZ_LAND ?= this
+			s:STATE_LUSATIA ?= this
+		}
+	}
+}
+
+# Scope: country
+rp_holds_recovered_land = {
+	any_scope_state = { rp_state_is_recovered_land = yes }
+}

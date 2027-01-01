@@ -1,0 +1,27 @@
+﻿# Vienna is ours, but its lands are still governed from Warsaw. Also covers games in which event rp_habsburg.16 has already passed
+rp_habsburg_restore_austria_decision = {
+	is_shown = {
+		rp_habsburg_can_restore_austria = yes
+	}
+
+	possible = {
+		is_subject = no
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_habsburg_not_pending_tt
+			NOT = { has_variable = rp_habsburg_pending }
+		}
+	}
+
+	when_taken = {
+		custom_tooltip = {
+			text = rp_habsburg_archduchy_choice_tt
+			set_variable = { name = rp_habsburg_pending days = 180 }
+			trigger_event = { id = rp_habsburg.21 popup = yes }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

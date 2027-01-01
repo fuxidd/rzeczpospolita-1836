@@ -1,0 +1,169 @@
+﻿# Used by je_rp_france_eagle and je_rp_france_new_duchy
+
+# Scope: country. A Bonaparte elected by the nobility still wears the Polish crown
+rp_france_bonaparte_reigns = {
+	rp_is_commonwealth = yes
+	has_variable = plc_election_finished
+	country_has_monarchy_law = yes
+	ruler_is_bonapartist = yes
+}
+
+# France fights a civil war, or the rebels have already raised their banners and the war is about to begin
+rp_france_civil_war_ongoing = {
+	c:FRA ?= {
+		OR = {
+			any_enemy_in_war = { is_revolutionary = yes }
+			any_diplomatic_play = {
+				is_diplomatic_play_type = dp_revolution
+				target ?= { c:FRA ?= this }
+			}
+		}
+	}
+}
+
+# A Bonaparte rules in Paris and nobody disputes it with arms
+rp_france_empire_restored = {
+	c:FRA ?= {
+		ruler_is_bonapartist = yes
+		is_revolutionary = no
+	}
+	rp_france_civil_war_ongoing = no
+}
+
+# France shares its king with the Commonwealth
+rp_france_in_union = {
+	c:FRA ?= {
+		is_subject_type = subject_type_personal_union
+		overlord ?= { rp_is_commonwealth = yes }
+	}
+}
+
+# Scope: country. Nothing that is already under way prevents the king from acting
+rp_france_can_act = {
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	exists = c:FRA
+	c:FRA ?= {
+		is_subject = no
+		NOT = { has_war_with = ROOT }
+	}
+	custom_tooltip = {
+		text = rp_france_not_moving_tt
+		NOR = {
+			has_variable = rp_france_moving
+			has_variable = rp_france_reckoning
+			has_variable = rp_france_revolution
+			has_variable = rp_france_war
+			has_variable = rp_france_victory_pending
+		}
+	}
+}
+
+# Scope: the Commonwealth. A choice left open after a failed attempt loses its bold options together with the support
+rp_france_support_holds = {
+	je:je_rp_france_eagle ?= {
+		"scripted_bar_progress(rp_france_support_bar)" >= 75
+	}
+}
+
+# Scope: country. A computer-led Commonwealth never overthrows France played by a person
+rp_france_ai_leaves_players_alone = {
+	OR = {
+		is_player = yes
+		c:FRA ?= { is_player = no }
+	}
+}
+
+# Scope: character. A Bonaparte known to history who wears no crown and waits for none
+rp_france_is_free_kin = {
+	is_historical = yes
+	var:dynasty_var ?= flag:house_bonaparte
+	is_in_void = no
+	NOR = {
+		has_role_of_type = ruler
+		has_role_of_type = heir
+	}
+}
+
+# Scope: the Commonwealth. The Bonapartes have lost Paris again, and their cousin still reigns in Warsaw
+rp_france_empire_is_lost = {
+	has_variable = rp_france_throne_won
+	NOT = { has_variable = rp_france_league }
+	NOT = { has_variable = rp_france_closed }
+	rp_france_bonaparte_reigns = yes
+	is_subject = no
+	is_revolutionary = no
+	rp_france_civil_war_ongoing = no
+	c:FRA ?= {
+		is_subject = no
+		is_revolutionary = no
+		NOT = { ruler_is_bonapartist = yes }
+	}
+}
+
+# Scope: France. The chambers are voting on the end of the monarchy
+rp_france_votes_republic = {
+	OR = {
+		is_enacting_law = law_type:law_presidential_republic
+		is_enacting_law = law_type:law_parliamentary_republic
+		is_enacting_law = law_type:law_council_republic
+		is_enacting_law = law_type:law_corporate_state
+		is_enacting_law = law_type:law_theocracy
+	}
+}
+
+# Scope: country. The courts that guard the order of the Congress of Vienna
+rp_france_guards_balance = {
+	OR = {
+		c:GBR ?= this
+		c:AUS ?= this
+		c:PRU ?= this
+		c:RUS ?= this
+		c:GER ?= this
+	}
+	is_subject = no
+	is_revolutionary = no
+	country_rank >= rank_value:major_power
+	NOT = { ruler_is_bonapartist = yes }
+}
+
+# Scope: country. A small German court that prefers the protection of Paris to the orders of Berlin
+rp_france_rhine_candidate = {
+	NOR = {
+		rp_is_commonwealth = yes
+		c:FRA ?= this
+		c:PRU ?= this
+		c:AUS ?= this
+		c:GER ?= this
+	}
+	is_subject = no
+	is_player = no
+	is_at_war = no
+	is_revolutionary = no
+	is_country_type = recognized
+	country_rank < rank_value:major_power
+	OR = {
+		country_has_primary_culture = cu:north_german
+		country_has_primary_culture = cu:south_german
+	}
+	capital = {
+		is_in_geographic_region = geographic_region_german_confederation
+	}
+}
+
+# Scope: country. The Confederation of the Rhine stands and its protector is on our side
+rp_france_rhine_stands = {
+	c:RHN ?= {
+		overlord ?= {
+			OR = {
+				c:FRA ?= this
+				rp_is_commonwealth = yes
+			}
+		}
+	}
+}
+
+# Scope: state. Royal Prussia, which the new Duchy claims
+rp_france_state_is_goal = {
+	state_region = s:STATE_WEST_PRUSSIA
+}

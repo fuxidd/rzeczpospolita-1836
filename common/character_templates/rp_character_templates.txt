@@ -1,0 +1,88 @@
+﻿REPLACE:agitator_ludwik_mieroslawski = {
+	first_name = Ludwik
+	last_name = Mieroslawski
+	female = no
+	dna = dna_ludwik_mieroslawski
+	historical = yes
+	birth_date = 1814.1.17
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_radical
+	home_region = STATE_POSEN
+	traits = {
+		celebrity_commander
+		inspirational_orator
+		literary
+	}
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			OR = {
+				c:POL ?= this
+				c:PLC ?= this
+				c:RZC ?= this
+				AND = {
+					c:PRU ?= this
+					NOT = { exists = c:POL }
+				}
+				AND = {
+					c:GER ?= this
+					NOT = { exists = c:POL }
+				}
+				AND = {
+					c:RUS ?= this
+					NOT = { exists = c:POL }
+				}
+			}
+		}
+        interest_group_trigger = {
+            ig_counts_as_marginal = no
+	        is_interest_group_type = ig_petty_bourgeoisie
+        }
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1871.1.28
+		#guaranteed to spawn if possible
+	}
+}
+
+REPLACE:RUS_jozef_pilsudski = { # Józef Piłsudski, Chief of State of Poland
+    first_name = Jozef_2
+    last_name = Pilsudski
+    female = no
+    dna = dna_josef_pilsudski
+    historical = yes
+    birth_date = 1867.12.5 # Died: 1935, age 67
+    culture = cu:polish
+    religion = rel:catholic
+    interest_group = ig_petty_bourgeoisie
+    ideology = ideology_republican_leader
+    home_region = STATE_LITHUANIA # Zułowo
+    traits = {
+        ambitious
+        persistent
+        charismatic
+        convoy_raider_commander
+    }
+    agitator_usage = {
+        country_trigger = {
+            has_dlc_feature = ip5_content
+            OR = {
+				c:PLC ?= this
+				c:RZC ?= this
+				AND = {
+					c:RUS ?= this
+					NOT = { exists = c:PLC }
+					NOT = { exists = c:RZC }
+				}
+			}
+        }
+        interest_group_trigger = {
+            ig_counts_as_marginal = no
+            is_interest_group_type = ig_petty_bourgeoisie
+        }
+        earliest_usage_date = 1905.1.1  # influential leader of PPS at this point
+        latest_usage_date = 1935.1.1 # died of liver cancer, 1935, age 67
+        chance = 50
+    }
+}

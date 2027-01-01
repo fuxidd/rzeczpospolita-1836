@@ -1,0 +1,103 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_habsburg_macros.txt
+namespace = rp_habsburg_debug
+
+# Full trust of Vienna
+rp_habsburg_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_loyalty
+	}
+
+	immediate = {
+		je:je_rp_habsburg_loyalty ?= {
+			add_progress = { value = 100 name = rp_habsburg_trust_bar }
+		}
+	}
+}
+
+# Full support in Bohemia and Hungary
+rp_habsburg_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+	}
+
+	immediate = {
+		je:je_rp_habsburg_inheritance ?= {
+			add_progress = { value = 100 name = rp_habsburg_bohemia_bar }
+			add_progress = { value = 100 name = rp_habsburg_hungary_bar }
+		}
+	}
+}
+
+# Bohemia and Moravia become ours
+rp_habsburg_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		s:STATE_BOHEMIA = {
+			every_scope_state = {
+				limit = { NOT = { owner = ROOT } }
+				set_state_owner = ROOT
+			}
+		}
+		s:STATE_MORAVIA = {
+			every_scope_state = {
+				limit = { NOT = { owner = ROOT } }
+				set_state_owner = ROOT
+			}
+		}
+	}
+}
+
+# Hungary leaves Austria and becomes independent, friendly to us
+rp_habsburg_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		exists = c:HUN
+	}
+
+	immediate = {
+		c:HUN ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			change_relations = { country = ROOT value = 100 }
+		}
+	}
+}
+
+# Vienna and the hereditary lands become ours. The decision to restore the archduchy appears
+rp_habsburg_debug.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		s:STATE_AUSTRIA = {
+			every_scope_state = {
+				limit = { NOT = { owner = ROOT } }
+				set_state_owner = ROOT
+			}
+		}
+		s:STATE_STYRIA = {
+			every_scope_state = {
+				limit = { NOT = { owner = ROOT } }
+				set_state_owner = ROOT
+			}
+		}
+		s:STATE_TYROL = {
+			every_scope_state = {
+				limit = { NOT = { owner = ROOT } }
+				set_state_owner = ROOT
+			}
+		}
+	}
+}

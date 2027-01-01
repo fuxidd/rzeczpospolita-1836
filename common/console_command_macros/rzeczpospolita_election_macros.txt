@@ -1,0 +1,56 @@
+﻿# Testing only. Available in the console when the game runs in debug mode.
+plc_wettyn = {
+	args = 0
+	commands = {
+		"event plc_election_debug.1 PLC"
+	}
+	description = "Great Election: Wettin support +25"
+}
+
+plc_czartoryski = {
+	args = 0
+	commands = {
+		"event plc_election_debug.2 PLC"
+	}
+	description = "Great Election: Czartoryski support +25"
+}
+
+plc_bonaparte = {
+	args = 0
+	commands = {
+		"event plc_election_debug.3 PLC"
+	}
+	description = "Great Election: Bonaparte support +25"
+}
+
+plc_win_wettyn = {
+	args = 0
+	commands = {
+		"event plc_election.1 PLC"
+	}
+	description = "Great Election: Wettin wins at once"
+}
+
+plc_win_czartoryski = {
+	args = 0
+	commands = {
+		"event plc_election.2 PLC"
+	}
+	description = "Great Election: Czartoryski wins at once"
+}
+
+plc_win_bonaparte = {
+	args = 0
+	commands = {
+		"event plc_election.3 PLC"
+	}
+	description = "Great Election: Bonaparte wins at once"
+}
+
+plc_win_habsburg = {
+	args = 0
+	commands = {
+		"event plc_election.4 PLC"
+	}
+	description = "Great Election: no candidate, Habsburg wins at once"
+}

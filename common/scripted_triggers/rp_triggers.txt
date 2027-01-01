@@ -1,0 +1,22 @@
+﻿# Blokada wyjscia z bloku: PLC (przed cesarstwem) z Habsburgiem na tronie.
+# Podpiete w can_leave: power_bloc_identities/rp_power_bloc_identities.txt
+rp_bloc_exit_locked = {
+	c:PLC ?= this
+	ruler ?= { has_variable = rp_habsburg_dynasty }
+	# The Polish line has broken with Vienna, see je_rp_habsburg_inheritance
+	NOT = { var:rp_habsburg_path ?= flag:inheritance }
+}
+
+# Saxony can enter a personal union only as an independent monarchy at peace with us.
+# Membership of a foreign power bloc (the Zollverein at start) does not prevent it, being someone's subject does.
+plc_can_unite_with_saxony = {
+	is_subject = no
+	country_has_monarchy_law = yes
+	exists = c:SAX
+	c:SAX ?= {
+		is_subject = no
+		country_has_monarchy_law = yes
+		country_rank < rank_value:great_power
+		NOT = { has_war_with = ROOT }
+	}
+}

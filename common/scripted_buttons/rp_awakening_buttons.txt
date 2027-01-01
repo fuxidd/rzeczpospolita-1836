@@ -1,0 +1,112 @@
+﻿### For je_rp_awakening
+
+rp_awakening_societies_button = {
+	name = "rp_awakening_societies_button"
+	desc = "rp_awakening_societies_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = { always = yes }
+
+	possible = {
+		NOT = { has_modifier = modifier_rp_awakening_societies }
+		bureaucracy >= 0
+	}
+
+	selected = {
+		has_modifier = modifier_rp_awakening_societies
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { rp_king_favours_federation = yes }
+			add = 20
+		}
+		if = {
+			limit = { var:rp_nations_path ?= flag:unitary }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		rp_awakening_adopt_societies = yes
+	}
+}
+
+rp_awakening_surveillance_button = {
+	name = "rp_awakening_surveillance_button"
+	desc = "rp_awakening_surveillance_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = { always = yes }
+
+	possible = {
+		NOT = { has_modifier = modifier_rp_awakening_surveillance }
+		custom_tooltip = {
+			text = rp_awakening_no_free_speech_tt
+			NOT = { has_law_or_variant = law_type:law_protected_speech }
+		}
+	}
+
+	selected = {
+		has_modifier = modifier_rp_awakening_surveillance
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { rp_king_favours_unitary = yes }
+			add = 20
+		}
+		if = {
+			limit = { var:rp_nations_path ?= flag:federation }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		rp_awakening_adopt_surveillance = yes
+	}
+}
+
+rp_awakening_council_button = {
+	name = "rp_awakening_council_button"
+	desc = "rp_awakening_council_button_desc"
+
+	visible = { NOT = { has_variable = rp_awakening_council_held } }
+
+	possible = {
+		government_legitimacy >= 50
+		custom_tooltip = {
+			text = rp_awakening_council_not_unitary_tt
+			NOT = { has_variable = rp_unitary_proclaimed }
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { rp_king_favours_federation = yes }
+			add = 20
+		}
+	}
+
+	effect = {
+		set_variable = rp_awakening_council_held
+		add_modifier = {
+			name = modifier_rp_awakening_council
+			days = normal_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_awakening_all_loss_15_tt
+			je:je_rp_awakening ?= {
+				add_progress = { value = -15 name = rp_awakening_lithuanian_progress_bar }
+				add_progress = { value = -15 name = rp_awakening_ruthenian_progress_bar }
+				add_progress = { value = -15 name = rp_awakening_latvian_progress_bar }
+			}
+		}
+		add_radicals = { value = small_radicals culture = cu:polish }
+	}
+}

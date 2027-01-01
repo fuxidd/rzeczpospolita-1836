@@ -1,0 +1,121 @@
+﻿# Used by the unification of Germany under the Wettins: events rp_saxony
+
+# On Saxony, later Germany. country_liberty_desire_add is the weekly change
+
+modifier_rp_saxon_lands = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# Multiplied by the number of German lands held
+	country_liberty_desire_add = -0.02
+}
+
+modifier_rp_saxon_privileges = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_liberty_desire_add = -0.1
+}
+
+modifier_rp_saxon_goodwill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_liberty_desire_add = -0.05
+}
+
+modifier_rp_saxon_grievance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_liberty_desire_add = 0.05
+}
+
+modifier_rp_saxon_war_contribution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_liberty_desire_add = 0.1
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+modifier_rp_german_crown = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	# Permanent, while Germany keeps our king
+	country_liberty_desire_add = -0.2
+}
+
+modifier_rp_german_ministries = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_liberty_desire_add = -0.15
+	country_bureaucracy_mult = 0.05
+}
+
+modifier_rp_german_governor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_liberty_desire_add = 0.1
+	country_authority_mult = 0.05
+}
+
+# On the Commonwealth
+
+modifier_rp_saxon_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.25
+	unit_morale_loss_mult = -0.05
+}
+
+modifier_rp_saxon_diplomacy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_improve_relations_speed_mult = 0.2
+	country_influence_mult = 0.05
+}
+
+modifier_rp_saxon_arbiter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+modifier_rp_saxon_envoys = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_influence_mult = -0.05
+}
+
+modifier_rp_saxon_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+modifier_rp_saxon_restraint = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = 5
+}
+
+modifier_rp_saxon_sejm_reassured = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_mult = -0.05
+	interest_group_ig_landowners_approval_add = 2
+}
+
+modifier_rp_saxon_sejm_grumbles = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_landowners_approval_add = -2
+}
+
+modifier_rp_saxon_leipzig_fair = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_light_industry_throughput_add = 0.05
+}
+
+modifier_rp_saxon_dresden_opera = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	building_group_bg_arts_throughput_add = 0.1
+}
+
+modifier_rp_saxon_two_crowns = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	# Lasts as long as the union, see rp_saxon_commonwealth_upkeep
+	country_prestige_mult = 0.2
+	country_influence_mult = 0.1
+	country_legitimacy_headofstate_add = 5
+}
+
+modifier_rp_saxon_kingmaker = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+	country_influence_mult = 0.2
+	country_improve_relations_speed_mult = 0.1
+}

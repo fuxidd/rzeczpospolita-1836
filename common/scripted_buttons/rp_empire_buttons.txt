@@ -1,0 +1,174 @@
+﻿### For je_rp_road_to_empire
+
+rp_empire_ask_rus_button = {
+	name = "rp_empire_ask_rus_button"
+	desc = "rp_empire_ask_rus_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		exists = c:RUS
+		NOT = { has_variable = rp_imperial_title_recognized }
+		c:RUS ?= { NOT = { has_variable = rp_empire_recognized } }
+	}
+
+	possible = {
+		c:RUS ?= { NOT = { has_war_with = ROOT } }
+		custom_tooltip = {
+			text = rp_empire_willing_to_talk_tt
+			c:RUS ?= {
+				OR = {
+					relations:root >= relations_threshold:cordial
+					has_truce_with = ROOT
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_empire_ask_tt
+			c:RUS ?= {
+				trigger_event = { id = rp_empire.11 days = 14 popup = yes }
+			}
+		}
+	}
+}
+
+rp_empire_ask_pru_button = {
+	name = "rp_empire_ask_pru_button"
+	desc = "rp_empire_ask_pru_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		NOT = { has_variable = rp_imperial_title_recognized }
+		any_country = {
+			OR = {
+				c:PRU ?= this
+				c:GER ?= this
+			}
+			NOT = { has_variable = rp_empire_recognized }
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_empire_willing_to_talk_tt
+			any_country = {
+				OR = {
+					c:PRU ?= this
+					c:GER ?= this
+				}
+				NOT = { has_war_with = ROOT }
+				OR = {
+					relations:root >= relations_threshold:cordial
+					has_truce_with = ROOT
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_empire_ask_tt
+			random_country = {
+				limit = {
+					OR = {
+						c:PRU ?= this
+						c:GER ?= this
+					}
+					NOT = { has_variable = rp_empire_recognized }
+				}
+				trigger_event = { id = rp_empire.11 days = 14 popup = yes }
+			}
+		}
+	}
+}
+
+rp_empire_ask_aus_button = {
+	name = "rp_empire_ask_aus_button"
+	desc = "rp_empire_ask_aus_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		exists = c:AUS
+		NOT = { has_variable = rp_imperial_title_recognized }
+		c:AUS ?= { NOT = { has_variable = rp_empire_recognized } }
+	}
+
+	possible = {
+		c:AUS ?= { NOT = { has_war_with = ROOT } }
+		custom_tooltip = {
+			text = rp_empire_willing_to_talk_tt
+			c:AUS ?= {
+				OR = {
+					relations:root >= relations_threshold:cordial
+					has_truce_with = ROOT
+				}
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_empire_ask_tt
+			c:AUS ?= {
+				trigger_event = { id = rp_empire.11 days = 14 popup = yes }
+			}
+		}
+	}
+}
+
+rp_empire_coronation_button = {
+	name = "rp_empire_coronation_button"
+	desc = "rp_empire_coronation_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_imperial_title_recognized }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_empire_coronation_once_tt
+			NOT = { has_variable = rp_empire_coronation_prepared }
+		}
+		in_default = no
+	}
+
+	selected = {
+		has_variable = rp_empire_coronation_prepared
+	}
+
+	ai_chance = {
+		value = 25
+	}
+
+	effect = {
+		set_variable = rp_empire_coronation_prepared
+		add_modifier = {
+			name = modifier_rp_coronation_preparations
+			days = 730
+			multiplier = money_amount_multiplier_medium
+		}
+		custom_tooltip = {
+			text = rp_empire_gain_10_tt
+			je:je_rp_road_to_empire ?= {
+				add_progress = { value = 10 name = rp_imperial_title_progress_bar }
+			}
+		}
+	}
+}

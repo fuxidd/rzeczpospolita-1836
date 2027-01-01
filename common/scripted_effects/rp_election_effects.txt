@@ -1,0 +1,11 @@
+﻿# Ends the election for good. The flag is permanent, every working variable is removed.
+plc_election_close = {
+	set_variable = plc_election_finished
+	remove_variable = plc_supporting_wettyn
+	remove_variable = plc_supported_once_wettyn
+	remove_variable = plc_supporting_czartoryski
+	remove_variable = plc_supported_once_czartoryski
+	remove_variable = plc_supporting_bonaparte
+	remove_variable = plc_supported_once_bonaparte
+	remove_variable = plc_election_ai
+}

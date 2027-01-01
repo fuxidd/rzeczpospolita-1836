@@ -1,0 +1,175 @@
+﻿# Used by the Bonapartist restoration in France: events rp_france
+
+# The conspiracy
+
+modifier_rp_france_agents = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = -0.05
+}
+
+modifier_rp_france_expenses = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+modifier_rp_france_press = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = -0.1
+	country_prestige_mult = 0.02
+}
+
+modifier_rp_france_network_exposed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+modifier_rp_france_plot = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_legitimacy_base_add = -5
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+modifier_rp_france_spies_expelled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_mult = 0.05
+}
+
+modifier_rp_france_warned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_infamy_generation_mult = 0.1
+}
+
+modifier_rp_france_veterans = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.1
+	unit_morale_recovery_mult = 0.05
+}
+
+modifier_rp_france_ashes_in_warsaw = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	unit_morale_loss_mult = -0.05
+}
+
+modifier_rp_france_ashes_in_paris = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+modifier_rp_france_vistula_legion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	# Permanent, while a Bonaparte wears the Polish crown
+	unit_army_offense_mult = 0.05
+	unit_morale_loss_mult = -0.05
+	military_formation_mobilization_speed_mult = 0.1
+}
+
+# The return of the eagle
+
+modifier_rp_france_boulogne = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+	country_legitimacy_base_add = -10
+	interest_group_ig_landowners_approval_add = -2
+}
+
+modifier_rp_france_disowned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
+	interest_group_ig_armed_forces_approval_add = -2
+}
+
+modifier_rp_france_insurrection = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
+	# On the movement
+	political_movement_radicalism_add = 1.5
+	political_movement_activism_growth_mult = 5
+	political_movement_pop_attraction_mult = 1
+}
+
+modifier_rp_france_volunteers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	# On the French rebels
+	unit_army_offense_mult = 0.15
+	unit_army_defense_mult = 0.1
+	unit_morale_recovery_mult = 0.1
+}
+
+modifier_rp_france_lost_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = -5
+}
+
+# The three endings
+
+modifier_rp_france_two_crowns = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# Permanent, while the union with France lasts
+	country_prestige_mult = 0.15
+	country_authority_mult = 0.1
+	country_legitimacy_headofstate_add = 10
+}
+
+modifier_rp_france_junior_crown = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# On France. country_liberty_desire_add is the weekly change
+	country_liberty_desire_add = -0.1
+}
+
+modifier_rp_france_union_defended = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_infamy_decay_mult = 0.25
+}
+
+modifier_rp_france_family_pact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# Permanent, while the Bonapartes rule in Paris
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.1
+}
+
+modifier_rp_france_gratitude = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.1
+	country_military_tech_research_speed_mult = 0.1
+}
+
+modifier_rp_france_young_empire = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# On France
+	country_legitimacy_base_add = 15
+	state_radicals_from_political_movements_mult = -0.25
+}
+
+modifier_rp_france_chamber_dissolved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	# On France
+	country_cannot_start_law_enactment_bool = yes
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+# The new Duchy of Warsaw
+
+modifier_rp_france_campaign = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.05
+	building_training_rate_mult = 0.15
+	military_formation_mobilization_speed_mult = 0.1
+}
+
+modifier_rp_france_rhine_protector = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# On the Confederation of the Rhine
+	country_liberty_desire_add = -0.1
+}
+
+modifier_rp_france_new_duchy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+	state_radicals_from_political_movements_mult = -0.05
+}

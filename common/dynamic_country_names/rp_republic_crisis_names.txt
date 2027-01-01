@@ -1,0 +1,65 @@
+﻿# An empire without an emperor needs another name
+INJECT:RZC = {
+	dynamic_country_name = {
+		name = dyn_c_rp_unitary_poland
+		adjective = dyn_c_rp_unitary_poland_adj
+
+		is_main_tag_only = yes
+		priority = 22
+
+		trigger = {
+			scope:actor ?= {
+				has_variable = rp_crisis_republic
+				country_has_monarchy_law = no
+				has_variable = rp_unitary_proclaimed
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_rp_three_nations
+		adjective = dyn_c_rp_three_nations_adj
+
+		is_main_tag_only = yes
+		priority = 21
+
+		trigger = {
+			scope:actor ?= {
+				has_variable = rp_crisis_republic
+				country_has_monarchy_law = no
+				has_variable = rp_accord_ruthenian
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_rp_crisis_republic
+		adjective = dyn_c_rp_three_nations_adj
+
+		is_main_tag_only = yes
+		priority = 20
+
+		trigger = {
+			scope:actor ?= {
+				has_variable = rp_crisis_republic
+				country_has_monarchy_law = no
+			}
+		}
+	}
+}
+
+INJECT:DEFAULT = {
+	dynamic_country_name = {
+		name = dyn_c_rp_crisis_confederation
+		adjective = dyn_c_rp_crisis_confederation_adj
+
+		is_revolutionary = yes
+		priority = 20
+
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				is_secessionist = no
+				var:rp_crisis_revolt ?= flag:rokosz
+			}
+		}
+	}
+}

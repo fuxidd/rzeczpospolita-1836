@@ -1,0 +1,114 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_crisis_upkeep }
+}
+
+on_revolution_start = {
+	on_actions = { rp_crisis_revolution_start }
+}
+
+on_civil_war_won = {
+	on_actions = { rp_crisis_civil_war_won }
+}
+
+# The republic is founded in the same way however the throne fell: by vote, by abdication or by force
+rp_crisis_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+	}
+	effect = {
+		if = {
+			limit = {
+				rp_crisis_has_republic_law = yes
+				NOT = { has_variable = rp_crisis_republic }
+				NOT = { has_variable = rp_crisis_founding }
+				is_revolutionary = no
+				rp_crisis_revolution_ongoing = no
+			}
+			# Keeps the event from being sent again while it waits for an answer
+			set_variable = { name = rp_crisis_founding days = 180 }
+			trigger_event = { id = rp_crisis.30 popup = yes }
+		}
+		# A king has returned. The nobility decides who he is to be
+		else_if = {
+			limit = {
+				country_has_monarchy_law = yes
+				has_variable = rp_crisis_republic
+				is_revolutionary = no
+				rp_crisis_revolution_ongoing = no
+			}
+			remove_variable = rp_crisis_republic
+			rp_crisis_set_house = { HOUSE = other }
+			set_variable = { name = rp_crisis_restoration days = 180 }
+			trigger_event = { id = rp_crisis.21 popup = yes }
+		}
+		# Campaigns in which a new king was chosen while the union with Saxony still outlived the old one
+		else_if = {
+			limit = {
+				has_modifier = modifier_rp_crisis_new_dynasty
+				country_has_monarchy_law = yes
+				NOT = { has_variable = rp_crisis_unions_ended }
+			}
+			rp_crisis_end_personal_unions = yes
+		}
+	}
+}
+
+# Root = Commonwealth, scope:target = the rebels
+rp_crisis_revolution_start = {
+	trigger = {
+		rp_is_commonwealth = yes
+		exists = scope:target
+	}
+	effect = {
+		scope:target ?= {
+			rp_crisis_inherit_history = yes
+			if = {
+				limit = {
+					ROOT = { has_variable = rp_crisis_revolt }
+				}
+				set_variable = { name = rp_crisis_revolt value = ROOT.var:rp_crisis_revolt }
+			}
+			if = {
+				limit = {
+					var:rp_crisis_revolt ?= flag:rokosz
+					country_has_monarchy_law = yes
+				}
+				create_character = {
+					ruler = yes
+					noble = yes
+					culture = cu:polish
+					religion = rel:catholic
+					interest_group = ig_landowners
+					ideology = ideology_traditionalist
+					on_created = {
+						set_variable = rp_crisis_confederate_marshal
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = the winner of the civil war
+rp_crisis_civil_war_won = {
+	trigger = {
+		has_variable = rp_crisis_revolt
+	}
+	effect = {
+		if = {
+			limit = { country_has_monarchy_law = yes }
+			if = {
+				limit = {
+					ruler ?= { has_variable = rp_crisis_confederate_marshal }
+				}
+				trigger_event = { id = rp_crisis.21 days = 3 popup = yes }
+			}
+			else = {
+				trigger_event = { id = rp_crisis.40 days = 3 popup = yes }
+			}
+		}
+		# A victorious republic is founded by rp_crisis_upkeep
+		rp_crisis_close_insurrection = yes
+	}
+}

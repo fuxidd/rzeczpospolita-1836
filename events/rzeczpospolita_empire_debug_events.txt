@@ -1,0 +1,17 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_empire_macros.txt
+namespace = rp_empire_debug
+
+# Imperial title +25
+rp_empire_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_rp_road_to_empire }
+			je:je_rp_road_to_empire = {
+				add_progress = { value = 25 name = rp_imperial_title_progress_bar }
+			}
+		}
+	}
+}

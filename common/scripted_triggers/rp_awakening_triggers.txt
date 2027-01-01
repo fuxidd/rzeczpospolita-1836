@@ -1,0 +1,261 @@
+﻿# Used by je_rp_awakening
+
+# Scope: country. A nation is settled once it has received its rights, been silenced or quietly lost interest
+rp_awakening_lithuanian_settled = {
+	OR = {
+		has_variable = rp_awakening_lithuanian_granted
+		has_variable = rp_awakening_lithuanian_suppressed
+		has_variable = rp_awakening_lithuanian_faded
+	}
+}
+
+# Scope: country
+rp_awakening_holds_lithuanian = {
+	any_scope_state = {
+		is_incorporated = yes
+		state_region = {
+			is_homeland = cu:lithuanian
+		}
+	}
+}
+
+rp_awakening_ruthenian_settled = {
+	OR = {
+		has_variable = rp_awakening_ruthenian_granted
+		has_variable = rp_awakening_ruthenian_suppressed
+		has_variable = rp_awakening_ruthenian_faded
+	}
+}
+
+# Scope: country
+rp_awakening_holds_ruthenian = {
+	any_scope_state = {
+		is_incorporated = yes
+		state_region = {
+			OR = {
+				is_homeland = cu:ukrainian
+				is_homeland = cu:byelorussian
+			}
+		}
+	}
+}
+
+rp_awakening_latvian_settled = {
+	OR = {
+		has_variable = rp_awakening_latvian_granted
+		has_variable = rp_awakening_latvian_suppressed
+		has_variable = rp_awakening_latvian_faded
+	}
+}
+
+# Scope: country
+rp_awakening_holds_latvian = {
+	any_scope_state = {
+		is_incorporated = yes
+		state_region = {
+			is_homeland = cu:latvian
+		}
+	}
+}
+
+# Scope: country. No nation of the Commonwealth has an open demand left
+rp_awakening_all_settled = {
+	OR = {
+		rp_awakening_lithuanian_settled = yes
+		NOT = { rp_awakening_holds_lithuanian = yes }
+	}
+	OR = {
+		rp_awakening_ruthenian_settled = yes
+		NOT = { rp_awakening_holds_ruthenian = yes }
+	}
+	OR = {
+		rp_awakening_latvian_settled = yes
+		NOT = { rp_awakening_holds_latvian = yes }
+	}
+}
+
+# Scope: country
+rp_awakening_any_suppressed = {
+	OR = {
+		has_variable = rp_awakening_lithuanian_suppressed
+		has_variable = rp_awakening_ruthenian_suppressed
+		has_variable = rp_awakening_latvian_suppressed
+	}
+}
+
+rp_awakening_any_granted = {
+	OR = {
+		has_variable = rp_awakening_lithuanian_granted
+		has_variable = rp_awakening_ruthenian_granted
+		has_variable = rp_awakening_latvian_granted
+	}
+}
+
+# Scope: state
+rp_awakening_state_is_silenced = {
+	OR = {
+		AND = {
+			owner ?= { has_modifier = modifier_rp_awakening_lithuanian_silenced }
+			state_region = {
+				is_homeland = cu:lithuanian
+			}
+			culture_percent_state = {
+				target = cu:lithuanian
+				value >= 0.1
+			}
+		}
+		AND = {
+			owner ?= { has_modifier = modifier_rp_awakening_ruthenian_silenced }
+			state_region = {
+				OR = {
+					is_homeland = cu:ukrainian
+					is_homeland = cu:byelorussian
+				}
+			}
+			OR = {
+				culture_percent_state = {
+					target = cu:ukrainian
+					value >= 0.1
+				}
+				culture_percent_state = {
+					target = cu:byelorussian
+					value >= 0.1
+				}
+			}
+		}
+		AND = {
+			owner ?= { has_modifier = modifier_rp_awakening_latvian_silenced }
+			state_region = {
+				is_homeland = cu:latvian
+			}
+			culture_percent_state = {
+				target = cu:latvian
+				value >= 0.1
+			}
+		}
+	}
+}
+
+# Scope: state
+rp_awakening_state_is_defiant = {
+	OR = {
+		AND = {
+			owner ?= { has_modifier = modifier_rp_awakening_lithuanian_refused }
+			state_region = {
+				is_homeland = cu:lithuanian
+			}
+			culture_percent_state = {
+				target = cu:lithuanian
+				value >= 0.1
+			}
+		}
+		AND = {
+			owner ?= { has_modifier = modifier_rp_awakening_ruthenian_refused }
+			state_region = {
+				OR = {
+					is_homeland = cu:ukrainian
+					is_homeland = cu:byelorussian
+				}
+			}
+			OR = {
+				culture_percent_state = {
+					target = cu:ukrainian
+					value >= 0.1
+				}
+				culture_percent_state = {
+					target = cu:byelorussian
+					value >= 0.1
+				}
+			}
+		}
+		AND = {
+			owner ?= { has_modifier = modifier_rp_awakening_latvian_refused }
+			state_region = {
+				is_homeland = cu:latvian
+			}
+			culture_percent_state = {
+				target = cu:latvian
+				value >= 0.1
+			}
+		}
+	}
+}
+
+# Scope: country. At least two nations are being held down
+rp_awakening_holds_nations_down = {
+	OR = {
+		AND = {
+			has_modifier = modifier_rp_awakening_lithuanian_silenced
+			has_modifier = modifier_rp_awakening_ruthenian_silenced
+		}
+		AND = {
+			has_modifier = modifier_rp_awakening_lithuanian_silenced
+			has_modifier = modifier_rp_awakening_latvian_silenced
+		}
+		AND = {
+			has_modifier = modifier_rp_awakening_ruthenian_silenced
+			has_modifier = modifier_rp_awakening_latvian_silenced
+		}
+	}
+}
+
+# Scope: country. Silenced, without a share in the state and with its homeland in turmoil
+rp_awakening_lithuanian_on_the_brink = {
+	has_modifier = modifier_rp_awakening_lithuanian_silenced
+	has_variable = rp_awakening_lithuanian_suppressed
+	NOT = { country_has_primary_culture = cu:lithuanian }
+	any_scope_state = {
+		turmoil >= 0.25
+		state_region = {
+			is_homeland = cu:lithuanian
+		}
+		culture_percent_state = {
+			target = cu:lithuanian
+			value >= 0.2
+		}
+	}
+}
+
+# Scope: country. Silenced, without a share in the state and with its homeland in turmoil
+rp_awakening_ruthenian_on_the_brink = {
+	has_modifier = modifier_rp_awakening_ruthenian_silenced
+	has_variable = rp_awakening_ruthenian_suppressed
+	NOT = { country_has_primary_culture = cu:ukrainian }
+	NOT = { country_has_primary_culture = cu:byelorussian }
+	any_scope_state = {
+		turmoil >= 0.25
+		state_region = {
+			OR = {
+				is_homeland = cu:ukrainian
+				is_homeland = cu:byelorussian
+			}
+		}
+		OR = {
+			culture_percent_state = {
+				target = cu:ukrainian
+				value >= 0.2
+			}
+			culture_percent_state = {
+				target = cu:byelorussian
+				value >= 0.2
+			}
+		}
+	}
+}
+
+# Scope: country. Silenced, without a share in the state and with its homeland in turmoil
+rp_awakening_latvian_on_the_brink = {
+	has_modifier = modifier_rp_awakening_latvian_silenced
+	has_variable = rp_awakening_latvian_suppressed
+	NOT = { country_has_primary_culture = cu:latvian }
+	any_scope_state = {
+		turmoil >= 0.25
+		state_region = {
+			is_homeland = cu:latvian
+		}
+		culture_percent_state = {
+			target = cu:latvian
+			value >= 0.2
+		}
+	}
+}

@@ -1,0 +1,77 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_lambert_upkeep }
+}
+
+# Root = the Commonwealth. Opens the council once a Czartoryski has been crowned and looks after the League
+rp_lambert_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+	}
+	effect = {
+		if = {
+			limit = {
+				rp_lambert_on_throne = yes
+				is_subject = no
+				is_revolutionary = no
+				NOR = {
+					has_variable = rp_lambert_opened
+					has_variable = rp_lambert_closed
+					has_variable = rp_lambert_council
+				}
+			}
+			# Keeps the event from being sent again while it waits for an answer
+			set_variable = { name = rp_lambert_council days = 180 }
+			trigger_event = { id = rp_lambert.1 popup = yes }
+		}
+		# Campaigns in which the council was held before the road through London existed
+		if = {
+			limit = {
+				rp_lambert_on_throne = yes
+				is_subject = no
+				is_revolutionary = no
+				OR = {
+					has_variable = rp_lambert_opened
+					has_variable = rp_lambert_closed
+				}
+			}
+			rp_lambert_open_london = yes
+		}
+		if = {
+			limit = {
+				rp_lambert_on_throne = yes
+				is_at_war = no
+				has_variable = rp_lambert_london_opened
+				NOT = { has_variable = rp_lambert_division_offered }
+				rp_lambert_london_reachable = yes
+				c:GBR ?= { has_war_with = c:RUS }
+			}
+			set_variable = { name = rp_lambert_division_offered days = 7300 }
+			trigger_event = { id = rp_lambert.46 popup = yes }
+		}
+		if = {
+			limit = { has_variable = rp_lambert_league_opened }
+			every_country = {
+				limit = {
+					has_variable = rp_lambert_member
+					OR = {
+						rp_lambert_nation_is_free = no
+						has_war_with = ROOT
+					}
+				}
+				rp_lambert_leave_league = yes
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_rp_lambert_league
+				OR = {
+					rp_lambert_on_throne = no
+					rp_lambert_members < 2
+				}
+			}
+			rp_lambert_clear_reign = yes
+			trigger_event = { id = rp_lambert.32 popup = yes }
+		}
+	}
+}

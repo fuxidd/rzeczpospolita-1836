@@ -1,0 +1,6 @@
+﻿# Used by events rp_kindred
+
+modifier_rp_kindred_union = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}

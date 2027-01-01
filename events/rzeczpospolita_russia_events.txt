@@ -1,0 +1,539 @@
+﻿# Events of je_rp_unite_ruthenia and je_rp_russian_question
+namespace = rp_russia
+
+# Every Ruthenian land is in the union
+rp_russia.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_russia.1.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_russia.1.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_russia.1.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_russia.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_russia.1.a
+		add_modifier = { name = modifier_rp_ruthenia_united }
+		add_loyalists = { value = large_radicals culture = cu:ukrainian }
+		add_loyalists = { value = large_radicals culture = cu:byelorussian }
+		add_modifier = {
+			name = modifier_rp_march_on_moscow
+			days = long_modifier_time
+		}
+		rp_russia_claim = { STATE = STATE_SMOLENSK }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -50 }
+		}
+		rp_nations_support_empire = yes
+		add_journal_entry = { type = je_rp_russian_question }
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_russia.1.b
+		default_option = yes
+		add_modifier = { name = modifier_rp_ruthenia_united }
+		add_loyalists = { value = large_radicals culture = cu:ukrainian }
+		add_loyalists = { value = large_radicals culture = cu:byelorussian }
+		add_modifier = {
+			name = modifier_rp_ruthenia_consolidated
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		rp_nations_support_empire = yes
+		custom_tooltip = rp_russia_abandoned_tt
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# The first of the two Russian capitals has fallen
+rp_russia.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_russia.2.d_moscow_bonaparte
+				trigger = {
+					rp_holds_moscow = yes
+					var:rp_nations_house ?= flag:bonaparte
+				}
+			}
+			triggered_desc = {
+				desc = rp_russia.2.d_moscow
+				trigger = { rp_holds_moscow = yes }
+			}
+			triggered_desc = {
+				desc = rp_russia.2.d_petersburg
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_russia.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_russia.2.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_city_spared
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:russian }
+		if = {
+			limit = { rp_holds_moscow = no }
+			rp_russia_claim = { STATE = STATE_MOSCOW }
+		}
+		if = {
+			limit = { rp_holds_petersburg = no }
+			rp_russia_claim = { STATE = STATE_INGRIA }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_russia.2.b
+		add_modifier = {
+			name = modifier_rp_city_plundered
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = medium_radicals culture = cu:polish }
+		add_radicals = { value = large_radicals culture = cu:russian }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { rp_holds_moscow = no }
+			rp_russia_claim = { STATE = STATE_MOSCOW }
+		}
+		if = {
+			limit = { rp_holds_petersburg = no }
+			rp_russia_claim = { STATE = STATE_INGRIA }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Both capitals are ours. The claim to all of Rus'
+rp_russia.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_russia.3.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_russia.3.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_russia.3.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_russia.3.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_imperial_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_russia.3.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_two_capitals
+			days = long_modifier_time
+		}
+		rp_russia_claim_all_rus = yes
+		add_loyalists = { value = medium_radicals culture = cu:polish }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+# The fate of the empire
+rp_russia.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_russia.4.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_russia.4.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_russia.4.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_russia.4.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_imperial_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_russia.4.a
+		trigger = {
+			exists = c:RUS
+		}
+		set_variable = { name = rp_russia_fate value = flag:annexed }
+		custom_tooltip = {
+			text = rp_russia_annex_subjects_tt
+			rp_russia_annex_subjects = yes
+		}
+		annex = c:RUS
+		change_infamy = 100
+		rp_russia_powers_react = { VALUE = -40 }
+		add_modifier = {
+			name = modifier_rp_russia_annexed
+			days = very_long_modifier_time
+		}
+		add_loyalists = { value = large_radicals culture = cu:polish }
+		add_radicals = { value = very_large_radicals culture = cu:russian }
+		rp_nations_support_empire = yes
+		trigger_event = { id = rp_russia.5 days = 365 popup = yes }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = rp_russia.4.b
+		trigger = {
+			exists = c:RUS
+		}
+		set_variable = { name = rp_russia_fate value = flag:partitioned }
+		custom_tooltip = {
+			text = rp_russia_free_nations_tt
+			rp_russia_free_nations = yes
+		}
+		if = {
+			limit = { exists = c:RUS }
+			custom_tooltip = {
+				text = rp_russia_annex_rest_tt
+				annex = c:RUS
+			}
+		}
+		change_infamy = 50
+		rp_russia_powers_react = { VALUE = -20 }
+		add_modifier = {
+			name = modifier_rp_russia_partitioned
+			days = very_long_modifier_time
+		}
+		add_loyalists = { value = medium_radicals culture = cu:polish }
+		add_radicals = { value = large_radicals culture = cu:russian }
+		rp_nations_support_empire = yes
+		trigger_event = { id = rp_russia.5 days = 365 popup = yes }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_russia.4.c
+		trigger = {
+			exists = c:RUS
+			c:RUS ?= { is_subject = no }
+			c:RUS ?= { country_rank < ROOT.country_rank }
+		}
+		set_variable = { name = rp_russia_fate value = flag:reduced }
+		custom_tooltip = {
+			text = rp_russia_free_subjects_tt
+			rp_russia_absorb_provinces = yes
+			rp_russia_free_subjects = yes
+		}
+		create_diplomatic_pact = {
+			country = c:RUS
+			type = puppet
+		}
+		change_infamy = 25
+		rp_russia_powers_react = { VALUE = -10 }
+		add_modifier = {
+			name = modifier_rp_russia_vassalized
+			days = long_modifier_time
+		}
+		add_radicals = { value = medium_radicals culture = cu:russian }
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_russia.4.d
+		trigger = {
+			exists = c:RUS
+		}
+		default_option = yes
+		set_variable = { name = rp_russia_fate value = flag:spared }
+		if = {
+			limit = {
+				c:RUS ?= {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			create_bidirectional_truce = { country = c:RUS months = 120 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 40 }
+		}
+		add_modifier = {
+			name = modifier_rp_russia_spared
+			days = long_modifier_time
+		}
+		add_radicals = { value = large_radicals culture = cu:polish }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = rp_russia.4.e
+		trigger = {
+			NOT = { exists = c:RUS }
+		}
+		set_variable = { name = rp_russia_fate value = flag:gone }
+		add_modifier = {
+			name = modifier_rp_russia_gone
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# A year after the partition
+rp_russia.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.5.t
+	desc = rp_russia.5.d
+	flavor = rp_russia.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		OR = {
+			var:rp_russia_fate ?= flag:annexed
+			var:rp_russia_fate ?= flag:partitioned
+		}
+	}
+
+	option = {
+		name = rp_russia.5.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_russian_autonomy
+			days = long_modifier_time
+		}
+		add_loyalists = { value = large_radicals culture = cu:russian }
+		add_radicals = { value = medium_radicals culture = cu:polish }
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_russia.5.b
+		add_modifier = {
+			name = modifier_rp_military_governors
+			days = long_modifier_time
+		}
+		add_radicals = { value = medium_radicals culture = cu:russian }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Moscow remembers the year 1612
+rp_russia.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.6.t
+	desc = rp_russia.6.d
+	flavor = rp_russia.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_russian_question
+		rp_holds_moscow = yes
+	}
+
+	option = {
+		name = rp_russia.6.a
+		default_option = yes
+		add_loyalists = { value = small_radicals culture = cu:russian }
+		add_radicals = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_russia.6.b
+		add_radicals = { value = medium_radicals culture = cu:russian }
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The Orthodox clergy asks for guarantees
+rp_russia.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_russia.7.t
+	desc = rp_russia.7.d
+	flavor = rp_russia.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_russian_question
+		has_variable = rp_russia_first_capital
+	}
+
+	option = {
+		name = rp_russia.7.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_orthodox_guarantees
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:russian }
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_russia.7.b
+		add_modifier = {
+			name = modifier_rp_old_cathedrals_closed
+			days = normal_modifier_time
+		}
+		add_radicals = { value = medium_radicals culture = cu:russian }
+		ai_chance = {
+			base = 40
+		}
+	}
+}

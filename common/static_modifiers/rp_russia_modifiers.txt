@@ -1,0 +1,114 @@
+﻿# Used by the partition of Russia: events rp_russia
+
+modifier_rp_ruthenia_united = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# Permanent
+	country_prestige_mult = 0.1
+	country_legitimacy_base_add = 5
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+modifier_rp_ruthenia_consolidated = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	# 20 years, the peaceful variant
+	state_incorporation_speed_mult = 0.25
+	state_infrastructure_mult = 0.1
+	state_turmoil_effects_mult = -0.25
+}
+
+modifier_rp_march_on_moscow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.25
+	unit_morale_loss_mult = -0.05
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+modifier_rp_city_spared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	country_influence_mult = 0.05
+}
+
+modifier_rp_city_plundered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_radicals_from_conquest_mult = 0.25
+}
+
+modifier_rp_two_capitals = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.15
+	country_authority_mult = 0.05
+}
+
+modifier_rp_russia_annexed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	# The whole empire, 20 years
+	country_prestige_mult = 0.25
+	country_authority_mult = 0.1
+	country_influence_mult = -0.15
+	country_bureaucracy_mult = -0.15
+	country_support_separatism_strength_mult = 0.5
+}
+
+modifier_rp_russia_partitioned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	# Russian lands taken, the other nations free, 20 years
+	country_prestige_mult = 0.15
+	country_influence_mult = 0.1
+	country_bureaucracy_mult = -0.1
+	country_support_separatism_strength_mult = 0.25
+}
+
+modifier_rp_russia_vassalized = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	# 10 years
+	country_prestige_mult = 0.1
+	country_influence_mult = -0.1
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+modifier_rp_russia_spared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	# 10 years
+	country_prestige_mult = -0.1
+	country_legitimacy_base_add = -10
+	state_radicals_from_political_movements_mult = 0.15
+	interest_group_ig_armed_forces_approval_add = -3
+	interest_group_ig_landowners_approval_add = -2
+	interest_group_ig_petty_bourgeoisie_approval_add = -2
+}
+
+modifier_rp_russia_gone = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	# The tsar has fallen without us
+	country_prestige_mult = 0.1
+}
+
+modifier_rp_russian_autonomy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.25
+	country_support_separatism_strength_mult = -0.25
+	country_bureaucracy_mult = -0.05
+	interest_group_ig_landowners_approval_add = -2
+}
+
+modifier_rp_military_governors = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_mult = 0.1
+	state_turmoil_effects_mult = 0.1
+	interest_group_ig_armed_forces_approval_add = 2
+	interest_group_ig_intelligentsia_approval_add = -3
+}
+
+modifier_rp_orthodox_guarantees = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_radicals_from_political_movements_mult = -0.1
+	interest_group_ig_devout_approval_add = -2
+}
+
+modifier_rp_old_cathedrals_closed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_radicals_from_political_movements_mult = 0.1
+	interest_group_ig_devout_approval_add = 2
+}

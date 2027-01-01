@@ -1,0 +1,40 @@
+﻿on_secession_start = {
+	on_actions = { rp_kindred_rising_starts }
+}
+
+on_monthly_pulse_country = {
+	on_actions = { rp_kindred_upkeep }
+}
+
+# Root = the country that loses the land, scope:target = the rebels
+rp_kindred_rising_starts = {
+	trigger = {
+		NOT = { country_has_primary_culture = cu:polish }
+		scope:target ?= { country_has_primary_culture = cu:polish }
+	}
+	effect = {
+		scope:target ?= {
+			set_variable = rp_kindred_rising
+			set_variable = { name = rp_kindred_former value = ROOT }
+		}
+	}
+}
+
+# Root = the Commonwealth
+rp_kindred_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+		is_subject = no
+		is_revolutionary = no
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		NOT = { has_variable = rp_kindred_pending }
+		any_country = { rp_kindred_can_ask = yes }
+	}
+	effect = {
+		# Keeps the event from being sent again while it waits for an answer
+		set_variable = { name = rp_kindred_pending days = 180 }
+		trigger_event = { id = rp_kindred.1 days = 5 popup = yes }
+	}
+}

@@ -1,0 +1,417 @@
+﻿# Events of je_rp_unitary_poland and je_rp_polish_homelands
+namespace = rp_unitary
+
+# The Commonwealth becomes Poland
+rp_unitary.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_unitary.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_unitary.1.d_habsburg
+				trigger = { var:rp_nations_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = rp_unitary.1.d_wettyn
+				trigger = { var:rp_nations_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = rp_unitary.1.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_unitary.1.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_unitary.1.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_unitary.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		NOT = { has_variable = rp_unitary_proclaimed }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_unitary.1.a
+		default_option = yes
+		remove_variable = rp_nations_vote
+		if = {
+			limit = { country_has_primary_culture = cu:lithuanian }
+			remove_primary_culture = cu:lithuanian
+		}
+		custom_tooltip = {
+			text = rp_unitary_proclaimed_tt
+			set_variable = rp_unitary_proclaimed
+			rp_nations_sync_cultures = yes
+		}
+		custom_tooltip = rp_polonisation_begins_tt
+		add_modifier = { name = modifier_rp_unitary_state }
+		rp_nations_radicalize_minorities_large = yes
+		add_loyalists = { value = medium_radicals culture = cu:polish }
+		rp_nations_support_empire = yes
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_unitary.1.b
+		remove_variable = rp_nations_vote
+		if = {
+			limit = { country_has_primary_culture = cu:lithuanian }
+			remove_primary_culture = cu:lithuanian
+		}
+		custom_tooltip = {
+			text = rp_unitary_proclaimed_tt
+			set_variable = rp_unitary_proclaimed
+			rp_nations_sync_cultures = yes
+		}
+		custom_tooltip = rp_polonisation_begins_tt
+		add_modifier = { name = modifier_rp_unitary_state_moderate }
+		rp_nations_radicalize_minorities_medium = yes
+		rp_nations_support_empire = yes
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The homelands are united
+rp_unitary.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_unitary.3.t
+	desc = rp_unitary.3.d
+	flavor = rp_unitary.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_unitary.3.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_nation_state
+			days = very_long_modifier_time
+		}
+		add_loyalists = { value = medium_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Lithuanian books smuggled across the border
+rp_unitary.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_unitary.5.t
+	desc = rp_unitary.5.d
+	flavor = rp_unitary.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitators_sneaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 5475 }
+
+	trigger = {
+		OR = {
+			rp_unification_under_way = yes
+			has_journal_entry = je_rp_polish_homelands
+		}
+		any_scope_state = {
+			state_region = { is_homeland = cu:lithuanian }
+		}
+	}
+
+	option = {
+		name = rp_unitary.5.a
+		default_option = yes
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_gain_3_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = 3 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_book_smugglers
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_unitary.5.b
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_loss_3_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = -3 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_native_language_tolerated
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:lithuanian }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A dispute between settlers and villagers
+rp_unitary.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_unitary.6.t
+	desc = rp_unitary.6.d
+	flavor = rp_unitary.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		OR = {
+			rp_unification_under_way = yes
+			has_journal_entry = je_rp_polish_homelands
+		}
+		any_scope_state = { has_modifier = modifier_rp_borderland_settlement }
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = { has_modifier = modifier_rp_borderland_settlement }
+			save_scope_as = rp_dispute_state
+		}
+	}
+
+	option = {
+		name = rp_unitary.6.a
+		default_option = yes
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_gain_3_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = 3 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		scope:rp_dispute_state = {
+			add_modifier = {
+				name = modifier_rp_settlers_protected
+				days = normal_modifier_time
+			}
+			rp_nations_radicalize_state = yes
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_unitary.6.b
+		scope:rp_dispute_state = {
+			add_modifier = {
+				name = modifier_rp_land_dispute_settled
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The Lithuanian Statute or one code for the whole country
+rp_unitary.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_unitary.7.t
+	desc = rp_unitary.7.d
+	flavor = rp_unitary.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		OR = {
+			rp_unification_under_way = yes
+			has_journal_entry = je_rp_polish_homelands
+		}
+	}
+
+	option = {
+		name = rp_unitary.7.a
+		default_option = yes
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_gain_5_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = 5 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_code_introduced
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_unitary.7.b
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_loss_3_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = -3 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_old_statutes_kept
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Russia speaks for the Orthodox population
+rp_unitary.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_unitary.8.t
+	desc = rp_unitary.8.d
+	flavor = rp_unitary.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 5475 }
+
+	trigger = {
+		OR = {
+			rp_unification_under_way = yes
+			has_journal_entry = je_rp_polish_homelands
+		}
+		rp_holds_ruthenia = yes
+		exists = c:RUS
+		c:RUS ?= { NOT = { has_war_with = ROOT } }
+	}
+
+	option = {
+		name = rp_unitary.8.a
+		default_option = yes
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_gain_3_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = 3 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		add_radicals = { value = small_radicals culture = cu:byelorussian }
+		add_radicals = { value = small_radicals culture = cu:ukrainian }
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_unitary.8.b
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			custom_tooltip = {
+				text = rp_unification_loss_5_tt
+				je:je_rp_unitary_poland = {
+					add_progress = { value = -5 name = rp_unification_progress_bar }
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}

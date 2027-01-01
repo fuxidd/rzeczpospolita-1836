@@ -1,0 +1,737 @@
+﻿# Events of je_rp_recovered_lands
+namespace = rp_recovered
+
+# The map of Boleslaw the Brave lies on the table
+rp_recovered.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_recovered.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_recovered.1.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_recovered.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_recovered.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_recovered.1.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_recovered_course_firm
+			days = long_modifier_time
+		}
+		rp_recovered_anger_berlin = { VALUE = -20 }
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.1.b
+		add_modifier = {
+			name = modifier_rp_recovered_course_patient
+			days = long_modifier_time
+		}
+		rp_recovered_anger_berlin = { VALUE = -5 }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The first of the western lands is ours
+rp_recovered.2 = {
+	type = country_event
+	placement = scope:rp_recovered_state
+
+	title = rp_recovered.2.t
+	desc = rp_recovered.2.d
+	flavor = rp_recovered.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		rp_holds_recovered_land = yes
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				rp_state_is_recovered_land = yes
+			}
+			save_scope_as = rp_recovered_state
+		}
+	}
+
+	option = {
+		name = rp_recovered.2.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_recovered_return
+			days = normal_modifier_time
+		}
+		rp_recovered_anger_berlin = { VALUE = -10 }
+		add_loyalists = { value = medium_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.2.b
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_officials_first
+				days = long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Germans who do not want to live in Poland
+rp_recovered.3 = {
+	type = country_event
+	placement = scope:rp_recovered_state
+
+	title = rp_recovered.3.t
+	desc = rp_recovered.3.d
+	flavor = rp_recovered.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		any_scope_state = {
+			rp_state_is_recovered_land = yes
+			culture_percent_state = {
+				target = cu:north_german
+				value >= 0.2
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				rp_state_is_recovered_land = yes
+				culture_percent_state = {
+					target = cu:north_german
+					value >= 0.2
+				}
+			}
+			save_scope_as = rp_recovered_state
+		}
+	}
+
+	option = {
+		name = rp_recovered.3.a
+		default_option = yes
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_open_gate
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.3.b
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_those_who_stay
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Which name should be on the station
+rp_recovered.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_recovered.4.t
+	desc = rp_recovered.4.d
+	flavor = rp_recovered.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		rp_holds_recovered_land = yes
+		has_technology_researched = railways
+	}
+
+	option = {
+		name = rp_recovered.4.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_recovered_new_signs
+			days = normal_modifier_time
+		}
+		add_radicals = { value = small_radicals culture = cu:north_german }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.4.b
+		add_modifier = {
+			name = modifier_rp_recovered_double_signs
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:north_german }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Ironworks without engineers
+rp_recovered.5 = {
+	type = country_event
+	placement = scope:rp_recovered_state
+
+	title = rp_recovered.5.t
+	desc = rp_recovered.5.d
+	flavor = rp_recovered.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		any_scope_state = {
+			OR = {
+				state_region = s:STATE_LOWER_SILESIA
+				state_region = s:STATE_UPPER_SILESIA
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_LOWER_SILESIA
+					state_region = s:STATE_UPPER_SILESIA
+				}
+			}
+			save_scope_as = rp_recovered_state
+		}
+	}
+
+	option = {
+		name = rp_recovered.5.a
+		default_option = yes
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_own_engineers
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.5.b
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_foreign_engineers
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The tombs of the Silesian Piasts
+rp_recovered.6 = {
+	type = country_event
+	placement = scope:rp_recovered_state
+
+	title = rp_recovered.6.t
+	desc = rp_recovered.6.d
+	flavor = rp_recovered.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		any_scope_state = {
+			state_region = s:STATE_LOWER_SILESIA
+		}
+		NOT = { has_variable = rp_recovered_tombs }
+	}
+
+	immediate = {
+		set_variable = rp_recovered_tombs
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LOWER_SILESIA
+			}
+			save_scope_as = rp_recovered_state
+		}
+	}
+
+	option = {
+		name = rp_recovered.6.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_recovered_piast_tombs
+			days = long_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.6.b
+		add_modifier = {
+			name = modifier_rp_recovered_scholars
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A note from Berlin
+rp_recovered.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_recovered.7.t
+	desc = rp_recovered.7.d
+	flavor = rp_recovered.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_prussian_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 5475 }
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		has_variable = rp_recovered_claimed
+		OR = {
+			c:PRU ?= {
+				NOT = { has_war_with = ROOT }
+				is_subject = no
+			}
+			c:GER ?= {
+				NOT = { has_war_with = ROOT }
+				is_subject = no
+			}
+		}
+	}
+
+	option = {
+		name = rp_recovered.7.a
+		default_option = yes
+		rp_recovered_anger_berlin = { VALUE = -20 }
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.7.b
+		rp_recovered_anger_berlin = { VALUE = 20 }
+		add_modifier = {
+			name = modifier_rp_recovered_double_signs
+			days = short_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Another Slavic nation
+rp_recovered.8 = {
+	type = country_event
+	placement = scope:rp_recovered_state
+
+	title = rp_recovered.8.t
+	desc = rp_recovered.8.d
+	flavor = rp_recovered.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		any_scope_state = {
+			state_region = s:STATE_LUSATIA
+		}
+		NOT = { has_variable = rp_recovered_sorbs }
+	}
+
+	immediate = {
+		set_variable = rp_recovered_sorbs
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_LUSATIA
+			}
+			save_scope_as = rp_recovered_state
+		}
+	}
+
+	option = {
+		name = rp_recovered.8.a
+		default_option = yes
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_sorb_schools
+				days = long_modifier_time
+			}
+			add_loyalists_in_state = { value = large_radicals culture = cu:sorb }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_recovered.8.b
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_sorb_brothers
+				days = long_modifier_time
+			}
+			add_radicals_in_state = { value = medium_radicals culture = cu:sorb }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Poland has a second port
+rp_recovered.9 = {
+	type = country_event
+	placement = scope:rp_recovered_state
+
+	title = rp_recovered.9.t
+	desc = rp_recovered.9.d
+	flavor = rp_recovered.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		any_scope_state = {
+			state_region = s:STATE_POMERANIA
+		}
+		NOT = { has_variable = rp_recovered_port }
+	}
+
+	immediate = {
+		set_variable = rp_recovered_port
+		random_scope_state = {
+			limit = {
+				state_region = s:STATE_POMERANIA
+			}
+			save_scope_as = rp_recovered_state
+		}
+	}
+
+	option = {
+		name = rp_recovered.9.a
+		default_option = yes
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_port_state
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_settlement_costs
+			days = very_short_modifier_time
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_recovered.9.b
+		scope:rp_recovered_state = {
+			add_modifier = {
+				name = modifier_rp_recovered_port_merchants
+				days = long_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The congress in Gniezno closes the work begun by the first king
+rp_recovered.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_recovered.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_recovered.10.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_recovered.10.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_recovered.10.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_recovered_lands
+		NOT = { has_variable = rp_recovered_done }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_recovered.10.a
+		default_option = yes
+		rp_recovered_finish = yes
+		add_modifier = { name = modifier_rp_recovered_chrobry_crown }
+		add_loyalists = { value = large_radicals culture = cu:polish }
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_recovered.10.b
+		rp_recovered_finish = yes
+		add_modifier = { name = modifier_rp_recovered_chrobry_sea }
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_recovered.10.c
+		rp_recovered_finish = yes
+		add_modifier = { name = modifier_rp_recovered_chrobry_peace }
+		rp_recovered_anger_berlin = { VALUE = 40 }
+		add_loyalists = { value = medium_radicals culture = cu:north_german }
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_recovered.10.e
+		trigger = {
+			var:rp_nations_house ?= flag:bonaparte
+		}
+		rp_recovered_finish = yes
+		add_modifier = { name = modifier_rp_recovered_chrobry_eagles }
+		rp_recovered_anger_berlin = { VALUE = -30 }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# One king has promised the Oder to two crowns
+rp_recovered.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_recovered.11.t
+	desc = rp_recovered.11.d
+	flavor = rp_recovered.11.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_oder_is_disputed = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_recovered.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_oder_to_poland_tt
+			rp_oder_give_to_poland = yes
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_saxon_germany }
+			custom_tooltip = rp_oder_goal_12_tt
+		}
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		custom_tooltip = {
+			text = rp_oder_dresden_grieves_tt
+			every_country = {
+				limit = { rp_wettin_crown_in_union = yes }
+				add_modifier = {
+					name = modifier_rp_saxon_grievance
+					days = normal_modifier_time
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_recovered.11.b
+		custom_tooltip = {
+			text = rp_oder_to_saxony_tt
+			rp_oder_give_to_saxony = yes
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_saxon_germany }
+			custom_tooltip = rp_oder_goal_10_tt
+		}
+		add_radicals = { value = small_radicals culture = cu:polish }
+		custom_tooltip = {
+			text = rp_oder_dresden_rejoices_tt
+			every_country = {
+				limit = { rp_wettin_crown_in_union = yes }
+				add_modifier = {
+					name = modifier_rp_saxon_goodwill
+					days = long_modifier_time
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}

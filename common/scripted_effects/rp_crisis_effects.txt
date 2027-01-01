@@ -1,0 +1,294 @@
+﻿# The republicans take up arms. movement_radical becomes parliamentary republicans in power, see ideology_radical_movement
+rp_crisis_start_revolution = {
+	set_variable = { name = rp_crisis_revolt value = flag:revolution }
+	if = {
+		limit = {
+			NOT = {
+				any_political_movement = { is_political_movement_type = movement_radical }
+			}
+		}
+		create_political_movement = { type = movement_radical }
+	}
+	# A group in government cannot join a rising
+	if = {
+		limit = {
+			ig:ig_intelligentsia ?= { is_in_government = yes }
+		}
+		ig:ig_intelligentsia ?= { remove_ruling_interest_group = yes }
+	}
+	every_political_movement = {
+		limit = { is_political_movement_type = movement_radical }
+		add_modifier = { name = modifier_rp_crisis_insurrection }
+	}
+	rp_crisis_open_insurrection = yes
+}
+
+# The confederated nobility takes up arms
+rp_crisis_start_rokosz = {
+	set_variable = { name = rp_crisis_revolt value = flag:rokosz }
+	if = {
+		limit = {
+			NOT = {
+				any_political_movement = { is_political_movement_type = movement_rp_confederation }
+			}
+		}
+		create_political_movement = { type = movement_rp_confederation }
+	}
+	# A group in government cannot join a rising
+	if = {
+		limit = {
+			ig:ig_landowners ?= { is_in_government = yes }
+		}
+		ig:ig_landowners ?= { remove_ruling_interest_group = yes }
+	}
+	every_political_movement = {
+		limit = { is_political_movement_type = movement_rp_confederation }
+		add_modifier = { name = modifier_rp_crisis_insurrection }
+	}
+	rp_crisis_open_insurrection = yes
+}
+
+rp_crisis_open_insurrection = {
+	# The rising either breaks out within five years or burns out
+	set_variable = { name = rp_crisis_insurrection_timer days = 1825 }
+	add_journal_entry = { type = je_rp_crisis_insurrection }
+}
+
+# Clears everything the insurrection has set. The movements stay, without the push towards civil war
+rp_crisis_close_insurrection = {
+	if = {
+		limit = { has_variable = rp_crisis_revolt }
+		remove_variable = rp_crisis_revolt
+	}
+	if = {
+		limit = { has_variable = rp_crisis_insurrection_timer }
+		remove_variable = rp_crisis_insurrection_timer
+	}
+	every_political_movement = {
+		limit = { has_modifier = modifier_rp_crisis_insurrection }
+		remove_modifier = modifier_rp_crisis_insurrection
+	}
+	rp_crisis_calm = yes
+}
+
+# Scope: the rebels, ROOT = the country they rise against. Whoever wins the civil war governs the same Commonwealth,
+# so the decisions already made stay in force
+rp_crisis_inherit_history = {
+	rp_crisis_inherit_flag = { NAME = plc_election_finished }
+	rp_crisis_inherit_flag = { NAME = rp_crisis_republic }
+	rp_crisis_inherit_flag = { NAME = rp_unitary_proclaimed }
+	rp_crisis_inherit_flag = { NAME = rp_accord_ruthenian }
+	rp_crisis_inherit_flag = { NAME = rp_accord_latvian }
+	rp_crisis_inherit_flag = { NAME = rp_accord_silesian }
+	rp_crisis_inherit_flag = { NAME = rp_federation_closed }
+	rp_crisis_inherit_flag = { NAME = rp_homelands_closed }
+	rp_crisis_inherit_flag = { NAME = rp_homeland_added }
+	rp_crisis_inherit_flag = { NAME = rp_privileges_ruthenian }
+	rp_crisis_inherit_flag = { NAME = rp_privileges_latvian }
+	rp_crisis_inherit_flag = { NAME = rp_privileges_silesian }
+	rp_crisis_inherit_flag = { NAME = rp_imperial_title_recognized }
+	rp_crisis_inherit_flag = { NAME = rp_russia_first_capital }
+	rp_crisis_inherit_flag = { NAME = rp_russia_both_capitals }
+	rp_crisis_inherit_flag = { NAME = rp_ruthenia_united }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_closed }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_council_held }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_lithuanian_commission }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_lithuanian_faded }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_lithuanian_granted }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_lithuanian_refused }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_lithuanian_suppressed }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_ruthenian_commission }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_ruthenian_faded }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_ruthenian_granted }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_ruthenian_refused }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_ruthenian_suppressed }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_latvian_commission }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_latvian_faded }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_latvian_granted }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_latvian_refused }
+	rp_crisis_inherit_flag = { NAME = rp_awakening_latvian_suppressed }
+	rp_crisis_inherit_value = { NAME = rp_nations_path }
+	rp_crisis_inherit_value = { NAME = rp_nations_house }
+	rp_crisis_inherit_value = { NAME = rp_empire_house }
+	rp_crisis_inherit_value = { NAME = rp_russia_fate }
+	rp_crisis_inherit_flag = { NAME = rp_habsburg_closed }
+	rp_crisis_inherit_flag = { NAME = rp_habsburg_pact_signed }
+	rp_crisis_inherit_flag = { NAME = rp_habsburg_inheritance_settled }
+	rp_france_inherit_history = yes
+	rp_recovered_inherit_history = yes
+	rp_lambert_inherit_history = yes
+}
+
+rp_crisis_inherit_flag = {
+	if = {
+		limit = {
+			ROOT = { has_variable = $NAME$ }
+		}
+		set_variable = $NAME$
+	}
+}
+
+rp_crisis_inherit_value = {
+	if = {
+		limit = {
+			ROOT = { has_variable = $NAME$ }
+		}
+		set_variable = { name = $NAME$ value = ROOT.var:$NAME$ }
+	}
+}
+
+# A personal union rests on the king alone, so it ends together with his reign
+rp_crisis_end_personal_unions = {
+	if = {
+		limit = {
+			any_subject_or_below = {
+				is_subject_type = subject_type_personal_union
+				is_direct_subject_of = ROOT
+			}
+		}
+		every_subject_or_below = {
+			limit = {
+				is_subject_type = subject_type_personal_union
+				is_direct_subject_of = ROOT
+			}
+			make_independent = yes
+		}
+	}
+	hidden_effect = {
+		rp_france_leave_french_union = yes
+		set_variable = rp_crisis_unions_ended
+	}
+}
+
+# The next crisis cannot begin for ten years
+rp_crisis_calm = {
+	if = {
+		limit = { has_variable = rp_crisis_republicans_backed }
+		remove_variable = rp_crisis_republicans_backed
+	}
+	set_variable = { name = rp_crisis_over days = 3650 }
+}
+
+# A new reign or a republic ends the bonuses of the fallen king
+rp_crisis_clear_reign = {
+	if = {
+		limit = { has_modifier = modifier_plc_wettyn_rule }
+		remove_modifier = modifier_plc_wettyn_rule
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_saxon_manufactures }
+		remove_modifier = modifier_plc_saxon_manufactures
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_czartoryski_rule }
+		remove_modifier = modifier_plc_czartoryski_rule
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_legacy_of_pulawy }
+		remove_modifier = modifier_plc_legacy_of_pulawy
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_bonaparte_rule }
+		remove_modifier = modifier_plc_bonaparte_rule
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_heirs_of_grande_armee }
+		remove_modifier = modifier_plc_heirs_of_grande_armee
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_habsburg_status_quo }
+		remove_modifier = modifier_plc_habsburg_status_quo
+	}
+	if = {
+		limit = { has_modifier = modifier_plc_austrian_civil_service }
+		remove_modifier = modifier_plc_austrian_civil_service
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_crown_supports_course }
+		remove_modifier = modifier_rp_crown_supports_course
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_crown_resists_course }
+		remove_modifier = modifier_rp_crown_resists_course
+	}
+	rp_habsburg_clear_reign = yes
+	rp_france_clear_reign = yes
+	rp_lambert_clear_reign = yes
+}
+
+# The court of the new king. Read by je_rp_road_to_empire and je_rp_question_of_nations
+rp_crisis_set_house = {
+	set_variable = { name = rp_nations_house value = flag:$HOUSE$ }
+	set_variable = { name = rp_empire_house value = flag:$HOUSE$ }
+}
+
+# A path that has not brought any result yet can be chosen anew if a king ever returns
+rp_crisis_reset_unfinished_path = {
+	if = {
+		limit = {
+			has_variable = rp_nations_path
+			NOR = {
+				has_variable = rp_unitary_proclaimed
+				has_variable = rp_accord_ruthenian
+				has_variable = rp_accord_latvian
+				has_variable = rp_accord_silesian
+			}
+		}
+		remove_variable = rp_nations_path
+	}
+}
+
+# Common to every way in which the throne can fall
+rp_crisis_found_republic = {
+	custom_tooltip = {
+		text = rp_crisis_republic_founded_tt
+		set_variable = rp_crisis_republic
+	}
+	custom_tooltip = {
+		text = rp_crisis_paths_closed_tt
+		rp_crisis_reset_unfinished_path = yes
+	}
+	add_modifier = {
+		name = modifier_rp_crisis_royalist_grudge
+		days = long_modifier_time
+	}
+	rp_crisis_end_personal_unions = yes
+	if = {
+		limit = { exists = c:AUS }
+		change_relations = { country = c:AUS value = -20 }
+	}
+	if = {
+		limit = { exists = c:PRU }
+		change_relations = { country = c:PRU value = -20 }
+	}
+	if = {
+		limit = { exists = c:RUS }
+		change_relations = { country = c:RUS value = -30 }
+	}
+	if = {
+		limit = { exists = c:FRA }
+		change_relations = { country = c:FRA value = 15 }
+	}
+	if = {
+		limit = { exists = c:USA }
+		change_relations = { country = c:USA value = 20 }
+	}
+	hidden_effect = {
+		rp_crisis_clear_reign = yes
+		if = {
+			limit = { has_variable = rp_crisis_revolt }
+			rp_crisis_close_insurrection = yes
+		}
+		trigger_event = { id = rp_crisis.31 days = 7 }
+	}
+	# Vanilla entry: the monarchists can still bring the king back for five years
+	if = {
+		limit = {
+			NOR = {
+				has_journal_entry = je_abolish_monarchy
+				has_variable = stamped_out_monarchy_var
+			}
+		}
+		country_launch_abolish_monarchy_effect = yes
+	}
+}

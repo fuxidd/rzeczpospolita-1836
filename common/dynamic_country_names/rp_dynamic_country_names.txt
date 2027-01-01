@@ -1,0 +1,49 @@
+﻿INJECT:PLC = {
+	dynamic_country_name = {
+		name = dyn_c_rp_unitary_poland
+		adjective = dyn_c_rp_unitary_poland_adj
+
+		is_main_tag_only = yes
+		priority = 10
+
+		trigger = {
+			scope:actor ?= { has_variable = rp_unitary_proclaimed }
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_rp_three_nations
+		adjective = dyn_c_rp_three_nations_adj
+
+		is_main_tag_only = yes
+		priority = 10
+
+		trigger = {
+			scope:actor ?= { has_variable = rp_accord_ruthenian }
+		}
+	}
+}
+
+RZC = {
+	dynamic_country_name = {
+		name = dyn_c_rp_unitary_empire
+		adjective = dyn_c_rp_unitary_poland_adj
+
+		is_main_tag_only = yes
+		priority = 10
+
+		trigger = {
+			scope:actor ?= { has_variable = rp_unitary_proclaimed }
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_rp_three_nations_empire
+		adjective = dyn_c_rp_three_nations_adj
+
+		is_main_tag_only = yes
+		priority = 10
+
+		trigger = {
+			scope:actor ?= { has_variable = rp_accord_ruthenian }
+		}
+	}
+}

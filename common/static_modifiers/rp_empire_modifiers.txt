@@ -1,0 +1,83 @@
+﻿# Used by je_rp_road_to_empire and events/rzeczpospolita_empire_events.txt
+
+modifier_rp_coronation_preparations = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+modifier_rp_empire_concessions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+	country_influence_mult = -0.1
+}
+
+modifier_rp_empire_pamphlets_banned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -3
+}
+
+modifier_rp_empire_charter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_intelligentsia_approval_add = 2
+	interest_group_ig_landowners_approval_add = -2
+}
+
+modifier_rp_empire_two_nations = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_ig_landowners_approval_add = 2
+	country_bureaucracy_mult = -0.05
+}
+
+modifier_rp_empire_one_crown = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = 0.05
+	interest_group_ig_landowners_approval_add = -2
+}
+
+modifier_rp_empire_habsburg_blessing = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_ig_intelligentsia_approval_add = -2
+}
+
+modifier_rp_empire_grand_coronation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.15
+	country_legitimacy_headofstate_add = 10
+}
+
+modifier_rp_empire_modest_coronation = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_headofstate_add = 10
+	state_radicals_from_political_movements_mult = -0.1
+}
+
+# One for each house on the throne, 10 years
+
+modifier_rp_empire_house_habsburg = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.05
+	country_improve_relations_speed_mult = 0.15
+}
+
+modifier_rp_empire_house_wettyn = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_influence_mult = 0.05
+	building_group_bg_arts_throughput_add = 0.1
+}
+
+modifier_rp_empire_house_czartoryski = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_education_access_add = 0.05
+	interest_group_ig_intelligentsia_approval_add = 2
+}
+
+modifier_rp_empire_house_bonaparte = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	military_formation_mobilization_speed_mult = 0.1
+	interest_group_ig_armed_forces_approval_add = 2
+}
+
+modifier_rp_empire_house_other = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_authority_mult = 0.05
+}

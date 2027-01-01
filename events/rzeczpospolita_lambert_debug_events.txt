@@ -1,0 +1,88 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_lambert_macros.txt
+namespace = rp_lambert_debug
+
+# Every front is ready
+rp_lambert_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+	}
+
+	immediate = {
+		rp_lambert_add_balkans = { VALUE = 100 }
+		rp_lambert_add_caucasus = { VALUE = 100 }
+	}
+}
+
+# Both nations win at once, without a war
+rp_lambert_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+	}
+
+	immediate = {
+		set_variable = { name = rp_lambert_balkans value = flag:rising }
+		set_variable = { name = rp_lambert_caucasus value = flag:rising }
+		rp_lambert_free_state = { STATE = STATE_BULGARIA TAG = BUL OWNER = TUR }
+		rp_lambert_free_state = { STATE = STATE_NORTHERN_THRACE TAG = BUL OWNER = TUR }
+		rp_lambert_free_state = { STATE = STATE_GREATER_CAUCASUS TAG = GEO OWNER = RUS }
+		c:BUL ?= { rp_lambert_arm_nation = { INFANTRY = 5 GUNS = 1 } }
+		c:GEO ?= { rp_lambert_arm_nation = { INFANTRY = 5 GUNS = 1 } }
+	}
+}
+
+# Every free nation we have helped joins the League, and so do the friends of the Commonwealth
+rp_lambert_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		rp_lambert_open_league = yes
+		every_country = {
+			limit = {
+				OR = {
+					has_variable = rp_lambert_liberated
+					c:GRE ?= this
+					c:SAR ?= this
+				}
+				rp_lambert_nation_is_free = yes
+				NOT = { has_variable = rp_lambert_member }
+			}
+			save_scope_as = rp_lambert_invited
+			ROOT = { rp_lambert_join_league = yes }
+		}
+	}
+}
+
+# Full suspicion of the two courts
+rp_lambert_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+	}
+
+	immediate = {
+		rp_lambert_add_suspicion = { VALUE = 100 }
+	}
+}
+
+# London is fully won over
+rp_lambert_debug.5 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+	}
+
+	immediate = {
+		rp_lambert_add_london = { VALUE = 100 }
+	}
+}

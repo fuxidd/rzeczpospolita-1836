@@ -1,0 +1,39 @@
+﻿# Lets the player turn against the crown even when it is strong
+rp_crisis_back_republicans_decision = {
+	is_shown = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+		country_has_monarchy_law = yes
+		NOR = {
+			has_journal_entry = je_rp_crisis_monarchy
+			has_variable = rp_crisis_over
+			has_variable = rp_crisis_revolt
+			has_variable = rp_crisis_republicans_backed
+		}
+	}
+
+	possible = {
+		is_subject = no
+		is_at_war = no
+		any_interest_group = {
+			is_in_government = yes
+			OR = {
+				is_interest_group_type = ig_intelligentsia
+				is_interest_group_type = ig_petty_bourgeoisie
+				is_interest_group_type = ig_trade_unions
+				is_interest_group_type = ig_rural_folk
+			}
+		}
+	}
+
+	when_taken = {
+		custom_tooltip = {
+			text = rp_crisis_back_republicans_tt
+			set_variable = rp_crisis_republicans_backed
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

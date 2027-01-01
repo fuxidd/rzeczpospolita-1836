@@ -1,0 +1,9 @@
+﻿l_polish:
+ RZC:0 "Cesarstwo Rzeczypospolitej"
+ RZC_ADJ:0 "cesarski"
+ rp_prussia_not_great_power_tt:0 "Prusy nie są wielkim mocarstwem (lub Niemcy zostały zjednoczone)"
+ rp_geographic_region_germany_formation:0 "Niemcy"
+ rp_bloc_lock_tt:0 "Cesarstwo zostało utworzone lub na tronie nie zasiada Habsburg"
+ plc_army_west:0 "Armia Koronna"
+ plc_army_east:0 "Armia Litewska"
+ plc_corps_north:0 "Korpus Północny"

@@ -1,0 +1,138 @@
+﻿### For je_rp_road_to_empire
+
+rp_imperial_title_progress_bar = {
+	name = "rp_imperial_title_progress_bar"
+	desc = "rp_imperial_title_progress_bar_desc"
+
+	default_green = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				country_rank >= rank_value:great_power
+			}
+			add = {
+				desc = "rp_empire_from_great_power"
+				value = 1
+			}
+			else = {
+				progress_condition = {
+					limit = { country_rank >= rank_value:major_power }
+					add = {
+						desc = "rp_empire_from_major_power"
+						value = 0.5
+					}
+				}
+			}
+		}
+		progress_condition = {
+			limit = {
+				government_legitimacy >= 50
+			}
+			add = {
+				desc = "rp_empire_from_legitimacy"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				owns_entire_state_region = STATE_WEST_PRUSSIA
+			}
+			add = {
+				desc = "rp_empire_from_west_prussia"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				owns_entire_state_region = STATE_UPPER_SILESIA
+			}
+			add = {
+				desc = "rp_empire_from_upper_silesia"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				owns_entire_state_region = STATE_MINSK
+			}
+			add = {
+				desc = "rp_empire_from_minsk"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				owns_entire_state_region = STATE_KIEV
+			}
+			add = {
+				desc = "rp_empire_from_kiev"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:RUS ?= { has_variable = rp_empire_recognized }
+			}
+			add = {
+				desc = "rp_empire_recognized_by_rus"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					c:PRU ?= { has_variable = rp_empire_recognized }
+					c:GER ?= { has_variable = rp_empire_recognized }
+				}
+			}
+			add = {
+				desc = "rp_empire_recognized_by_pru"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:AUS ?= { has_variable = rp_empire_recognized }
+			}
+			add = {
+				desc = "rp_empire_recognized_by_aus"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:RUS ?= { has_variable = rp_empire_opposed }
+			}
+			add = {
+				desc = "rp_empire_opposed_by_rus"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					c:PRU ?= { has_variable = rp_empire_opposed }
+					c:GER ?= { has_variable = rp_empire_opposed }
+				}
+			}
+			add = {
+				desc = "rp_empire_opposed_by_pru"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:AUS ?= { has_variable = rp_empire_opposed }
+			}
+			add = {
+				desc = "rp_empire_opposed_by_aus"
+				value = -0.4
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

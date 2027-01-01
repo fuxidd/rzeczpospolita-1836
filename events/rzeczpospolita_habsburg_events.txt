@@ -1,0 +1,1536 @@
+﻿# Events of je_rp_habsburg_loyalty and je_rp_habsburg_inheritance
+namespace = rp_habsburg
+
+# The family council. The Commonwealth chooses between Vienna and the inheritance
+rp_habsburg.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.1.t
+	desc = rp_habsburg.1.d
+	flavor = rp_habsburg.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_habsburg_on_throne = yes
+		exists = c:AUS
+		NOR = {
+			has_variable = rp_habsburg_path
+			has_variable = rp_habsburg_closed
+		}
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_loyalty_opens_tt
+			rp_habsburg_choose_loyalty = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_family_council
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 20 }
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_habsburg.1.b
+		custom_tooltip = {
+			text = rp_habsburg_inheritance_opens_tt
+			rp_habsburg_choose_inheritance = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_family_archive
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -60 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_habsburg.1.c
+		custom_tooltip = {
+			text = rp_habsburg_declined_tt
+			set_variable = rp_habsburg_closed
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_free_hand
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# The chancellor wants to read Polish letters
+rp_habsburg.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.2.t
+	desc = rp_habsburg.2.d
+	flavor = rp_habsburg.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "ip3_official_reading_dictate"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_loyalty
+	}
+
+	option = {
+		name = rp_habsburg.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_8_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 8 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_black_cabinet
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.2.b
+		custom_tooltip = {
+			text = rp_habsburg_trust_loss_5_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = -5 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_open_letters
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A wedding in the family
+rp_habsburg.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.3.t
+	desc = rp_habsburg.3.d
+	flavor = rp_habsburg.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_loyalty
+		exists = c:AUS
+	}
+
+	option = {
+		name = rp_habsburg.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_20_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 20 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_vienna_wedding
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_loan
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 30 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.3.b
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_10_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 10 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_warsaw_wedding
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 15 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Vienna is in trouble and writes to Warsaw
+rp_habsburg.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.4.t
+	desc = rp_habsburg.4.d
+	flavor = rp_habsburg.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_loyalty
+		rp_habsburg_vienna_distracted = yes
+	}
+
+	option = {
+		name = rp_habsburg.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_12_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 12 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_corps_sent
+			days = 730
+		}
+		c:AUS ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_corps_received
+				days = 730
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.4.b
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_5_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 5 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_loan
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_habsburg.4.c
+		custom_tooltip = {
+			text = rp_habsburg_trust_loss_10_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = -10 name = rp_habsburg_trust_bar }
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# The Sejm asks who governs in Warsaw
+rp_habsburg.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.5.t
+	desc = rp_habsburg.5.d
+	flavor = rp_habsburg.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_loyalty
+	}
+
+	option = {
+		name = rp_habsburg.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_trust_loss_5_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = -5 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_sejm_reassured
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.5.b
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_8_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 8 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_viennese_ministers
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The family pact is signed
+rp_habsburg.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.6.t
+	desc = rp_habsburg.6.d
+	flavor = rp_habsburg.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_loyalty
+		exists = c:AUS
+	}
+
+	option = {
+		name = rp_habsburg.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_pact_signed_tt
+			set_variable = rp_habsburg_pact_signed
+			remove_variable = rp_habsburg_pending
+		}
+		custom_tooltip = {
+			text = rp_habsburg_bukovina_tt
+			rp_habsburg_take_bukovina = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_family_pact
+		}
+		c:AUS ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_polish_shield
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 30 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.6.b
+		custom_tooltip = {
+			text = rp_habsburg_pact_signed_tt
+			set_variable = rp_habsburg_pact_signed
+			remove_variable = rp_habsburg_pending
+		}
+		if = {
+			limit = { NOT = { has_variable = rp_imperial_title_recognized } }
+			custom_tooltip = {
+				text = rp_habsburg_title_tt
+				c:AUS ?= {
+					remove_variable = rp_empire_opposed
+					set_variable = rp_empire_recognized
+				}
+			}
+			rp_nations_support_empire = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_family_pact
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_family_council
+			days = long_modifier_time
+		}
+		c:AUS ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_polish_shield
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 50 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Bem and Dembinski ask for leave to go to Hungary
+rp_habsburg.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.7.t
+	desc = rp_habsburg.7.d
+	flavor = rp_habsburg.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		exists = c:HUN
+		NOT = { has_variable = rp_habsburg_hungary_ready }
+	}
+
+	option = {
+		name = rp_habsburg.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_hungary_gain_15_tt
+			je:je_rp_habsburg_inheritance ?= {
+				add_progress = { value = 15 name = rp_habsburg_hungary_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_volunteers
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.7.b
+		custom_tooltip = {
+			text = rp_habsburg_hungary_loss_5_tt
+			je:je_rp_habsburg_inheritance ?= {
+				add_progress = { value = -5 name = rp_habsburg_hungary_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_officers_held
+			days = 730
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The Bohemian estates turn to Warsaw
+rp_habsburg.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.8.t
+	desc = rp_habsburg.8.d
+	flavor = rp_habsburg.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+	}
+
+	option = {
+		name = rp_habsburg.8.a
+		default_option = yes
+		rp_habsburg_claim_bohemia = yes
+		add_modifier = {
+			name = modifier_rp_habsburg_campaign
+			days = normal_modifier_time
+		}
+		custom_tooltip = rp_habsburg_how_to_bohemia_tt
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.8.b
+		rp_habsburg_claim_bohemia = yes
+		add_modifier = {
+			name = modifier_rp_habsburg_diplomacy
+			days = normal_modifier_time
+		}
+		custom_tooltip = rp_habsburg_how_to_bohemia_tt
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The Hungarian diet wants a different king
+rp_habsburg.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.9.t
+	desc = rp_habsburg.9.d
+	flavor = rp_habsburg.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "ip3_agitator_reading_manifesto"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+	}
+
+	option = {
+		name = rp_habsburg.9.a
+		default_option = yes
+		if = {
+			limit = { exists = c:HUN }
+			c:HUN ?= {
+				add_modifier = {
+					name = modifier_rp_habsburg_hungarian_party
+					days = long_modifier_time
+				}
+				change_relations = { country = ROOT value = 30 }
+			}
+			custom_tooltip = rp_habsburg_how_to_hungary_tt
+		}
+		else = {
+			rp_habsburg_claim_hungary = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_campaign
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.9.b
+		if = {
+			limit = { exists = c:HUN }
+			c:HUN ?= {
+				add_modifier = {
+					name = modifier_rp_habsburg_hungarian_party
+					days = long_modifier_time
+				}
+				change_relations = { country = ROOT value = 30 }
+			}
+			custom_tooltip = rp_habsburg_how_to_hungary_tt
+		}
+		else = {
+			rp_habsburg_claim_hungary = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_diplomacy
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Root: Austria. The cousin in Warsaw claims the inheritance
+rp_habsburg.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.10.t
+	desc = rp_habsburg.10.d
+	flavor = rp_habsburg.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = scope:rp_habsburg_heir
+	}
+
+	option = {
+		name = rp_habsburg.10.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_habsburg_vienna_guarded
+			days = normal_modifier_time
+		}
+		change_relations = { country = scope:rp_habsburg_heir value = -30 }
+		ai_chance = {
+			base = 75
+		}
+	}
+
+	option = {
+		name = rp_habsburg.10.b
+		custom_tooltip = {
+			text = rp_habsburg_offer_bukovina_tt
+			scope:rp_habsburg_heir ?= {
+				trigger_event = { id = rp_habsburg.17 days = 14 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# Root: Hungary. The crown of Saint Stephen for the King of Poland
+rp_habsburg.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.11.t
+	desc = rp_habsburg.11.d
+	flavor = rp_habsburg.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = scope:rp_habsburg_heir
+		is_subject = no
+	}
+
+	option = {
+		name = rp_habsburg.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_hungary_accepts_tt
+			scope:rp_habsburg_heir ?= {
+				trigger_event = { id = rp_habsburg.12 days = 7 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = {
+					scope:rp_habsburg_heir ?= { relations:root >= relations_threshold:amicable }
+				}
+				add = 40
+			}
+			modifier = {
+				trigger = { country_has_monarchy_law = yes }
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					scope:rp_habsburg_heir ?= { country_rank >= rank_value:great_power }
+				}
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_habsburg.11.b
+		custom_tooltip = {
+			text = rp_habsburg_hungary_refuses_tt
+			scope:rp_habsburg_heir ?= {
+				trigger_event = { id = rp_habsburg.13 days = 7 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The coronation in Buda
+rp_habsburg.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.12.t
+	desc = rp_habsburg.12.d
+	flavor = rp_habsburg.12.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		OR = {
+			rp_habsburg_hungary_is_ours = yes
+			rp_habsburg_hungary_can_be_restored = yes
+			c:HUN ?= { is_subject = no }
+		}
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.12.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_hungary_union_tt
+			rp_habsburg_crown_hungary = yes
+		}
+		c:HUN ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_apostolic_king
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_crown_estates
+			days = normal_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_habsburg.12.b
+		custom_tooltip = {
+			text = rp_habsburg_hungary_union_tt
+			rp_habsburg_crown_hungary = yes
+		}
+		c:HUN ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_warsaw_palatine
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_palatine
+			days = long_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# Hungary prefers another king
+rp_habsburg.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.13.t
+	desc = rp_habsburg.13.d
+	flavor = rp_habsburg.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+	}
+
+	option = {
+		name = rp_habsburg.13.a
+		default_option = yes
+		if = {
+			limit = { exists = c:HUN }
+			change_relations = { country = c:HUN value = 10 }
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.13.b
+		if = {
+			limit = { exists = c:HUN }
+			rp_habsburg_claim_hungary = yes
+			change_relations = { country = c:HUN value = -40 }
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The coronation in Prague
+rp_habsburg.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.14.t
+	desc = rp_habsburg.14.d
+	flavor = rp_habsburg.14.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		rp_habsburg_holds_bohemia = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.14.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_bohemia_province_tt
+			set_variable = rp_habsburg_bohemian_crown
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_bohemian_province
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			culture = cu:czech
+			value = small_radicals
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.14.b
+		custom_tooltip = {
+			text = rp_habsburg_bohemia_kingdom_tt
+			set_variable = rp_habsburg_bohemian_crown
+			rp_habsburg_restore_bohemia = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_crown_estates
+			days = normal_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Three crowns
+rp_habsburg.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.15.t
+	desc = rp_habsburg.15.d
+	flavor = rp_habsburg.15.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		rp_habsburg_holds_bohemia = yes
+		rp_habsburg_holds_hungary = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.15.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_settled_tt
+			set_variable = rp_habsburg_inheritance_settled
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_three_crowns
+		}
+		custom_tooltip = {
+			text = rp_habsburg_shared_throne_tt
+			every_subject_or_below = {
+				limit = {
+					is_direct_subject_of = ROOT
+					is_subject_type = subject_type_personal_union
+				}
+				add_modifier = {
+					name = modifier_rp_habsburg_shared_throne
+				}
+			}
+		}
+		rp_nations_support_empire = yes
+		add_modifier = {
+			name = modifier_rp_habsburg_vienna_spared
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 30 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+			trigger_event = { id = rp_habsburg.20 days = 365 popup = yes }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.15.b
+		custom_tooltip = {
+			text = rp_habsburg_settled_tt
+			set_variable = rp_habsburg_inheritance_settled
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_three_crowns
+		}
+		custom_tooltip = {
+			text = rp_habsburg_shared_throne_tt
+			every_subject_or_below = {
+				limit = {
+					is_direct_subject_of = ROOT
+					is_subject_type = subject_type_personal_union
+				}
+				add_modifier = {
+					name = modifier_rp_habsburg_shared_throne
+				}
+			}
+		}
+		rp_nations_support_empire = yes
+		custom_tooltip = {
+			text = rp_habsburg_vienna_claimed_tt
+			set_variable = rp_habsburg_vienna_claimed
+			rp_habsburg_claim_vienna = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_campaign
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -60 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -40 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+			trigger_event = { id = rp_habsburg.20 days = 365 popup = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The Polish line enters the Hofburg
+rp_habsburg.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.16.t
+	desc = rp_habsburg.16.d
+	flavor = rp_habsburg.16.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_habsburg_on_throne = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.16.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_habsburg_hofburg
+		}
+		add_loyalists = {
+			culture = cu:polish
+			value = small_radicals
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.16.b
+		add_modifier = {
+			name = modifier_rp_habsburg_hofburg
+		}
+		add_loyalists = {
+			culture = cu:south_german
+			value = medium_radicals
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_crown_estates
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	# Austria gets a throne of its own, like Bohemia and Hungary
+	option = {
+		name = rp_habsburg.16.c
+		trigger = {
+			owns_entire_state_region = STATE_AUSTRIA
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_hofburg
+		}
+		custom_tooltip = {
+			text = rp_habsburg_archduchy_choice_tt
+			set_variable = { name = rp_habsburg_pending days = 180 }
+			trigger_event = { id = rp_habsburg.21 popup = yes }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+# Vienna offers Bukovina for peace
+rp_habsburg.17 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.17.t
+	desc = rp_habsburg.17.d
+	flavor = rp_habsburg.17.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		c:AUS ?= {
+			any_scope_state = { state_region = s:STATE_BUKOVINA }
+			NOT = { has_war_with = ROOT }
+		}
+	}
+
+	option = {
+		name = rp_habsburg.17.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_bukovina_tt
+			rp_habsburg_take_bukovina = yes
+		}
+		if = {
+			limit = { exists = c:AUS }
+			create_bidirectional_truce = { country = c:AUS months = 60 }
+			change_relations = { country = c:AUS value = 20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.17.b
+		add_modifier = {
+			name = modifier_rp_habsburg_family_archive
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -10 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Berlin counts crowns
+rp_habsburg.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.18.t
+	desc = rp_habsburg.18.d
+	flavor = rp_habsburg.18.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		exists = c:PRU
+		OR = {
+			has_variable = rp_habsburg_bohemia_ready
+			has_variable = rp_habsburg_hungary_ready
+		}
+	}
+
+	option = {
+		name = rp_habsburg.18.a
+		default_option = yes
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = 20 }
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_diplomacy
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.18.b
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -20 }
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_berlin_warned
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Palacky and the Slavs
+rp_habsburg.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.19.t
+	desc = rp_habsburg.19.d
+	flavor = rp_habsburg.19.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_habsburg_inheritance
+		NOT = { has_variable = rp_habsburg_bohemia_ready }
+		c:AUS ?= {
+			any_scope_state = { state_region = s:STATE_BOHEMIA }
+		}
+		game_date >= 1840.1.1
+	}
+
+	option = {
+		name = rp_habsburg.19.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_bohemia_gain_15_tt
+			je:je_rp_habsburg_inheritance ?= {
+				add_progress = { value = 15 name = rp_habsburg_bohemia_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_slavic_congress
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.19.b
+		custom_tooltip = {
+			text = rp_habsburg_bohemia_loss_5_tt
+			je:je_rp_habsburg_inheritance ?= {
+				add_progress = { value = -5 name = rp_habsburg_bohemia_bar }
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 15 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# A year with three crowns
+rp_habsburg.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.20.t
+	desc = rp_habsburg.20.d
+	flavor = rp_habsburg.20.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_modifier = modifier_rp_habsburg_three_crowns
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.20.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_habsburg_crown_estates
+			days = long_modifier_time
+		}
+		add_loyalists = {
+			culture = cu:hungarian
+			value = small_radicals
+		}
+		add_loyalists = {
+			culture = cu:czech
+			value = small_radicals
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_habsburg.20.b
+		add_modifier = {
+			name = modifier_rp_habsburg_common_ministries
+			days = long_modifier_time
+		}
+		add_radicals = {
+			culture = cu:hungarian
+			value = small_radicals
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The Archduchy of Austria. Opened by event rp_habsburg.16 or by rp_habsburg_restore_austria_decision
+rp_habsburg.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_habsburg.21.t
+	desc = rp_habsburg.21.d
+	flavor = rp_habsburg.21.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_habsburg_can_restore_austria = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_habsburg.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_habsburg_archduchy_tt
+			rp_habsburg_restore_austria = yes
+		}
+		c:OES ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_viennese_government
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_crown_estates
+			days = long_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_habsburg.21.b
+		custom_tooltip = {
+			text = rp_habsburg_archduchy_tt
+			rp_habsburg_restore_austria = yes
+		}
+		c:OES ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_warsaw_governor
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_governor
+			days = long_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	# The decision stays available
+	option = {
+		name = rp_habsburg.21.c
+		custom_tooltip = rp_habsburg_archduchy_later_tt
+		hidden_effect = {
+			remove_variable = rp_habsburg_pending
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}

@@ -1,0 +1,180 @@
+﻿# One-time royal election, modelled on je_divided_monarchists.
+# Added at game start in common/history/countries/plc - rzeczpospolita.txt and never again.
+je_plc_great_election = {
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	group = je_group_historical_content
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_in_lobby = {
+		c:PLC ?= THIS
+	}
+
+	immediate = {
+		if = {
+			limit = { is_player = no }
+			random_list = {
+				30 = {
+					set_variable = { name = plc_election_ai value = flag:wettyn }
+				}
+				20 = {
+					set_variable = { name = plc_election_ai value = flag:czartoryski }
+				}
+				10 = {
+					set_variable = { name = plc_election_ai value = flag:bonaparte }
+				}
+				40 = {
+					# Loyal to the Habsburgs, endorses no one
+				}
+			}
+		}
+	}
+
+	scripted_progress_bar = wettyn_progress_bar
+	scripted_progress_bar = czartoryski_progress_bar
+	scripted_progress_bar = bonaparte_progress_bar
+
+	scripted_button = plc_election_wettyn_button
+	scripted_button = plc_election_czartoryski_button
+	scripted_button = plc_election_bonaparte_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_plc_great_election_status_wettyn
+				trigger = {
+					scope:journal_entry = {
+						"scripted_bar_progress(wettyn_progress_bar)" > "scripted_bar_progress(czartoryski_progress_bar)"
+						"scripted_bar_progress(wettyn_progress_bar)" > "scripted_bar_progress(bonaparte_progress_bar)"
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_plc_great_election_status_czartoryski
+				trigger = {
+					scope:journal_entry = {
+						"scripted_bar_progress(czartoryski_progress_bar)" > "scripted_bar_progress(wettyn_progress_bar)"
+						"scripted_bar_progress(czartoryski_progress_bar)" > "scripted_bar_progress(bonaparte_progress_bar)"
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_plc_great_election_status_bonaparte
+				trigger = {
+					scope:journal_entry = {
+						"scripted_bar_progress(bonaparte_progress_bar)" > "scripted_bar_progress(wettyn_progress_bar)"
+						"scripted_bar_progress(bonaparte_progress_bar)" > "scripted_bar_progress(czartoryski_progress_bar)"
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_plc_great_election_status_tied
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			80 = 0
+			10 = plc_election.11
+			10 = plc_election.12
+			10 = plc_election.13
+		}
+	}
+
+	outcome = {
+		header = je_plc_great_election_wettyn_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_plc_great_election_wettyn_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_plc_great_election_wettyn_goal_tt
+				scope:journal_entry = { "scripted_bar_progress(wettyn_progress_bar)" >= 100 }
+			}
+		}
+		effect = {
+			trigger_event = { id = plc_election.1 popup = yes }
+			hidden_effect = {
+				rp_crisis_set_house = { HOUSE = wettyn }
+				plc_election_close = yes
+			}
+		}
+	}
+
+	outcome = {
+		header = je_plc_great_election_czartoryski_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_plc_great_election_czartoryski_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_plc_great_election_czartoryski_goal_tt
+				scope:journal_entry = { "scripted_bar_progress(czartoryski_progress_bar)" >= 100 }
+			}
+		}
+		effect = {
+			trigger_event = { id = plc_election.2 popup = yes }
+			hidden_effect = {
+				rp_crisis_set_house = { HOUSE = czartoryski }
+				plc_election_close = yes
+			}
+		}
+	}
+
+	outcome = {
+		header = je_plc_great_election_bonaparte_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_plc_great_election_bonaparte_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_plc_great_election_bonaparte_goal_tt
+				scope:journal_entry = { "scripted_bar_progress(bonaparte_progress_bar)" >= 100 }
+			}
+		}
+		effect = {
+			trigger_event = { id = plc_election.3 popup = yes }
+			hidden_effect = {
+				rp_crisis_set_house = { HOUSE = bonaparte }
+				plc_election_close = yes
+			}
+		}
+	}
+
+	# Nobody wins within five years, the Habsburgs keep the crown
+	timeout = 1825
+
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = je_plc_great_election_timeout_conclusion
+		effect = {
+			trigger_event = { id = plc_election.4 popup = yes }
+			hidden_effect = { plc_election_close = yes }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { country_has_monarchy_law = yes }
+				has_variable = plc_election_finished # The outcome event was fired outside of this entry
+			}
+		}
+		effect = {
+			plc_election_close = yes
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

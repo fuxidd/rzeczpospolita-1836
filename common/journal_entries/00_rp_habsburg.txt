@@ -1,0 +1,296 @@
+﻿# The Habsburgs have kept the Polish throne. Both entries are opened by event rp_habsburg.1
+
+# Loyalty: the Commonwealth earns the trust of Vienna and a family pact
+je_rp_habsburg_loyalty = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = rp_habsburg_trust_bar
+
+	scripted_button = rp_habsburg_pact_button
+	scripted_button = rp_habsburg_loan_button
+	scripted_button = rp_habsburg_wedding_button
+	scripted_button = rp_habsburg_corps_button
+	scripted_button = rp_habsburg_break_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_habsburg_loyalty_status_ready
+				trigger = {
+					je:je_rp_habsburg_loyalty ?= { "scripted_bar_progress(rp_habsburg_trust_bar)" >= 100 }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_loyalty_status_cold
+				trigger = {
+					c:AUS ?= { relations:root < relations_threshold:cordial }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_loyalty_status
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			91 = 0
+			3 = rp_habsburg.2
+			3 = rp_habsburg.4
+			3 = rp_habsburg.5
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_habsburg_loyalty_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_habsburg_loyalty_goal_tt
+				has_variable = rp_habsburg_pact_signed
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_habsburg_loyalty_effect_tt
+				set_variable = rp_habsburg_closed
+			}
+		}
+	}
+
+	# The crown has chosen the inheritance instead
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_rp_habsburg_loyalty_failed
+		trigger = {
+			rp_habsburg_seeks_inheritance = yes
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_habsburg_loyalty_failed
+		trigger = {
+			hidden_trigger = {
+				NOT = { has_variable = rp_habsburg_pact_signed }
+				rp_habsburg_seeks_inheritance = no
+			}
+			custom_tooltip = {
+				text = je_rp_habsburg_loyalty_fail_tt
+				OR = {
+					rp_habsburg_on_throne = no
+					is_subject = yes
+					NOT = { exists = c:AUS }
+					c:AUS ?= { has_war_with = ROOT }
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_habsburg_fail_effect_tt
+				set_variable = rp_habsburg_closed
+			}
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Inheritance: the crowns of Bohemia and Hungary for the Polish line of the family
+je_rp_habsburg_inheritance = {
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = rp_habsburg_bohemia_bar
+	scripted_progress_bar = rp_habsburg_hungary_bar
+
+	scripted_button = rp_habsburg_three_crowns_button
+	scripted_button = rp_habsburg_prague_button
+	scripted_button = rp_habsburg_pest_button
+	scripted_button = rp_habsburg_wenceslas_button
+	scripted_button = rp_habsburg_stephen_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_habsburg_inheritance_status_bloc
+				trigger = {
+					c:AUS ?= { is_in_same_power_bloc = ROOT }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_inheritance_status_both
+				trigger = {
+					has_variable = rp_habsburg_bohemian_crown
+					has_variable = rp_habsburg_hungarian_crown
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_inheritance_status_bohemia
+				trigger = { has_variable = rp_habsburg_bohemian_crown }
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_inheritance_status_hungary
+				trigger = { has_variable = rp_habsburg_hungarian_crown }
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_inheritance_status_war
+				trigger = {
+					OR = {
+						has_variable = rp_habsburg_bohemia_ready
+						has_variable = rp_habsburg_hungary_ready
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_habsburg_inheritance_status
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Blue: held by us or our subjects. Amber: still to be won
+	map_color = {
+		if = {
+			limit = {
+				OR = {
+					rp_state_is_bohemian_crown = yes
+					rp_state_is_hungarian_crown = yes
+				}
+				owner ?= {
+					OR = {
+						rp_is_commonwealth = yes
+						overlord ?= { rp_is_commonwealth = yes }
+					}
+				}
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rp_state_is_bohemian_crown = yes
+					rp_state_is_hungarian_crown = yes
+				}
+			}
+			value = "russification_amber"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { rp_state_is_bohemian_crown = yes }
+			custom_tooltip_no_bullet = rp_habsburg_map_bohemia_tt
+		}
+		if = {
+			limit = { rp_state_is_hungarian_crown = yes }
+			custom_tooltip_no_bullet = rp_habsburg_map_hungary_tt
+		}
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_variable = rp_habsburg_bohemia_ready }
+					je:je_rp_habsburg_inheritance ?= { "scripted_bar_progress(rp_habsburg_bohemia_bar)" >= 100 }
+				}
+				set_variable = rp_habsburg_bohemia_ready
+				trigger_event = { id = rp_habsburg.8 popup = yes }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = rp_habsburg_hungary_ready }
+					je:je_rp_habsburg_inheritance ?= { "scripted_bar_progress(rp_habsburg_hungary_bar)" >= 100 }
+				}
+				set_variable = rp_habsburg_hungary_ready
+				trigger_event = { id = rp_habsburg.9 popup = yes }
+			}
+			# Vienna has dissolved the Hungarian crown lands. The country can only be won state by state
+			else_if = {
+				limit = {
+					has_variable = rp_habsburg_hungary_ready
+					NOT = { has_variable = rp_habsburg_hungary_claimed }
+					NOT = { has_variable = rp_habsburg_hungarian_crown }
+					NOT = { exists = c:HUN }
+				}
+				rp_habsburg_claim_hungary = yes
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			88 = 0
+			4 = rp_habsburg.7
+			4 = rp_habsburg.18
+			4 = rp_habsburg.19
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_habsburg_inheritance_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_habsburg_inheritance_goal_tt
+				has_variable = rp_habsburg_inheritance_settled
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_habsburg_inheritance_effect_tt
+				set_variable = rp_habsburg_closed
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_habsburg_inheritance_failed
+		trigger = {
+			hidden_trigger = {
+				NOT = { has_variable = rp_habsburg_inheritance_settled }
+			}
+			custom_tooltip = {
+				text = je_rp_habsburg_inheritance_fail_tt
+				OR = {
+					rp_habsburg_on_throne = no
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_habsburg_fail_effect_tt
+				set_variable = rp_habsburg_closed
+			}
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

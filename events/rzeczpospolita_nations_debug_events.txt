@@ -1,0 +1,72 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_nations_macros.txt
+namespace = rp_nations_debug
+
+# Unitary path +25. Researches nationalism first, because the entry waits for it
+rp_nations_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				var:rp_nations_path ?= flag:unitary
+				NOT = { has_variable = rp_unitary_proclaimed }
+			}
+			if = {
+				limit = {
+					NOT = { has_technology_researched = nationalism }
+				}
+				add_technology_researched = nationalism
+			}
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_rp_unitary_poland }
+				}
+				add_journal_entry = { type = je_rp_unitary_poland }
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_unitary_poland }
+			je:je_rp_unitary_poland = {
+				add_progress = { value = 25 name = rp_unification_progress_bar }
+			}
+		}
+	}
+}
+
+# Every federal accord +25
+rp_nations_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			je:je_rp_federation = {
+				add_progress = { value = 25 name = rp_ruthenian_accord_progress_bar }
+				add_progress = { value = 25 name = rp_latvian_accord_progress_bar }
+				add_progress = { value = 25 name = rp_silesian_accord_progress_bar }
+			}
+		}
+	}
+}
+
+# A quarter of all minorities becomes Polish
+rp_nations_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		every_scope_state = {
+			every_scope_pop = {
+				limit = {
+					NOT = { culture = cu:polish }
+				}
+				change_pop_culture = {
+					target = cu:polish
+					value = 0.25
+				}
+			}
+		}
+	}
+}

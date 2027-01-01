@@ -1,0 +1,24 @@
+﻿# Testing only. Available in the console when the game runs in debug mode.
+plc_empire = {
+	args = 0
+	commands = {
+		"event rp_empire_debug.1 PLC"
+	}
+	description = "Road to the Empire: imperial title +25"
+}
+
+plc_empire_recognized = {
+	args = 0
+	commands = {
+		"event rp_empire.20 PLC"
+	}
+	description = "Road to the Empire: title recognized at once"
+}
+
+plc_empire_note = {
+	args = 0
+	commands = {
+		"event rp_empire.5 PLC"
+	}
+	description = "Road to the Empire: note from an opposing court"
+}

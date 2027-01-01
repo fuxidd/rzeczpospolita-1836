@@ -1,0 +1,28 @@
+﻿CHARACTERS = {
+	c:PLC ?= {
+		# Generals are in rp_military_formations.txt
+		create_character = {
+			template = rp_ksawery_drucki_lubecki
+		}
+
+		create_character = {
+			template = rp_joachim_lelewel
+		}
+
+		create_character = {
+			template = rp_karol_marcinkowski
+		}
+
+		create_character = {
+			template = rp_dezydery_chlapowski
+		}
+
+		create_character = {
+			template = rp_edward_raczynski
+		}
+
+		create_character = {
+			template = rp_marcin_dunin
+		}
+	}
+}

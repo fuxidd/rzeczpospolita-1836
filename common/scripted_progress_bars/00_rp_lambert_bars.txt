@@ -1,0 +1,179 @@
+﻿### For je_rp_lambert_network
+
+rp_lambert_balkans_bar = {
+	name = "rp_lambert_balkans_bar"
+	desc = "rp_lambert_balkans_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				NOT = { has_variable = rp_lambert_balkans }
+			}
+			add = {
+				desc = "rp_lambert_from_agents"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				NOT = { has_variable = rp_lambert_balkans }
+				c:TUR ?= { is_at_war = yes }
+			}
+			add = {
+				desc = "rp_lambert_from_porte_war"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				NOT = { has_variable = rp_lambert_balkans }
+				c:SER ?= { relations:root >= relations_threshold:amicable }
+			}
+			add = {
+				desc = "rp_lambert_from_serbia"
+				value = 0.4
+			}
+		}
+	}
+
+	start_value = 15
+	min_value = 0
+	max_value = 100
+}
+
+rp_lambert_caucasus_bar = {
+	name = "rp_lambert_caucasus_bar"
+	desc = "rp_lambert_caucasus_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				NOT = { has_variable = rp_lambert_caucasus }
+			}
+			add = {
+				desc = "rp_lambert_from_agents"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				NOT = { has_variable = rp_lambert_caucasus }
+				c:RUS ?= { is_at_war = yes }
+			}
+			add = {
+				desc = "rp_lambert_from_tsar_war"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				NOT = { has_variable = rp_lambert_caucasus }
+				c:GBR ?= { relations:root >= relations_threshold:amicable }
+			}
+			add = {
+				desc = "rp_lambert_from_london"
+				value = 0.4
+			}
+		}
+	}
+
+	start_value = 15
+	min_value = 0
+	max_value = 100
+}
+
+rp_lambert_suspicion_bar = {
+	name = "rp_lambert_suspicion_bar"
+	desc = "rp_lambert_suspicion_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_bad_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_bad_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				always = yes
+			}
+			add = {
+				desc = "rp_lambert_from_oblivion"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_lambert_salon
+			}
+			add = {
+				desc = "rp_lambert_from_salon"
+				value = -0.3
+			}
+		}
+	}
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+rp_lambert_london_bar = {
+	name = "rp_lambert_london_bar"
+	desc = "rp_lambert_london_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				always = yes
+			}
+			add = {
+				desc = "rp_lambert_from_association"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:GBR ?= { relations:root >= relations_threshold:amicable }
+			}
+			add = {
+				desc = "rp_lambert_from_london"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				exists = c:RUS
+				rp_lambert_london_fears_tsar = yes
+			}
+			add = {
+				desc = "rp_lambert_from_rivalry"
+				value = 0.8
+			}
+		}
+		progress_condition = {
+			limit = {
+				exists = c:RUS
+				rp_lambert_london_likes_tsar = yes
+			}
+			add = {
+				desc = "rp_lambert_from_caution"
+				value = -0.4
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}

@@ -1,0 +1,160 @@
+﻿# Used by the unification of Germany under the Wettins: je_rp_saxon_germany, events rp_saxony
+
+# Saxony claims a state region unless it already holds all of it. The claim lets the Commonwealth demand it on her behalf
+rp_saxon_claim = {
+	if = {
+		limit = {
+			c:SAX ?= {
+				NOT = { owns_entire_state_region = $STATE$ }
+			}
+		}
+		s:$STATE$ = { add_claim = c:SAX }
+	}
+}
+
+rp_saxon_claim_circle_1 = {
+	rp_saxon_claim = { STATE = STATE_SAXONY }
+	rp_saxon_claim = { STATE = STATE_HESSE }
+}
+
+rp_saxon_claim_circle_2 = {
+	rp_saxon_claim = { STATE = STATE_HANNOVER }
+	rp_saxon_claim = { STATE = STATE_BRUNSWICK }
+	rp_saxon_claim = { STATE = STATE_MECKLENBURG }
+	rp_saxon_claim = { STATE = STATE_ELBE }
+}
+
+rp_saxon_claim_circle_3 = {
+	rp_saxon_claim = { STATE = STATE_FRANCONIA }
+	rp_saxon_claim = { STATE = STATE_BAVARIA }
+	rp_saxon_claim = { STATE = STATE_WURTTEMBERG }
+	rp_saxon_claim = { STATE = STATE_BADEN }
+}
+
+rp_saxon_claim_circle_4_west = {
+	rp_saxon_claim = { STATE = STATE_ANHALT }
+	rp_saxon_claim = { STATE = STATE_WESTPHALIA }
+	rp_saxon_claim = { STATE = STATE_RUHR }
+	rp_saxon_claim = { STATE = STATE_NORTH_RHINE }
+	rp_saxon_claim = { STATE = STATE_RHINELAND }
+	rp_saxon_claim = { STATE = STATE_SCHLESWIG_HOLSTEIN }
+}
+
+rp_saxon_claim_circle_4_east = {
+	rp_saxon_claim = { STATE = STATE_BRANDENBURG }
+	rp_saxon_claim = { STATE = STATE_HITHER_POMERANIA }
+	if = {
+		limit = {
+			NOT = { var:rp_oder_choice ?= flag:poland }
+		}
+		rp_saxon_claim = { STATE = STATE_POMERANIA }
+		rp_saxon_claim = { STATE = STATE_LUBUSZ_LAND }
+		rp_saxon_claim = { STATE = STATE_LUSATIA }
+	}
+}
+
+rp_saxon_claim_habsburg_lands = {
+	rp_saxon_claim = { STATE = STATE_AUSTRIA }
+	rp_saxon_claim = { STATE = STATE_TYROL }
+	rp_saxon_claim = { STATE = STATE_STYRIA }
+}
+
+# Scope: the Wettin crown. The more German lands it owes to the union, the less it wants to leave
+rp_saxon_refresh_loyalty = {
+	if = {
+		limit = { has_modifier = modifier_rp_saxon_lands }
+		remove_modifier = modifier_rp_saxon_lands
+	}
+	if = {
+		limit = {
+			rp_wettin_crown_in_union = yes
+			rp_saxon_lands_held > 0
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_lands
+			multiplier = rp_saxon_lands_held
+		}
+	}
+}
+
+# Scope: the Commonwealth
+rp_saxon_count_regions = {
+	if = {
+		limit = { exists = c:SAX }
+		set_variable = { name = rp_saxon_progress value = c:SAX.rp_saxon_regions_held }
+	}
+}
+
+# Scope: the Commonwealth. German lands taken in our own name go to Saxony, except those that a unitary Poland wants for itself
+rp_saxon_hand_over_lands = {
+	every_scope_state = {
+		limit = {
+			rp_state_can_go_to_saxony = yes
+			rp_state_is_under_recovery = no
+		}
+		set_state_owner = c:SAX
+	}
+}
+
+# Scope: the Commonwealth. Bohemia leaves Saxony or any other subject of ours and becomes a kingdom under our king.
+# rp_habsburg_restore_bohemia comes from the Third Crown (rp_habsburg_effects.txt)
+rp_saxon_restore_bohemia = {
+	every_country = {
+		limit = {
+			is_subject_of = ROOT
+			NOT = { c:BOH ?= this }
+		}
+		every_scope_state = {
+			limit = { rp_state_is_bohemian_crown = yes }
+			set_state_owner = ROOT
+		}
+	}
+	rp_habsburg_restore_bohemia = yes
+}
+
+# Scope: the Commonwealth. Earlier versions gave Saxony the claims to Bohemia. They belong to us
+rp_saxon_move_bohemian_claims = {
+	if = {
+		limit = {
+			c:SAX ?= { has_claim = s:STATE_BOHEMIA }
+		}
+		s:STATE_BOHEMIA = { remove_claim = c:SAX }
+		rp_habsburg_claim = { STATE = STATE_BOHEMIA }
+	}
+	if = {
+		limit = {
+			c:SAX ?= { has_claim = s:STATE_MORAVIA }
+		}
+		s:STATE_MORAVIA = { remove_claim = c:SAX }
+		rp_habsburg_claim = { STATE = STATE_MORAVIA }
+	}
+}
+
+# Saxony becomes Germany. The union is a pact between the two countries, so it survives the change of name
+rp_saxon_proclaim_germany = {
+	if = {
+		limit = {
+			exists = c:SAX
+			NOT = { exists = c:GER }
+		}
+		c:SAX = {
+			set_variable = rp_wettin_crown
+			change_tag = GER
+		}
+	}
+	c:GER ?= {
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:south_german }
+			}
+			add_primary_culture = cu:south_german
+		}
+		every_scope_state = {
+			limit = {
+				is_incorporated = no
+				rp_state_can_go_to_saxony = yes
+			}
+			set_state_type = incorporated
+		}
+	}
+}

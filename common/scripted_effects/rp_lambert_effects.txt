@@ -1,0 +1,460 @@
+﻿# Used by the Hôtel Lambert: je_rp_lambert_network, je_rp_lambert_league, events rp_lambert
+
+rp_lambert_add_balkans = {
+	je:je_rp_lambert_network ?= {
+		add_progress = { value = $VALUE$ name = rp_lambert_balkans_bar }
+	}
+}
+
+rp_lambert_add_caucasus = {
+	je:je_rp_lambert_network ?= {
+		add_progress = { value = $VALUE$ name = rp_lambert_caucasus_bar }
+	}
+}
+
+rp_lambert_add_suspicion = {
+	je:je_rp_lambert_network ?= {
+		add_progress = { value = $VALUE$ name = rp_lambert_suspicion_bar }
+	}
+}
+
+# ROOT = the Commonwealth
+rp_lambert_open_network = {
+	set_variable = rp_lambert_opened
+	add_journal_entry = { type = je_rp_lambert_network }
+}
+
+# ROOT = the Commonwealth
+rp_lambert_open_league = {
+	if = {
+		limit = {
+			NOT = { has_variable = rp_lambert_league_opened }
+		}
+		set_variable = rp_lambert_league_opened
+		add_journal_entry = { type = je_rp_lambert_league }
+	}
+}
+
+# The part of a state held by OWNER goes to a nation, which is created when it does not exist yet
+rp_lambert_free_state = {
+	if = {
+		limit = {
+			exists = c:$OWNER$
+			exists = s:$STATE$.region_state:$OWNER$
+		}
+		if = {
+			limit = { exists = c:$TAG$ }
+			s:$STATE$.region_state:$OWNER$ = { set_state_owner = c:$TAG$ }
+		}
+		else = {
+			create_country = {
+				tag = $TAG$
+				origin = c:$OWNER$
+				state = s:$STATE$.region_state:$OWNER$
+				on_created = {
+				}
+			}
+		}
+		c:$TAG$ ?= {
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+		}
+	}
+}
+
+# Scope: the new nation
+rp_lambert_arm_nation = {
+	capital ?= { save_scope_as = rp_lambert_camp }
+	create_military_formation = {
+		type = army
+		hq_region = scope:rp_lambert_camp.region
+
+		combat_unit = {
+			type = unit_type:combat_unit_type_irregular_infantry
+			state_region = scope:rp_lambert_camp.state_region
+			count = $INFANTRY$
+		}
+
+		combat_unit = {
+			type = unit_type:combat_unit_type_cannon_artillery
+			state_region = scope:rp_lambert_camp.state_region
+			count = $GUNS$
+		}
+	}
+	add_modifier = {
+		name = modifier_rp_lambert_rising
+		days = 1825
+	}
+	set_variable = rp_lambert_liberated
+	change_relations = { country = ROOT value = 80 }
+}
+
+# The old empire tries to take its land back. scope:rp_lambert_tyrant has been saved before
+rp_lambert_start_war = {
+	if = {
+		limit = {
+			exists = scope:rp_lambert_tyrant
+			exists = c:$TAG$
+		}
+		scope:rp_lambert_tyrant = {
+			create_diplomatic_play = {
+				type = dp_rp_lambert_rising
+				escalation = 25
+				target_country = c:$TAG$
+				add_war_goal = {
+					holder = c:$TAG$
+					type = humiliation
+					target_country = scope:rp_lambert_tyrant
+					primary_demand = yes
+				}
+			}
+		}
+	}
+}
+
+# COUNTRY takes the side of the rebels in the war over TAG
+rp_lambert_back_rising = {
+	if = {
+		limit = {
+			$COUNTRY$ ?= {
+				is_subject = no
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+				NOT = { has_truce_with = scope:rp_lambert_tyrant }
+			}
+		}
+		$COUNTRY$ = { save_scope_as = rp_lambert_backer }
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_rp_lambert_rising
+				target = { c:$TAG$ ?= this }
+			}
+			add_target_backers = { scope:rp_lambert_backer }
+		}
+	}
+}
+
+# ROOT = the Commonwealth. Bulgaria rises and Serbia throws off the protection of the Porte
+rp_lambert_raise_balkans = {
+	set_variable = { name = rp_lambert_balkans value = flag:rising }
+	c:TUR ?= { save_scope_as = rp_lambert_tyrant }
+	rp_lambert_free_state = { STATE = STATE_BULGARIA TAG = BUL OWNER = TUR }
+	rp_lambert_free_state = { STATE = STATE_NORTHERN_THRACE TAG = BUL OWNER = TUR }
+	c:BUL ?= { rp_lambert_arm_nation = { INFANTRY = 14 GUNS = 4 } }
+	if = {
+		limit = {
+			c:SER ?= { is_subject_of = c:TUR }
+		}
+		c:SER ?= {
+			make_independent = yes
+			change_relations = { country = ROOT value = 50 }
+		}
+	}
+	rp_lambert_start_war = { TAG = BUL }
+	rp_lambert_back_rising = { COUNTRY = c:SER TAG = BUL }
+}
+
+# ROOT = the Commonwealth. Georgia rises, the mountaineers strike at the same time
+rp_lambert_raise_caucasus = {
+	set_variable = { name = rp_lambert_caucasus value = flag:rising }
+	c:RUS ?= { save_scope_as = rp_lambert_tyrant }
+	rp_lambert_free_state = { STATE = STATE_GREATER_CAUCASUS TAG = GEO OWNER = RUS }
+	c:GEO ?= { rp_lambert_arm_nation = { INFANTRY = 12 GUNS = 3 } }
+	# London does not fight for Georgia, but it has rifles to spare
+	if = {
+		limit = { has_modifier = modifier_rp_lambert_patron }
+		c:GEO ?= {
+			add_modifier = {
+				name = modifier_rp_lambert_british_rifles
+				days = 1825
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { exists = c:CIR }
+			exists = s:STATE_KUBAN.region_state:RUS
+		}
+		rp_lambert_free_state = { STATE = STATE_KUBAN TAG = CIR OWNER = RUS }
+		c:CIR ?= { rp_lambert_arm_nation = { INFANTRY = 8 GUNS = 1 } }
+	}
+	if = {
+		limit = {
+			NOT = { exists = c:CHC }
+			exists = s:STATE_NORTH_CAUCASUS.region_state:RUS
+		}
+		rp_lambert_free_state = { STATE = STATE_NORTH_CAUCASUS TAG = CHC OWNER = RUS }
+		c:CHC ?= { rp_lambert_arm_nation = { INFANTRY = 8 GUNS = 1 } }
+	}
+	rp_lambert_start_war = { TAG = GEO }
+	rp_lambert_back_rising = { COUNTRY = c:CIR TAG = GEO }
+	rp_lambert_back_rising = { COUNTRY = c:CHC TAG = GEO }
+}
+
+# ROOT = the Commonwealth. The sultan grants by decree what others would have to win by war
+rp_lambert_bargain_with_porte = {
+	set_variable = { name = rp_lambert_balkans value = flag:porte }
+	rp_lambert_free_state = { STATE = STATE_BULGARIA TAG = BUL OWNER = TUR }
+	rp_lambert_free_state = { STATE = STATE_NORTHERN_THRACE TAG = BUL OWNER = TUR }
+	c:BUL ?= {
+		set_variable = rp_lambert_liberated
+		change_relations = { country = ROOT value = 50 }
+		change_relations = { country = c:TUR value = 50 }
+	}
+	c:TUR ?= {
+		if = {
+			limit = {
+				c:BUL ?= { is_subject = no }
+			}
+			create_diplomatic_pact = {
+				country = c:BUL
+				type = protectorate
+			}
+		}
+	}
+}
+
+# ROOT = the Commonwealth. Called every month by je_rp_lambert_network
+rp_lambert_check_fronts = {
+	if = {
+		limit = {
+			NOT = { has_variable = rp_lambert_balkans }
+			rp_lambert_balkans_oppressed = no
+		}
+		set_variable = { name = rp_lambert_balkans value = flag:settled }
+		rp_lambert_open_league = yes
+	}
+	else_if = {
+		limit = {
+			var:rp_lambert_balkans ?= flag:rising
+			NOT = { has_variable = rp_lambert_lost_front }
+			NOT = {
+				OR = {
+					c:BUL ?= { is_at_war = yes }
+					any_diplomatic_play = {
+						is_diplomatic_play_type = dp_rp_lambert_rising
+						target = { c:BUL ?= this }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { rp_lambert_balkans_oppressed = no }
+			set_variable = { name = rp_lambert_balkans value = flag:free }
+			trigger_event = { id = rp_lambert.13 popup = yes }
+		}
+		else = {
+			set_variable = { name = rp_lambert_balkans value = flag:crushed }
+			set_variable = { name = rp_lambert_lost_front value = flag:balkans }
+			trigger_event = { id = rp_lambert.16 popup = yes }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = rp_lambert_caucasus }
+			rp_lambert_caucasus_oppressed = no
+		}
+		set_variable = { name = rp_lambert_caucasus value = flag:settled }
+		rp_lambert_open_league = yes
+	}
+	else_if = {
+		limit = {
+			var:rp_lambert_caucasus ?= flag:rising
+			NOT = { has_variable = rp_lambert_lost_front }
+			NOT = {
+				OR = {
+					c:GEO ?= { is_at_war = yes }
+					any_diplomatic_play = {
+						is_diplomatic_play_type = dp_rp_lambert_rising
+						target = { c:GEO ?= this }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { rp_lambert_caucasus_oppressed = no }
+			set_variable = { name = rp_lambert_caucasus value = flag:free }
+			trigger_event = { id = rp_lambert.14 popup = yes }
+		}
+		else = {
+			set_variable = { name = rp_lambert_caucasus value = flag:crushed }
+			set_variable = { name = rp_lambert_lost_front value = flag:caucasus }
+			trigger_event = { id = rp_lambert.16 popup = yes }
+		}
+	}
+}
+
+# ROOT = the Commonwealth, scope:rp_lambert_invited = the nation that has accepted
+rp_lambert_join_league = {
+	scope:rp_lambert_invited ?= {
+		set_variable = rp_lambert_member
+		add_modifier = { name = modifier_rp_lambert_member }
+		change_relations = { country = ROOT value = 30 }
+	}
+	if = {
+		limit = {
+			can_create_treaty = {
+				first_country = ROOT
+				second_country = scope:rp_lambert_invited
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{
+						article = defensive_pact
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_rp_lambert_league
+			first_country = ROOT
+			second_country = scope:rp_lambert_invited
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{
+					article = defensive_pact
+				}
+			}
+		}
+	}
+}
+
+# Scope: a member of the League
+rp_lambert_leave_league = {
+	remove_variable = rp_lambert_member
+	if = {
+		limit = { has_modifier = modifier_rp_lambert_member }
+		remove_modifier = modifier_rp_lambert_member
+	}
+}
+
+# Scope: the Commonwealth. The reign of the Czartoryskis is over, see rp_crisis_clear_reign
+rp_lambert_clear_reign = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = rp_lambert_opened
+				has_variable = rp_lambert_league_opened
+				has_variable = rp_lambert_league_proclaimed
+				has_variable = rp_lambert_london_opened
+			}
+		}
+		set_variable = rp_lambert_closed
+		every_country = {
+			limit = { has_variable = rp_lambert_member }
+			rp_lambert_leave_league = yes
+		}
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_lambert_league }
+		remove_modifier = modifier_rp_lambert_league
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_lambert_patron }
+		remove_modifier = modifier_rp_lambert_patron
+	}
+}
+
+# Scope: the rebels in a Polish civil war, see rp_crisis_inherit_history
+rp_lambert_inherit_history = {
+	rp_crisis_inherit_flag = { NAME = rp_lambert_opened }
+	rp_crisis_inherit_flag = { NAME = rp_lambert_closed }
+	rp_crisis_inherit_flag = { NAME = rp_lambert_league_opened }
+	rp_crisis_inherit_flag = { NAME = rp_lambert_london_opened }
+	rp_crisis_inherit_flag = { NAME = rp_lambert_london_answered }
+	rp_crisis_inherit_flag = { NAME = rp_lambert_league_proclaimed }
+	rp_crisis_inherit_flag = { NAME = rp_russia_early_start }
+}
+
+rp_lambert_add_london = {
+	je:je_rp_lambert_london ?= {
+		add_progress = { value = $VALUE$ name = rp_lambert_london_bar }
+	}
+}
+
+# ROOT = the Commonwealth. Open or secret, every diplomacy of the Czartoryskis leads through London
+rp_lambert_open_london = {
+	if = {
+		limit = {
+			NOT = { has_variable = rp_lambert_london_opened }
+			rp_lambert_london_reachable = yes
+		}
+		set_variable = rp_lambert_london_opened
+		add_journal_entry = { type = je_rp_lambert_london }
+	}
+}
+
+# ROOT = the Commonwealth
+rp_lambert_sign_british_trade = {
+	if = {
+		limit = {
+			c:GBR ?= { is_player = no }
+			can_create_treaty = {
+				first_country = ROOT
+				second_country = c:GBR
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{
+						article = trade_privilege
+						source_country = ROOT
+						target_country = c:GBR
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_rp_lambert_trade
+			first_country = ROOT
+			second_country = c:GBR
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{
+					article = trade_privilege
+					source_country = ROOT
+					target_country = c:GBR
+				}
+			}
+		}
+	}
+}
+
+# ROOT = the Commonwealth. A guarantee of the kind that Belgium has
+rp_lambert_sign_british_guarantee = {
+	if = {
+		limit = {
+			c:GBR ?= { is_player = no }
+			can_create_treaty = {
+				first_country = c:GBR
+				second_country = ROOT
+				is_draft = no
+				binding_period = { years = 15 }
+				articles_to_create = {
+					{
+						article = guarantee_independence
+						source_country = c:GBR
+						target_country = ROOT
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_rp_lambert_guarantee
+			first_country = c:GBR
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 15 }
+			articles_to_create = {
+				{
+					article = guarantee_independence
+					source_country = c:GBR
+					target_country = ROOT
+				}
+			}
+		}
+	}
+}

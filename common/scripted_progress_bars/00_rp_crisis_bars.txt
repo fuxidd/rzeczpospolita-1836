@@ -1,0 +1,128 @@
+﻿### For je_rp_crisis_monarchy
+
+rp_crisis_progress_bar = {
+	name = "rp_crisis_progress_bar"
+	desc = "rp_crisis_progress_bar_desc"
+
+	default_bad = yes
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				government_legitimacy < 25
+			}
+			add = {
+				desc = "rp_crisis_from_no_legitimacy"
+				value = 1.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				government_legitimacy >= 25
+				government_legitimacy < 50
+			}
+			add = {
+				desc = "rp_crisis_from_low_legitimacy"
+				value = 0.75
+			}
+		}
+		progress_condition = {
+			limit = {
+				government_legitimacy >= 75
+			}
+			add = {
+				desc = "rp_crisis_from_high_legitimacy"
+				value = -1
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_political_movement = {
+					rp_crisis_movement_is_republican = yes
+					political_movement_radicalism >= 0.5
+				}
+			}
+			add = {
+				desc = "rp_crisis_from_republicans"
+				value = 1
+			}
+		}
+		progress_condition = {
+			limit = {
+				ig:ig_landowners ?= { ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_UNHAPPY }
+			}
+			add = {
+				desc = "rp_crisis_from_magnates"
+				value = 0.75
+			}
+		}
+		progress_condition = {
+			limit = {
+				radical_fraction = {
+					value >= 0.1
+				}
+			}
+			add = {
+				desc = "rp_crisis_from_radicals"
+				value = 0.75
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_law_or_variant = law_type:law_autocracy
+			}
+			add = {
+				desc = "rp_crisis_from_autocracy"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				in_default = yes
+			}
+			add = {
+				desc = "rp_crisis_from_default"
+				value = 1
+			}
+		}
+		progress_condition = {
+			limit = {
+				ruler ?= { popularity >= 25 }
+			}
+			add = {
+				desc = "rp_crisis_from_popular_king"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				ruler ?= { popularity <= -25 }
+			}
+			add = {
+				desc = "rp_crisis_from_unpopular_king"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				ig:ig_landowners ?= { is_in_government = yes }
+				ig:ig_landowners ?= { ig_approval >= define:NPolitics|APPROVAL_THRESHOLD_HAPPY }
+			}
+			add = {
+				desc = "rp_crisis_from_loyal_magnates"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = { always = yes }
+			add = {
+				desc = "rp_crisis_from_time"
+				value = -0.25
+			}
+		}
+	}
+
+	start_value = 30
+	min_value = 0
+	max_value = 100
+}

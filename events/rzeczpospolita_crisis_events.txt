@@ -1,0 +1,1001 @@
+﻿# Events of je_rp_crisis_monarchy and je_rp_crisis_insurrection
+namespace = rp_crisis
+
+# The crisis begins
+rp_crisis.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_crisis.1.d_magnates
+				trigger = { rp_crisis_magnates_lead = yes }
+			}
+			triggered_desc = {
+				desc = rp_crisis.1.d_republicans
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_crisis.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_crisis_monarchy
+	}
+
+	option = {
+		name = rp_crisis.1.a
+		default_option = yes
+		custom_tooltip = rp_crisis_opens_tt
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_crisis.1.b
+		trigger = {
+			rp_crisis_magnates_lead = yes
+		}
+		custom_tooltip = {
+			text = rp_crisis_loss_5_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -5 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_magnates_heard
+			days = 730
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_crisis.1.c
+		trigger = {
+			rp_crisis_magnates_lead = no
+		}
+		custom_tooltip = {
+			text = rp_crisis_loss_5_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -5 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_republican_clubs
+			days = 730
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Republican clubs
+rp_crisis.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.2.t
+	desc = rp_crisis.2.d
+	flavor = rp_crisis.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_crisis_monarchy
+	}
+
+	option = {
+		name = rp_crisis.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_crisis_loss_5_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -5 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_clubs_closed
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.2.b
+		custom_tooltip = {
+			text = rp_crisis_gain_8_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = 8 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_republican_clubs
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The manor confederates
+rp_crisis.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.3.t
+	desc = rp_crisis.3.d
+	flavor = rp_crisis.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_crisis_monarchy
+		ig:ig_landowners ?= {
+			ig_approval < 0
+			ig_counts_as_marginal = no
+		}
+	}
+
+	option = {
+		name = rp_crisis.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_crisis_loss_8_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -8 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_magnates_heard
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.3.b
+		custom_tooltip = {
+			text = rp_crisis_gain_5_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = 5 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_magnates_humbled
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The officers hesitate over the oath
+rp_crisis.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.4.t
+	desc = rp_crisis.4.d
+	flavor = rp_crisis.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_crisis_monarchy
+	}
+
+	option = {
+		name = rp_crisis.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_crisis_loss_8_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -8 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_officers_paid
+			days = 730
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.4.b
+		custom_tooltip = {
+			text = rp_crisis_gain_5_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = 5 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_officers_purged
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Foreigners at court
+rp_crisis.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.5.t
+	desc = rp_crisis.5.d
+	flavor = rp_crisis.5.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_crisis_monarchy
+		ruler ?= {
+			NOT = { culture = cu:polish }
+		}
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_crisis.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_crisis_gain_5_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = 5 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_foreign_court
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_crisis.5.b
+		custom_tooltip = {
+			text = rp_crisis_loss_8_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -8 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_polish_court
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+# A crowd before the castle
+rp_crisis.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.6.t
+	desc = rp_crisis.6.d
+	flavor = rp_crisis.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_political_extremism"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 2190 }
+
+	trigger = {
+		has_journal_entry = je_rp_crisis_monarchy
+	}
+
+	option = {
+		name = rp_crisis.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_crisis_loss_10_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = -10 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_king_among_people
+			days = 730
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.6.b
+		custom_tooltip = {
+			text = rp_crisis_gain_10_tt
+			je:je_rp_crisis_monarchy ?= {
+				add_progress = { value = 10 name = rp_crisis_progress_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_square_cleared
+			days = 730
+		}
+		add_radicals = {
+			value = medium_radicals
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The republicans give the king a choice
+rp_crisis.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.10.t
+	desc = rp_crisis.10.d
+	flavor = rp_crisis.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		country_has_monarchy_law = yes
+		NOT = { has_variable = rp_crisis_revolt }
+	}
+
+	option = {
+		name = rp_crisis.10.a
+		default_option = yes
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_autocracy
+					has_law_or_variant = law_type:law_oligarchy
+					has_law_or_variant = law_type:law_landed_voting
+				}
+			}
+			activate_law = law_type:law_wealth_voting
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_censorship
+					has_law_or_variant = law_type:law_outlawed_dissent
+				}
+			}
+			activate_law = law_type:law_right_of_assembly
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_constitution
+			days = long_modifier_time
+		}
+		rp_crisis_calm = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.10.b
+		custom_tooltip = {
+			text = rp_crisis_abdication_republic_tt
+			trigger_event = { id = rp_crisis.30 popup = yes }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = rp_crisis.10.c
+		custom_tooltip = {
+			text = rp_crisis_revolution_tt
+			rp_crisis_start_revolution = yes
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# The confederated nobility gives the king a choice
+rp_crisis.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.20.t
+	desc = rp_crisis.20.d
+	flavor = rp_crisis.20.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		country_has_monarchy_law = yes
+		NOT = { has_variable = rp_crisis_revolt }
+	}
+
+	option = {
+		name = rp_crisis.20.a
+		default_option = yes
+		if = {
+			limit = { has_law_or_variant = law_type:law_autocracy }
+			activate_law = law_type:law_landed_voting
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_pacta_conventa
+			days = long_modifier_time
+		}
+		rp_crisis_calm = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.20.b
+		custom_tooltip = {
+			text = rp_crisis_abdication_king_tt
+			trigger_event = { id = rp_crisis.21 popup = yes }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = rp_crisis.20.c
+		custom_tooltip = {
+			text = rp_crisis_rokosz_tt
+			rp_crisis_start_rokosz = yes
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# The throne is empty. The losers of the Great Election get a second chance
+rp_crisis.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_crisis.21.d_restored
+				trigger = { has_variable = rp_crisis_restoration }
+			}
+			triggered_desc = {
+				desc = rp_crisis.21.d_empty
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_crisis.21.f
+
+	duration = 3
+
+	event_image = {
+		video = "ip4_abdication"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		country_has_monarchy_law = yes
+	}
+
+	option = {
+		name = rp_crisis.21.a
+		trigger = {
+			ruler ?= { has_variable = rp_crisis_confederate_marshal }
+		}
+		rp_crisis_end_personal_unions = yes
+		add_modifier = {
+			name = modifier_rp_crisis_new_dynasty
+			days = long_modifier_time
+		}
+		hidden_effect = {
+			rp_crisis_clear_reign = yes
+			rp_crisis_set_house = { HOUSE = other }
+			rp_crisis_calm = yes
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+
+	option = {
+		name = rp_crisis.21.b
+		default_option = yes
+		trigger = {
+			NOT = {
+				ruler ?= { has_variable = rp_crisis_confederate_marshal }
+			}
+		}
+		custom_tooltip = {
+			text = rp_crisis_native_king_tt
+			rp_france_leave_french_union = yes
+			ruler ?= { save_scope_as = rp_old_king }
+			if = {
+				limit = { has_gov_regency = yes }
+				remove_regency_modifier = yes
+			}
+			if = {
+				limit = { exists = heir }
+				heir = {
+					retire_character = { hidden = yes }
+				}
+			}
+			create_character = {
+				ruler = yes
+				noble = yes
+				culture = cu:polish
+				religion = rel:catholic
+				interest_group = ig_landowners
+				ideology = ideology_traditionalist
+			}
+			scope:rp_old_king ?= { rp_france_dismiss_old_ruler = yes }
+		}
+		rp_crisis_end_personal_unions = yes
+		add_modifier = {
+			name = modifier_rp_crisis_new_dynasty
+			days = long_modifier_time
+		}
+		hidden_effect = {
+			rp_crisis_clear_reign = yes
+			rp_crisis_set_house = { HOUSE = other }
+			rp_crisis_calm = yes
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_crisis.21.d
+		trigger = {
+			has_variable = rp_crisis_restoration
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_new_dynasty
+			days = long_modifier_time
+		}
+		hidden_effect = {
+			rp_crisis_clear_reign = yes
+			rp_crisis_calm = yes
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_crisis.21.c
+		trigger = {
+			NOT = { var:rp_nations_house ?= flag:wettyn }
+			NOT = { has_modifier = modifier_plc_wettyn_rule }
+			game_date < 1854.1.1
+		}
+		rp_crisis_clear_reign = yes
+		trigger_event = { id = plc_election.1 popup = yes }
+		hidden_effect = {
+			rp_crisis_set_house = { HOUSE = wettyn }
+			rp_crisis_calm = yes
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_crisis.21.e
+		trigger = {
+			NOT = { var:rp_nations_house ?= flag:czartoryski }
+			NOT = { has_modifier = modifier_plc_czartoryski_rule }
+			game_date < 1861.1.1
+		}
+		rp_crisis_end_personal_unions = yes
+		rp_crisis_clear_reign = yes
+		trigger_event = { id = plc_election.2 popup = yes }
+		hidden_effect = {
+			rp_crisis_set_house = { HOUSE = czartoryski }
+			rp_crisis_calm = yes
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_crisis.21.g
+		trigger = {
+			NOT = { var:rp_nations_house ?= flag:bonaparte }
+			NOT = { has_modifier = modifier_plc_bonaparte_rule }
+			game_date < 1870.1.1
+			NOT = {
+				c:FRA ?= {
+					ruler ?= { var:dynasty_var ?= flag:house_bonaparte }
+				}
+			}
+		}
+		rp_crisis_end_personal_unions = yes
+		rp_crisis_clear_reign = yes
+		trigger_event = { id = plc_election.3 popup = yes }
+		hidden_effect = {
+			rp_crisis_set_house = { HOUSE = bonaparte }
+			rp_crisis_calm = yes
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_crisis.21.h
+		custom_tooltip = {
+			text = rp_crisis_abdication_republic_tt
+			trigger_event = { id = rp_crisis.30 popup = yes }
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# The republic is founded, whether by abdication, by law or by revolution
+rp_crisis.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_crisis.30.d_king
+				trigger = { country_has_monarchy_law = yes }
+			}
+			triggered_desc = {
+				desc = rp_crisis.30.d_fallen
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_crisis.30.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = { has_variable = rp_crisis_republic }
+		OR = {
+			country_has_monarchy_law = yes
+			rp_crisis_has_republic_law = yes
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { country_has_monarchy_law = yes }
+			ruler ?= { save_scope_as = rp_last_king }
+		}
+	}
+
+	option = {
+		name = rp_crisis.30.a
+		default_option = yes
+		if = {
+			limit = {
+				NOT = { has_law_or_variant = law_type:law_presidential_republic }
+			}
+			activate_law = law_type:law_presidential_republic
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_autocracy
+					has_law_or_variant = law_type:law_oligarchy
+				}
+			}
+			activate_law = law_type:law_wealth_voting
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_presidential
+			days = long_modifier_time
+		}
+		rp_crisis_found_republic = yes
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_crisis.30.b
+		if = {
+			limit = {
+				NOT = { has_law_or_variant = law_type:law_parliamentary_republic }
+			}
+			activate_law = law_type:law_parliamentary_republic
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_autocracy
+					has_law_or_variant = law_type:law_oligarchy
+				}
+			}
+			activate_law = law_type:law_wealth_voting
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_parliamentary
+			days = long_modifier_time
+		}
+		rp_crisis_found_republic = yes
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_crisis.30.c
+		trigger = {
+			any_scope_character = {
+				has_template = rp_joachim_lelewel
+				is_in_exile_pool = no
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_law_or_variant = law_type:law_presidential_republic }
+			}
+			activate_law = law_type:law_presidential_republic
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_autocracy
+					has_law_or_variant = law_type:law_oligarchy
+				}
+			}
+			activate_law = law_type:law_wealth_voting
+		}
+		custom_tooltip = {
+			text = rp_crisis_lelewel_tt
+			random_scope_character = {
+				limit = { has_template = rp_joachim_lelewel }
+				save_scope_as = rp_first_president
+			}
+			set_variable = { name = keep_current_ruler_var days = 14 }
+		}
+		add_modifier = {
+			name = modifier_rp_crisis_presidential
+			days = long_modifier_time
+		}
+		rp_crisis_found_republic = yes
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The last king leaves the country and the chosen president takes office, a week after the laws have changed
+rp_crisis.31 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		rp_crisis_has_republic_law = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = scope:rp_first_president
+				scope:rp_first_president ?= {
+					owner ?= ROOT
+					is_ruler_of_own_country = no
+				}
+			}
+			scope:rp_first_president = { set_character_as_ruler = yes }
+		}
+		if = {
+			limit = {
+				scope:rp_last_king ?= {
+					is_character_alive = yes
+					owner ?= ROOT
+					is_ruler_of_own_country = no
+					is_in_exile_pool = no
+				}
+			}
+			scope:rp_last_king = { exile_character_with_martyrdom = yes }
+		}
+	}
+}
+
+# The crown wins the civil war
+rp_crisis.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.40.t
+	desc = rp_crisis.40.d
+	flavor = rp_crisis.40.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_crisis.40.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_crisis_crown_victorious
+			days = long_modifier_time
+		}
+		add_radicals = {
+			value = medium_radicals
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_crisis.40.b
+		add_modifier = {
+			name = modifier_rp_crisis_clemency
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The rising burns out before it becomes a war
+rp_crisis.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_crisis.41.t
+	desc = rp_crisis.41.d
+	flavor = rp_crisis.41.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_cops_march"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_crisis.41.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_crisis_crown_steadied
+			days = long_modifier_time
+		}
+		hidden_effect = { rp_crisis_close_insurrection = yes }
+		ai_chance = {
+			base = 50
+		}
+	}
+}

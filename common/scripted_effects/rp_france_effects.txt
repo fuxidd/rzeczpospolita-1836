@@ -1,0 +1,897 @@
+﻿# Used by the Bonapartist restoration in France: je_rp_france_eagle, je_rp_france_new_duchy, events rp_france
+
+# Vanilla keeps its own Louis Napoleon ready for France. He already wears the Polish crown, so the other one has to go.
+# Once the template is used up, vanilla turns to other members of the house
+rp_france_claim_identity = {
+	hidden_effect = {
+		if = {
+			limit = {
+				any_character = {
+					has_template = fra_napoleon_iii_character_template
+				}
+			}
+			random_character = {
+				limit = {
+					has_template = fra_napoleon_iii_character_template
+				}
+				retire_character = { hidden = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = { is_template_used = fra_napoleon_iii_character_template }
+			}
+			create_character = {
+				template = fra_napoleon_iii_character_template
+				save_scope_as = rp_france_double
+			}
+			scope:rp_france_double ?= {
+				retire_character = { hidden = yes }
+			}
+		}
+	}
+}
+
+# Scope: France. Restores the monarchy if needed and makes room for a Bonaparte. Vanilla variables decide which house
+# the French journal entries regard as the ruling one
+rp_france_prepare_throne = {
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { country_has_monarchy_law = yes }
+			}
+			activate_law = law_type:law_monarchy
+		}
+		if = {
+			limit = { has_variable = orleanist_restoration_var }
+			remove_variable = orleanist_restoration_var
+		}
+		if = {
+			limit = { has_variable = legitimist_restoration_var }
+			remove_variable = legitimist_restoration_var
+		}
+		set_variable = bonapartist_restoration_var
+		if = {
+			limit = { has_gov_regency = yes }
+			remove_regency_modifier = yes
+		}
+		if = {
+			limit = { exists = heir }
+			heir = {
+				retire_character = { hidden = yes }
+			}
+		}
+		# In a union France shares our king. He is not a deposed monarch and must not be sent into exile
+		if = {
+			limit = {
+				ruler ?= { owner ?= c:FRA }
+			}
+			ruler = { save_scope_as = rp_france_old_monarch }
+		}
+	}
+}
+
+# Scope: France. The vanilla struggle of the pretenders goes on, now with a Bonaparte on the throne
+rp_france_resume_pretenders = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_dlc_feature = voice_of_the_people_content
+				is_subject = no
+				NOT = { has_variable = one_true_french_dynasty }
+			}
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_divided_monarchists }
+				}
+				add_journal_entry = { type = je_divided_monarchists }
+			}
+			# While the dynasty is being cemented the pretenders make no progress
+			set_variable = fra_divided_monarchists_freeze
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_cement_the_rightful_dynasty }
+				}
+				add_journal_entry = { type = je_cement_the_rightful_dynasty }
+			}
+		}
+	}
+}
+
+# Scope: France. A Bonaparte who already lives in the world, in exile or out of office, comes first. Otherwise Jerome
+# Bonaparte, once King of Westphalia, takes the throne. After his death his son Napoleon-Jerome is the next in line, later
+# a younger member of the house. Each of the two enters the game once, so the dead do not return
+rp_france_seat_relative = {
+	# Chosen before the monarchy returns: the law itself may put somebody on the throne
+	hidden_effect = {
+		ordered_character = {
+			limit = { rp_france_is_free_kin = yes }
+			order_by = age
+			position = 0
+			save_scope_as = rp_france_kin
+		}
+	}
+	rp_france_prepare_throne = yes
+	if = {
+		limit = { exists = scope:rp_france_kin }
+		hidden_effect = {
+			scope:rp_france_kin ?= {
+				if = {
+					limit = {
+						NOT = { owner ?= c:FRA }
+					}
+					transfer_character = c:FRA
+				}
+				if = {
+					limit = { has_modifier = in_exile_modifier }
+					free_from_exile_effect = yes
+				}
+				cleanup_ruler_character_roles = yes
+				set_character_as_ruler = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			game_date < 1860.6.24
+			NOT = { has_global_variable = rp_france_jerome_seated }
+		}
+		hidden_effect = {
+			set_global_variable = rp_france_jerome_seated
+			set_global_variable = rp_france_napoleon_jerome_seated
+		}
+		create_character = {
+			first_name = rp_france_jerome
+			last_name = rp_bonaparte
+			historical = yes
+			ruler = yes
+			birth_date = 1784.11.15
+			culture = cu:french
+			religion = rel:catholic
+			interest_group = ig_armed_forces
+			ideology = ideology_bonapartist
+			traits = {
+				charismatic
+				hedonist
+			}
+			on_created = {
+				set_variable = { name = dynasty_var value = flag:house_bonaparte }
+			}
+		}
+		create_character = {
+			first_name = rp_france_napoleon_jerome
+			last_name = rp_bonaparte
+			historical = yes
+			heir = yes
+			birth_date = 1822.9.9
+			culture = cu:french
+			religion = rel:catholic
+			interest_group = ig_intelligentsia
+			ideology = ideology_bonapartist
+			on_created = {
+				set_variable = { name = dynasty_var value = flag:house_bonaparte }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			game_date < 1891.3.17
+			NOT = { has_global_variable = rp_france_napoleon_jerome_seated }
+		}
+		hidden_effect = {
+			set_global_variable = rp_france_napoleon_jerome_seated
+		}
+		create_character = {
+			first_name = rp_france_napoleon_jerome
+			last_name = rp_bonaparte
+			historical = yes
+			ruler = yes
+			birth_date = 1822.9.9
+			culture = cu:french
+			religion = rel:catholic
+			interest_group = ig_intelligentsia
+			ideology = ideology_bonapartist
+			on_created = {
+				set_variable = { name = dynasty_var value = flag:house_bonaparte }
+			}
+		}
+	}
+	else = {
+		create_character = {
+			last_name = rp_bonaparte
+			ruler = yes
+			culture = cu:french
+			religion = rel:catholic
+			interest_group = ig_armed_forces
+			ideology = ideology_bonapartist
+			on_created = {
+				set_variable = { name = dynasty_var value = flag:house_bonaparte }
+			}
+		}
+	}
+	hidden_effect = {
+		scope:rp_france_old_monarch ?= {
+			if = {
+				limit = {
+					NOT = { scope:rp_france_kin ?= this }
+				}
+				exile_character_with_martyrdom = yes
+			}
+		}
+	}
+	rp_france_resume_pretenders = yes
+}
+
+# Scope: France. For ten years the chambers may not vote the young empire away, see rp_france_upkeep
+rp_france_guard_empire = {
+	if = {
+		limit = { has_modifier = modifier_rp_france_young_empire }
+		remove_modifier = modifier_rp_france_young_empire
+	}
+	add_modifier = {
+		name = modifier_rp_france_young_empire
+		days = 3650
+	}
+}
+
+# Scope: the Commonwealth. Run once after every fall of the empire. The exiles stay alive until Warsaw needs them again
+rp_france_mark_fall = {
+	set_variable = rp_france_empire_fell
+	# Campaigns that placed a relative in Paris before the game kept track of it
+	if = {
+		limit = {
+			NOT = { has_global_variable = rp_france_kin_tracked }
+		}
+		set_global_variable = rp_france_kin_tracked
+		set_global_variable = rp_france_jerome_seated
+		set_global_variable = rp_france_napoleon_jerome_seated
+	}
+	every_character = {
+		limit = {
+			rp_france_is_free_kin = yes
+			is_in_exile_pool = yes
+		}
+		set_variable = exile_pool_culling_immunity
+	}
+}
+
+# Scope: the Commonwealth. The conspiracy begins again. The support left over from the last time is added by rp_france.38
+rp_france_reopen = {
+	hidden_effect = {
+		if = {
+			limit = { has_variable = rp_france_falls }
+			change_variable = { name = rp_france_falls add = 1 }
+		}
+		else = {
+			set_variable = { name = rp_france_falls value = 1 }
+		}
+		if = {
+			limit = { has_variable = rp_france_throne_won }
+			remove_variable = rp_france_throne_won
+		}
+		if = {
+			limit = { has_variable = rp_france_empire_fell }
+			remove_variable = rp_france_empire_fell
+		}
+		if = {
+			limit = { has_variable = rp_france_letter_sent }
+			remove_variable = rp_france_letter_sent
+		}
+		if = {
+			limit = { has_variable = rp_france_quiet }
+			remove_variable = rp_france_quiet
+		}
+		# The old failure was made good by the victory that followed
+		if = {
+			limit = { has_variable = rp_france_coup_failed }
+			remove_variable = rp_france_coup_failed
+		}
+		rp_france_end_conspiracy = yes
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_rp_france_eagle }
+			}
+			add_journal_entry = { type = je_rp_france_eagle }
+		}
+		trigger_event = { id = rp_france.38 days = 1 }
+	}
+}
+
+# Scope: the Commonwealth. Our king leaves for Paris for good. An interrex takes over first: the game joins two countries
+# in a personal union as soon as a reigning king receives another throne
+rp_france_seat_our_king = {
+	hidden_effect = {
+		if = {
+			limit = { exists = heir }
+			heir = {
+				retire_character = { hidden = yes }
+			}
+		}
+		ruler ?= { save_scope_as = rp_france_king }
+		create_character = {
+			ruler = yes
+			noble = yes
+			culture = cu:polish
+			religion = rel:catholic
+			interest_group = ig_landowners
+			ideology = ideology_traditionalist
+			on_created = {
+				set_variable = rp_france_interrex
+			}
+		}
+	}
+	c:FRA ?= { rp_france_prepare_throne = yes }
+	scope:rp_france_king ?= {
+		hidden_effect = { cleanup_ruler_character_roles = yes }
+		transfer_character = c:FRA
+		set_character_as_ruler = yes
+	}
+	c:FRA ?= {
+		hidden_effect = {
+			scope:rp_france_old_monarch ?= { exile_character_with_martyrdom = yes }
+		}
+		rp_france_resume_pretenders = yes
+	}
+	hidden_effect = {
+		rp_france_leave_french_union = yes
+	}
+}
+
+# Scope: the Commonwealth. The victory never makes us a junior partner of France
+rp_france_leave_french_union = {
+	if = {
+		limit = {
+			has_variable = rp_france_throne_won
+			is_subject_type = subject_type_personal_union
+			overlord ?= { c:FRA ?= this }
+		}
+		make_independent = yes
+		set_variable = { name = rp_france_alliance_due days = 730 }
+	}
+}
+
+# Scope: character, ROOT = the Commonwealth. A deposed king goes into exile, an interrex simply goes home,
+# and a king who already belongs to another country is left alone
+rp_france_dismiss_old_ruler = {
+	if = {
+		limit = { owner ?= ROOT }
+		if = {
+			limit = { has_variable = rp_france_interrex }
+			retire_character = { hidden = yes }
+		}
+		else = {
+			exile_character_with_martyrdom = yes
+		}
+	}
+}
+
+# Scope: France. Louis Napoleon comes back from exile, or a relative of his takes the throne
+rp_france_return_exiled_king = {
+	if = {
+		limit = {
+			any_character = {
+				is_in_exile_pool = yes
+				is_historical = yes
+				var:dynasty_var ?= flag:house_bonaparte
+			}
+		}
+		rp_france_prepare_throne = yes
+		hidden_effect = {
+			random_character = {
+				limit = {
+					is_in_exile_pool = yes
+					is_historical = yes
+					var:dynasty_var ?= flag:house_bonaparte
+				}
+				transfer_character = c:FRA
+				free_from_exile_effect = yes
+				cleanup_ruler_character_roles = yes
+				set_character_as_ruler = yes
+			}
+			scope:rp_france_old_monarch ?= { exile_character_with_martyrdom = yes }
+		}
+		rp_france_resume_pretenders = yes
+	}
+	else = {
+		rp_france_seat_relative = yes
+	}
+}
+
+# Scope: the Commonwealth. One king, two crowns
+rp_france_unite_crowns = {
+	c:FRA ?= {
+		rp_france_prepare_throne = yes
+		# The union is not a matter for the French pretenders
+		hidden_effect = {
+			set_variable = fra_divided_monarchists_freeze
+		}
+	}
+	create_diplomatic_pact = {
+		country = c:FRA
+		type = personal_union
+	}
+	c:FRA ?= {
+		add_modifier = {
+			name = modifier_rp_france_junior_crown
+		}
+	}
+}
+
+# Scope: the Commonwealth. France leaves the union, a relative of our king keeps her throne
+rp_france_dissolve_union = {
+	c:FRA ?= {
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			make_independent = yes
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_france_junior_crown }
+			remove_modifier = modifier_rp_france_junior_crown
+		}
+		rp_france_seat_relative = yes
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_two_crowns }
+		remove_modifier = modifier_rp_france_two_crowns
+	}
+	set_variable = { name = rp_france_league value = flag:relative }
+	add_modifier = {
+		name = modifier_rp_france_family_pact
+	}
+}
+
+# Scope: the Commonwealth. Alliance with France, if nothing stands in the way of one. Otherwise rp_france_upkeep tries again
+# every month for two years. The treaty needs at least amicable relations
+rp_france_sign_alliance = {
+	if = {
+		limit = {
+			c:FRA ?= { relations:ROOT < relations_threshold:amicable }
+		}
+		c:FRA ?= {
+			change_relations = { country = ROOT value = 100 }
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = {
+				NOT = { has_variable = rp_france_alliance_due }
+			}
+			set_variable = { name = rp_france_alliance_due days = 730 }
+		}
+	}
+	if = {
+		limit = {
+			can_create_treaty = {
+				first_country = ROOT
+				second_country = c:FRA
+				is_draft = no
+				binding_period = { years = 20 }
+				articles_to_create = {
+					{
+						article = alliance
+					}
+				}
+			}
+		}
+		create_treaty = {
+			name = treaty_name_rp_france_family_pact
+			first_country = ROOT
+			second_country = c:FRA
+			is_draft = no
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{
+					article = alliance
+				}
+			}
+		}
+		hidden_effect = { remove_variable = rp_france_alliance_due }
+	}
+}
+
+# Scope: the Commonwealth. Common to all endings. Set before anything that could end the reign of our king
+rp_france_win_throne = {
+	hidden_effect = {
+		set_variable = rp_france_throne_won
+		set_variable = { name = rp_france_league value = flag:$LEAGUE$ }
+		set_global_variable = rp_france_kin_tracked
+		# The Duchy left unfinished under the previous empire
+		if = {
+			limit = {
+				has_variable = rp_france_falls
+				NOT = { has_variable = rp_france_duchy_done }
+				NOT = { has_journal_entry = je_rp_france_new_duchy }
+			}
+			add_journal_entry = { type = je_rp_france_new_duchy }
+		}
+		rp_france_end_conspiracy = yes
+		# Nobody remembers the failures of a man who won
+		if = {
+			limit = { has_modifier = modifier_rp_france_boulogne }
+			remove_modifier = modifier_rp_france_boulogne
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_france_disowned }
+			remove_modifier = modifier_rp_france_disowned
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_france_lost_war }
+			remove_modifier = modifier_rp_france_lost_war
+		}
+	}
+}
+
+# Scope: the Commonwealth. Removes everything that only the conspiracy needs
+rp_france_end_conspiracy = {
+	hidden_effect = {
+		if = {
+			limit = { has_variable = rp_france_moving }
+			remove_variable = rp_france_moving
+		}
+		if = {
+			limit = { has_variable = rp_france_revolution }
+			remove_variable = rp_france_revolution
+		}
+		if = {
+			limit = { has_variable = rp_france_revolution_timer }
+			remove_variable = rp_france_revolution_timer
+		}
+		if = {
+			limit = { has_variable = rp_france_rising }
+			remove_variable = rp_france_rising
+		}
+		if = {
+			limit = { has_variable = rp_france_war }
+			remove_variable = rp_france_war
+		}
+		if = {
+			limit = { has_variable = rp_france_victory_pending }
+			remove_variable = rp_france_victory_pending
+		}
+		if = {
+			limit = { has_variable = rp_france_ready_told }
+			remove_variable = rp_france_ready_told
+		}
+		if = {
+			limit = { has_variable = rp_france_reckoning }
+			remove_variable = rp_france_reckoning
+		}
+		if = {
+			limit = { has_variable = rp_france_choosing }
+			remove_variable = rp_france_choosing
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_france_agents }
+			remove_modifier = modifier_rp_france_agents
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_france_press }
+			remove_modifier = modifier_rp_france_press
+		}
+		if = {
+			limit = { has_modifier = modifier_rp_france_network_exposed }
+			remove_modifier = modifier_rp_france_network_exposed
+		}
+		rp_france_calm_movement = yes
+	}
+}
+
+# Scope: the Commonwealth. The king has answered for the failure and may think about the next attempt. Run in the options,
+# after support has fallen
+rp_france_regroup = {
+	if = {
+		limit = { has_variable = rp_france_reckoning }
+		remove_variable = rp_france_reckoning
+	}
+	if = {
+		limit = { has_variable = rp_france_ready_told }
+		remove_variable = rp_france_ready_told
+	}
+}
+
+rp_france_calm_movement = {
+	c:FRA ?= {
+		every_political_movement = {
+			limit = { has_modifier = modifier_rp_france_insurrection }
+			remove_modifier = modifier_rp_france_insurrection
+		}
+	}
+}
+
+# Scope: the Commonwealth. The Bonapartists of France are armed for a rising
+rp_france_start_revolution = {
+	set_variable = { name = rp_france_revolution_timer days = 1825 }
+	set_variable = rp_france_revolution
+	c:FRA ?= {
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						any_political_movement = { is_political_movement_type = movement_bonapartist }
+					}
+				}
+				create_political_movement = { type = movement_bonapartist }
+			}
+			# A group in government cannot join a rising
+			if = {
+				limit = {
+					ig:ig_petty_bourgeoisie ?= { is_in_government = yes }
+				}
+				ig:ig_petty_bourgeoisie ?= { remove_ruling_interest_group = yes }
+			}
+			every_political_movement = {
+				limit = { is_political_movement_type = movement_bonapartist }
+				add_modifier = { name = modifier_rp_france_insurrection }
+			}
+		}
+	}
+}
+
+# Scope: the Commonwealth. Run every month while the rising is being prepared
+rp_france_stoke_revolution = {
+	c:FRA ?= {
+		every_civil_war = {
+			limit = {
+				is_civil_war_type = revolution
+				political_movement ?= { has_modifier = modifier_rp_france_insurrection }
+			}
+			add_civil_war_progress = 0.05
+		}
+		if = {
+			limit = {
+				any_civil_war = {
+					is_civil_war_type = revolution
+					political_movement ?= { has_modifier = modifier_rp_france_insurrection }
+				}
+				has_insurrectionary_interest_groups = no
+				ig:ig_petty_bourgeoisie ?= { is_in_government = no }
+			}
+			ig:ig_petty_bourgeoisie ?= { join_revolution = yes }
+		}
+	}
+}
+
+# Scope: the Commonwealth. The powers that joined the coalition go to war over the union
+rp_france_coalition_strikes = {
+	hidden_effect = {
+		ordered_country = {
+			limit = { has_variable = rp_france_coalition }
+			order_by = prestige
+			position = 0
+			save_scope_as = rp_france_coalition_leader
+			create_diplomatic_play = {
+				name = rp_france_coalition_war
+				type = dp_rp_france_coalition
+				target_country = ROOT
+			}
+		}
+		random_diplomatic_play = {
+			limit = {
+				is_diplomatic_play_type = dp_rp_france_coalition
+				initiator ?= { this = scope:rp_france_coalition_leader }
+			}
+			save_scope_as = rp_france_coalition_play
+		}
+		every_country = {
+			limit = {
+				has_variable = rp_france_coalition
+				NOT = { this = scope:rp_france_coalition_leader }
+			}
+			save_scope_as = rp_france_coalition_member
+			scope:rp_france_coalition_play ?= {
+				add_initiator_backers = { scope:rp_france_coalition_member }
+			}
+		}
+		set_variable = rp_france_coalition_war
+		rp_france_forget_coalition = yes
+	}
+}
+
+rp_france_forget_coalition = {
+	every_country = {
+		limit = { has_variable = rp_france_coalition }
+		remove_variable = rp_france_coalition
+	}
+}
+
+# Scope: the winning member of the coalition, scope:rp_france_loser = the Commonwealth. The order of 1815 returns to Paris
+rp_france_restore_orleans = {
+	c:FRA ?= {
+		make_independent = yes
+		if = {
+			limit = { has_modifier = modifier_rp_france_junior_crown }
+			remove_modifier = modifier_rp_france_junior_crown
+		}
+		hidden_effect = {
+			if = {
+				limit = { has_variable = bonapartist_restoration_var }
+				remove_variable = bonapartist_restoration_var
+			}
+			if = {
+				limit = { has_variable = legitimist_restoration_var }
+				remove_variable = legitimist_restoration_var
+			}
+			set_variable = orleanist_restoration_var
+			if = {
+				limit = { has_variable = fra_divided_monarchists_freeze }
+				remove_variable = fra_divided_monarchists_freeze
+			}
+			generate_french_monarch = yes
+		}
+	}
+}
+
+# Scope: the Commonwealth. A claim on Royal Prussia, which Prussia took and never gave back. France looks to the Rhine
+rp_france_claim_west = {
+	rp_france_claim = { STATE = STATE_WEST_PRUSSIA WHO = ROOT }
+	rp_france_claim = { STATE = STATE_RHINELAND WHO = c:FRA }
+	rp_france_claim = { STATE = STATE_NORTH_RHINE WHO = c:FRA }
+}
+
+# Scope: the Commonwealth. Campaigns begun when the new Duchy also wanted Pomerania and Silesia. The claims go, unless the
+# Recovered Lands or the league of Hôtel Lambert have given us the same ones
+rp_france_trim_claims = {
+	set_variable = rp_france_claims_trimmed
+	if = {
+		limit = { has_journal_entry = je_rp_france_new_duchy }
+		set_variable = rp_france_duchy_old_goal
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = rp_recovered_claimed }
+		}
+		rp_france_drop_claim = { STATE = STATE_POMERANIA }
+		rp_france_drop_claim = { STATE = STATE_LOWER_SILESIA }
+		if = {
+			limit = {
+				NOT = { has_variable = rp_lambert_league_proclaimed }
+			}
+			rp_france_drop_claim = { STATE = STATE_UPPER_SILESIA }
+		}
+	}
+}
+
+rp_france_drop_claim = {
+	if = {
+		limit = { has_claim = s:$STATE$ }
+		s:$STATE$ = { remove_claim = ROOT }
+	}
+}
+
+rp_france_claim = {
+	if = {
+		limit = {
+			$WHO$ ?= {
+				NOT = { owns_entire_state_region = $STATE$ }
+			}
+		}
+		s:$STATE$ = { add_claim = $WHO$ }
+	}
+}
+
+# Scope: the Commonwealth. The strongest of the willing courts takes the name of the Confederation, the others join it
+rp_france_found_rhine = {
+	ordered_country = {
+		limit = { rp_france_rhine_candidate = yes }
+		order_by = prestige
+		position = 0
+		save_scope_as = rp_france_rhine_leader
+	}
+	scope:rp_france_rhine_leader ?= {
+		change_tag = RHN
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:north_german }
+			}
+			add_primary_culture = cu:north_german
+		}
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:south_german }
+			}
+			add_primary_culture = cu:south_german
+		}
+	}
+	every_country = {
+		limit = {
+			rp_france_rhine_candidate = yes
+			NOT = { c:RHN ?= this }
+		}
+		save_scope_as = rp_france_rhine_member
+		c:RHN ?= { annex = scope:rp_france_rhine_member }
+	}
+	c:FRA ?= {
+		create_diplomatic_pact = {
+			country = c:RHN
+			type = protectorate
+		}
+	}
+	c:RHN ?= {
+		add_modifier = {
+			name = modifier_rp_france_rhine_protector
+		}
+	}
+}
+
+# Scope: the Commonwealth. A new reign keeps nothing of the Bonapartes
+rp_france_clear_reign = {
+	if = {
+		limit = { has_modifier = modifier_rp_france_vistula_legion }
+		remove_modifier = modifier_rp_france_vistula_legion
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_two_crowns }
+		remove_modifier = modifier_rp_france_two_crowns
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_family_pact }
+		remove_modifier = modifier_rp_france_family_pact
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_boulogne }
+		remove_modifier = modifier_rp_france_boulogne
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_disowned }
+		remove_modifier = modifier_rp_france_disowned
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_ashes_in_warsaw }
+		remove_modifier = modifier_rp_france_ashes_in_warsaw
+	}
+}
+
+# Scope: the rebels, ROOT = the country they rise against
+rp_france_inherit_history = {
+	rp_crisis_inherit_flag = { NAME = rp_france_intro_shown }
+	rp_crisis_inherit_flag = { NAME = rp_france_closed }
+	rp_crisis_inherit_flag = { NAME = rp_france_protested }
+	rp_crisis_inherit_flag = { NAME = rp_france_warning_given }
+	rp_crisis_inherit_flag = { NAME = rp_france_coup_failed }
+	rp_crisis_inherit_flag = { NAME = rp_france_ashes_paris }
+	rp_crisis_inherit_flag = { NAME = rp_france_ashes_warsaw }
+	rp_crisis_inherit_flag = { NAME = rp_france_legion_raised }
+	rp_crisis_inherit_flag = { NAME = rp_france_throne_won }
+	rp_crisis_inherit_value = { NAME = rp_france_league }
+	rp_crisis_inherit_value = { NAME = rp_france_falls }
+	rp_crisis_inherit_flag = { NAME = rp_france_empire_fell }
+	rp_crisis_inherit_flag = { NAME = rp_france_duchy_opened }
+	rp_crisis_inherit_flag = { NAME = rp_france_claims_trimmed }
+	rp_crisis_inherit_flag = { NAME = rp_france_duchy_done }
+}
+
+# Scope: the Commonwealth. Paris is no longer ruled by friends
+rp_france_lose_league = {
+	# The exiles need time before they write to Warsaw, more of it after every fall
+	if = {
+		limit = { has_variable = rp_france_falls }
+		set_variable = { name = rp_france_quiet days = 1825 }
+	}
+	else = {
+		set_variable = { name = rp_france_quiet days = 365 }
+	}
+	if = {
+		limit = { has_variable = rp_france_league }
+		remove_variable = rp_france_league
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_two_crowns }
+		remove_modifier = modifier_rp_france_two_crowns
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_family_pact }
+		remove_modifier = modifier_rp_france_family_pact
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_france_gratitude }
+		remove_modifier = modifier_rp_france_gratitude
+	}
+	c:FRA ?= {
+		if = {
+			limit = { has_modifier = modifier_rp_france_junior_crown }
+			remove_modifier = modifier_rp_france_junior_crown
+		}
+	}
+}

@@ -1,0 +1,1273 @@
+﻿# Historical figures of the Commonwealth. Name keys are in rp_historical_characters_l_<language>.yml
+
+### Present in 1836
+
+rp_jan_skrzynecki = { # Commander-in-chief in the November Uprising, died 1860
+	first_name = rp_name_jan
+	last_name = rp_name_skrzynecki
+	dna = dna_rp_jan_skrzynecki
+	female = no
+	historical = yes
+	birth_date = 1787.2.8
+	ig_leader = yes
+	is_general = yes
+	hq = region_eastern_europe
+	commander_rank = commander_rank_3
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_traditionalist
+	home_region = STATE_MAZOVIA
+	traits = {
+		cautious
+		pious
+		basic_defensive_strategist
+	}
+	trait_generation = { }
+}
+
+rp_jozef_bem = { # Artillery general, later the hero of Transylvania, died 1850
+	first_name = rp_name_jozef
+	last_name = rp_name_bem
+	dna = dna_rp_jozef_bem
+	female = no
+	historical = yes
+	birth_date = 1794.3.14
+	is_general = yes
+	hq = region_eastern_europe
+	commander_rank = commander_rank_2
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_reformer
+	home_region = STATE_WEST_GALICIA
+	traits = {
+		brave
+		innovative
+		experienced_artillery_commander
+	}
+	trait_generation = { }
+}
+
+rp_henryk_dembinski = { # General, led the march back from Lithuania in 1831, died 1864
+	first_name = rp_name_henryk
+	last_name = rp_name_dembinski
+	dna = dna_rp_henryk_dembinski
+	female = no
+	historical = yes
+	birth_date = 1791.1.16
+	is_general = yes
+	hq = region_eastern_europe
+	commander_rank = commander_rank_3
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		arrogant
+		resupply_commander
+	}
+	trait_generation = { }
+}
+
+rp_ignacy_pradzynski = { # Strategist and engineer of the Augustow Canal, died 1850
+	first_name = rp_name_ignacy
+	last_name = rp_name_pradzynski
+	dna = dna_rp_ignacy_pradzynski
+	female = no
+	historical = yes
+	birth_date = 1792.7.20
+	is_general = yes
+	hq = region_eastern_europe
+	commander_rank = commander_rank_2
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_POSEN
+	traits = {
+		meticulous
+		engineer
+		experienced_offensive_planner
+	}
+	trait_generation = { }
+}
+
+rp_wojciech_chrzanowski = { # General and cartographer, chief of staff in Piedmont in 1849, died 1861
+	first_name = rp_name_wojciech
+	last_name = rp_name_chrzanowski
+	dna = dna_rp_wojciech_chrzanowski
+	female = no
+	historical = yes
+	birth_date = 1793.1.14
+	is_general = yes
+	hq = region_eastern_europe
+	commander_rank = commander_rank_2
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		reserved
+		surveyor
+	}
+	trait_generation = { }
+}
+
+rp_ksawery_drucki_lubecki = { # Treasury minister, founder of Bank Polski, died 1846
+	first_name = rp_name_franciszek_ksawery
+	last_name = rp_name_drucki_lubecki
+	dna = dna_rp_ksawery_drucki_lubecki
+	female = no
+	historical = yes
+	birth_date = 1778.1.4
+	ig_leader = yes
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_protectionist
+	home_region = STATE_BREST
+	traits = {
+		imperious
+		master_bureaucrat
+		experienced_political_operator
+	}
+	trait_generation = { }
+}
+
+rp_joachim_lelewel = { # Historian and republican politician, died 1861
+	first_name = rp_name_joachim
+	last_name = rp_name_lelewel
+	dna = dna_rp_joachim_lelewel
+	female = no
+	historical = yes
+	birth_date = 1786.3.22
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_republican_leader
+	home_region = STATE_MAZOVIA
+	traits = {
+		erudite
+		persistent
+	}
+	trait_generation = { }
+}
+
+rp_karol_marcinkowski = { # Physician, founder of the Poznan Bazar, died 1846
+	first_name = rp_name_karol
+	last_name = rp_name_marcinkowski
+	dna = dna_rp_karol_marcinkowski
+	female = no
+	historical = yes
+	birth_date = 1800.6.23
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_POSEN
+	traits = {
+		honorable
+		basic_political_operator
+	}
+	trait_generation = { }
+}
+
+rp_dezydery_chlapowski = { # Napoleonic general and pioneer of modern farming, died 1879
+	first_name = rp_name_dezydery
+	last_name = rp_name_chlapowski
+	dna = dna_rp_dezydery_chlapowski
+	female = no
+	historical = yes
+	birth_date = 1788.5.23
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_modernizer_leader
+	home_region = STATE_POSEN
+	traits = {
+		innovative
+		pious
+		basic_cavalry_commander
+	}
+	trait_generation = { }
+}
+
+rp_edward_raczynski = { # Patron of the arts, founder of the Raczynski Library, died 1845
+	first_name = rp_name_edward
+	last_name = rp_name_raczynski
+	dna = dna_rp_edward_raczynski
+	female = no
+	historical = yes
+	birth_date = 1786.4.2
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_moderate
+	home_region = STATE_POSEN
+	traits = {
+		aesthete
+		erudite
+	}
+	trait_generation = { }
+}
+
+rp_marcin_dunin = { # Archbishop of Poznan and Gniezno, died 1842
+	first_name = rp_name_marcin
+	last_name = rp_name_dunin
+	dna = dna_rp_marcin_dunin
+	female = no
+	historical = yes
+	birth_date = 1774.11.11
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_devout
+	ideology = ideology_traditionalist
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		pious
+		persistent
+	}
+	trait_generation = { }
+}
+
+### Executives
+
+rp_henryk_lubienski = { # Vice president of Bank Polski 1832-1842, died 1883
+	first_name = rp_name_henryk
+	last_name = rp_name_lubienski
+	dna = dna_rp_henryk_lubienski
+	female = no
+	historical = yes
+	birth_date = 1793.7.11
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_modernizer_leader
+	home_region = STATE_GREATER_POLAND
+	traits = {
+		ambitious
+		reckless
+		experienced_entrepreneur
+	}
+	trait_generation = { }
+	executive_usage = {
+		country_trigger = {
+			has_dlc_feature = mp1_content
+			rp_is_polish_state = yes
+		}
+		company_trigger = {
+			is_company_type = company_type:company_bank_polski
+		}
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1862.1.1
+	}
+}
+
+rp_piotr_steinkeller = { # The King of Zinc, died 1854
+	first_name = rp_name_piotr
+	last_name = rp_name_steinkeller
+	dna = dna_rp_piotr_steinkeller
+	female = no
+	historical = yes
+	birth_date = 1799.2.15
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_WEST_GALICIA
+	traits = {
+		ambitious
+		basic_entrepreneur
+	}
+	trait_generation = { }
+	executive_usage = {
+		country_trigger = {
+			has_dlc_feature = mp1_content
+			rp_is_polish_state = yes
+		}
+		company_trigger = {
+			is_company_type = company_type:company_steinkeller_trade
+		}
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1854.2.11
+	}
+}
+
+rp_hipolit_cegielski = { # Philologist turned manufacturer, founder of H. Cegielski, died 1868
+	first_name = rp_name_hipolit
+	last_name = rp_name_cegielski
+	dna = dna_rp_hipolit_cegielski
+	female = no
+	historical = yes
+	birth_date = 1813.1.6
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_modernizer_leader
+	home_region = STATE_POSEN
+	traits = {
+		persistent
+		literary
+		basic_entrepreneur
+	}
+	trait_generation = { }
+	executive_usage = {
+		country_trigger = {
+			has_dlc_feature = mp1_content
+			rp_is_polish_state = yes
+		}
+		company_trigger = {
+			is_company_type = company_type:company_cegielski
+		}
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1868.11.30
+	}
+}
+
+rp_stanislaw_lilpop = { # Mechanic and manufacturer, died 1866
+	first_name = rp_name_stanislaw
+	last_name = rp_name_lilpop
+	dna = dna_rp_stanislaw_lilpop
+	female = no
+	historical = yes
+	birth_date = 1817.5.7
+	culture = cu:polish
+	religion = rel:protestant
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_MAZOVIA
+	traits = {
+		meticulous
+		engineer
+		basic_entrepreneur
+	}
+	trait_generation = { }
+	executive_usage = {
+		country_trigger = {
+			has_dlc_feature = mp1_content
+			rp_is_polish_state = yes
+		}
+		company_trigger = {
+			is_company_type = company_type:company_lilpop
+		}
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1866.10.15
+	}
+}
+
+rp_ignacy_lukasiewicz = { # Pharmacist, inventor of the kerosene lamp, builder of the first oil refinery, died 1882
+	first_name = rp_name_ignacy
+	last_name = rp_name_lukasiewicz
+	dna = dna_rp_ignacy_lukasiewicz
+	female = no
+	historical = yes
+	birth_date = 1822.3.8
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_industrialists
+	ideology = ideology_humanitarian
+	home_region = STATE_WEST_GALICIA
+	traits = {
+		innovative
+		honorable
+		basic_entrepreneur
+	}
+	trait_generation = { }
+	executive_usage = {
+		country_trigger = {
+			has_dlc_feature = mp1_content
+			rp_is_polish_state = yes
+		}
+		company_trigger = {
+			is_company_type = company_type:company_galician_carpathian_oil
+		}
+		earliest_usage_date = 1853.7.31
+		latest_usage_date = 1882.1.7
+	}
+}
+
+### Interest group leaders and politicians
+
+rp_august_cieszkowski = { # Philosopher and economist, died 1894
+	first_name = rp_name_august
+	last_name = rp_name_cieszkowski
+	dna = dna_rp_august_cieszkowski
+	female = no
+	historical = yes
+	birth_date = 1814.9.12
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_POSEN
+	traits = {
+		erudite
+		tactful
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1842.1.1
+		latest_usage_date = 1880.1.1
+	}
+}
+
+rp_aleksander_wielopolski = { # Margrave, head of the civil government 1862-1863, died 1877
+	first_name = rp_name_aleksander
+	last_name = rp_name_wielopolski
+	dna = dna_rp_aleksander_wielopolski
+	female = no
+	historical = yes
+	birth_date = 1803.3.13
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_authoritarian
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		imperious
+		arrogant
+		experienced_political_operator
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1846.1.1
+		latest_usage_date = 1872.1.1
+	}
+}
+
+rp_andrzej_zamoyski = { # Founder of the Vistula steam navigation and the Agricultural Society, died 1874
+	first_name = rp_name_andrzej_artur
+	last_name = rp_name_zamoyski
+	dna = dna_rp_andrzej_zamoyski
+	female = no
+	historical = yes
+	birth_date = 1800.4.2
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_landowners
+	ideology = ideology_moderate
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		honorable
+		basic_entrepreneur
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_landowners
+		}
+		earliest_usage_date = 1843.1.1
+		latest_usage_date = 1870.1.1
+	}
+}
+
+rp_leopold_kronenberg = { # Banker and railway investor, died 1878
+	first_name = rp_name_leopold
+	last_name = rp_name_kronenberg
+	dna = dna_rp_leopold_kronenberg
+	female = no
+	historical = yes
+	birth_date = 1812.3.24
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:protestant
+	interest_group = ig_industrialists
+	ideology = ideology_market_liberal
+	home_region = STATE_MAZOVIA
+	traits = {
+		ambitious
+		tactful
+		experienced_entrepreneur
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_industrialists
+		}
+		earliest_usage_date = 1848.1.1
+		latest_usage_date = 1876.1.1
+	}
+}
+
+rp_mieczyslaw_ledochowski = { # Archbishop of Gniezno and Poznan, cardinal, died 1902
+	first_name = rp_name_mieczyslaw
+	last_name = rp_name_ledochowski
+	dna = dna_rp_mieczyslaw_ledochowski
+	female = no
+	historical = yes
+	birth_date = 1822.10.29
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_devout
+	ideology = ideology_traditionalist
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		pious
+		persistent
+		experienced_diplomat
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_devout
+		}
+		earliest_usage_date = 1866.1.1
+		latest_usage_date = 1895.1.1
+	}
+}
+
+rp_boleslaw_prus = { # Aleksander Glowacki, author of The Doll, died 1912
+	first_name = rp_name_boleslaw
+	last_name = rp_name_prus
+	dna = dna_rp_boleslaw_prus
+	female = no
+	historical = yes
+	birth_date = 1847.8.20
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		reserved
+		literary
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1882.1.1
+		latest_usage_date = 1908.1.1
+	}
+}
+
+rp_henryk_sienkiewicz = { # Author of the Trilogy, Nobel laureate, died 1916
+	first_name = rp_name_henryk
+	last_name = rp_name_sienkiewicz
+	dna = dna_rp_henryk_sienkiewicz
+	female = no
+	historical = yes
+	birth_date = 1846.5.5
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		romantic
+		literary
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1888.1.1
+		latest_usage_date = 1914.1.1
+	}
+}
+
+rp_ignacy_paderewski = { # Pianist and statesman, died 1941
+	first_name = rp_name_ignacy_jan
+	last_name = rp_name_paderewski
+	dna = dna_rp_ignacy_paderewski
+	female = no
+	historical = yes
+	birth_date = 1860.11.6
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+	home_region = STATE_VOLHYNIA
+	traits = {
+		charismatic
+		aesthete
+		experienced_diplomat
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1908.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+rp_wincenty_witos = { # Peasant leader, died 1945
+	first_name = rp_name_wincenty
+	last_name = rp_name_witos
+	dna = dna_rp_wincenty_witos
+	female = no
+	historical = yes
+	birth_date = 1874.1.22
+	role = character_role_politician
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_rural_folk
+	ideology = ideology_land_reformer
+	home_region = STATE_WEST_GALICIA
+	traits = {
+		direct
+		persistent
+		experienced_political_operator
+	}
+	trait_generation = { }
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_rural_folk
+		}
+		earliest_usage_date = 1905.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+### Agitators
+
+rp_adam_mickiewicz = { # National poet, died 1855
+	first_name = rp_name_adam
+	last_name = rp_name_mickiewicz
+	dna = dna_rp_adam_mickiewicz
+	female = no
+	historical = yes
+	birth_date = 1798.12.24
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_radical
+	home_region = STATE_VILNIUS
+	traits = {
+		romantic
+		literary
+		inspirational_orator
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1836.1.1
+		latest_usage_date = 1855.11.26
+	}
+}
+
+rp_stanislaw_worcell = { # Utopian socialist, died 1857
+	first_name = rp_name_stanislaw
+	last_name = rp_name_worcell
+	dna = dna_rp_stanislaw_worcell
+	female = no
+	historical = yes
+	birth_date = 1799.3.26
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_utopian
+	home_region = STATE_VOLHYNIA
+	traits = {
+		honorable
+		persistent
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1838.1.1
+		latest_usage_date = 1857.2.3
+	}
+}
+
+rp_piotr_sciegienny = { # Priest and organiser of a peasant conspiracy, died 1890
+	first_name = rp_name_piotr
+	last_name = rp_name_sciegienny
+	dna = dna_rp_piotr_sciegienny
+	female = no
+	historical = yes
+	birth_date = 1801.1.31
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_rural_folk
+	ideology = ideology_land_reformer
+	home_region = STATE_LESSER_POLAND
+	traits = {
+		pious
+		inspirational_orator
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_rural_folk
+		}
+		earliest_usage_date = 1842.1.1
+		latest_usage_date = 1871.1.1
+	}
+}
+
+rp_edward_dembowski = { # Philosopher, leader of the Krakow Uprising, died 1846
+	first_name = rp_name_edward
+	last_name = rp_name_dembowski
+	dna = dna_rp_edward_dembowski
+	female = no
+	historical = yes
+	birth_date = 1822.5.31
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_radical
+	home_region = STATE_MAZOVIA
+	traits = {
+		reckless
+		brave
+		firebrand
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1842.1.1
+		latest_usage_date = 1855.1.1
+	}
+}
+
+rp_narcyza_zmichowska = { # Writer and forerunner of Polish feminism, died 1876
+	first_name = rp_name_narcyza
+	last_name = rp_name_zmichowska
+	dna = dna_rp_narcyza_zmichowska
+	female = yes
+	historical = yes
+	birth_date = 1819.3.4
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_feminist
+	home_region = STATE_MAZOVIA
+	traits = {
+		romantic
+		literary
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1845.1.1
+		latest_usage_date = 1874.1.1
+	}
+}
+
+rp_boleslaw_limanowski = { # Socialist and historian, died 1935
+	first_name = rp_name_boleslaw
+	last_name = rp_name_limanowski
+	dna = dna_rp_boleslaw_limanowski
+	female = no
+	historical = yes
+	birth_date = 1835.10.18
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_state_socialist
+	home_region = STATE_VILNIUS
+	traits = {
+		persistent
+		erudite
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1868.1.1
+		latest_usage_date = 1915.1.1
+	}
+}
+
+rp_eliza_orzeszkowa = { # Author of On the Niemen, died 1910
+	first_name = rp_name_eliza
+	last_name = rp_name_orzeszkowa
+	dna = dna_rp_eliza_orzeszkowa
+	female = yes
+	historical = yes
+	birth_date = 1841.6.6
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_feminist
+	home_region = STATE_BREST
+	traits = {
+		persistent
+		literary
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1873.1.1
+		latest_usage_date = 1908.1.1
+	}
+}
+
+rp_aleksander_swietochowski = { # Leading voice of Warsaw Positivism, died 1938
+	first_name = rp_name_aleksander
+	last_name = rp_name_swietochowski
+	dna = dna_rp_aleksander_swietochowski
+	female = no
+	historical = yes
+	birth_date = 1849.1.18
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_positivist
+	home_region = STATE_MAZOVIA
+	traits = {
+		direct
+		literary
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_intelligentsia
+		}
+		earliest_usage_date = 1875.1.1
+		latest_usage_date = 1915.1.1
+	}
+}
+
+rp_ludwik_warynski = { # Founder of the First Proletariat, died 1889
+	first_name = rp_name_ludwik
+	last_name = rp_name_warynski
+	dna = dna_rp_ludwik_warynski
+	female = no
+	historical = yes
+	birth_date = 1856.9.24
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	home_region = STATE_KIEV
+	traits = {
+		brave
+		charismatic
+		firebrand
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1878.1.1
+		latest_usage_date = 1895.1.1
+	}
+}
+
+rp_ignacy_daszynski = { # Socialist leader and parliamentarian, died 1936
+	first_name = rp_name_ignacy
+	last_name = rp_name_daszynski
+	dna = dna_rp_ignacy_daszynski
+	female = no
+	historical = yes
+	birth_date = 1866.10.26
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_trade_unions
+	ideology = ideology_state_socialist
+	home_region = STATE_EAST_GALICIA
+	traits = {
+		charismatic
+		inspirational_orator
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1892.1.1
+		latest_usage_date = 1930.1.1
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_trade_unions
+		}
+		earliest_usage_date = 1897.1.1
+		latest_usage_date = 1930.1.1
+	}
+}
+
+rp_roman_dmowski = { # Founder of National Democracy, died 1939
+	first_name = rp_name_roman
+	last_name = rp_name_dmowski
+	dna = dna_rp_roman_dmowski
+	female = no
+	historical = yes
+	birth_date = 1864.8.9
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_ethno_nationalist
+	home_region = STATE_MAZOVIA
+	traits = {
+		bigoted
+		direct
+		experienced_political_operator
+	}
+	trait_generation = { }
+	agitator_usage = {
+		country_trigger = {
+			has_dlc_feature = voice_of_the_people_content
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+		earliest_usage_date = 1895.1.1
+		latest_usage_date = 1930.1.1
+	}
+	interest_group_leader_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		interest_group_trigger = {
+			ig_counts_as_marginal = no
+			is_interest_group_type = ig_petty_bourgeoisie
+		}
+		earliest_usage_date = 1903.1.1
+		latest_usage_date = 1930.1.1
+	}
+}
+
+### Commanders
+
+rp_edmund_taczanowski = { # General of the January Uprising, died 1879
+	first_name = rp_name_edmund
+	last_name = rp_name_taczanowski
+	dna = dna_rp_edmund_taczanowski
+	female = no
+	historical = yes
+	birth_date = 1822.11.23
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_radical
+	home_region = STATE_POSEN
+	traits = {
+		reckless
+		basic_cavalry_commander
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = general
+		earliest_usage_date = 1848.1.1
+		latest_usage_date = 1876.1.1
+	}
+}
+
+rp_romuald_traugutt = { # Last leader of the January Uprising, died 1864
+	first_name = rp_name_romuald
+	last_name = rp_name_traugutt
+	dna = dna_rp_romuald_traugutt
+	female = no
+	historical = yes
+	birth_date = 1826.1.16
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_reformer
+	home_region = STATE_BREST
+	traits = {
+		pious
+		meticulous
+		forest_commander
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = general
+		earliest_usage_date = 1855.1.1
+		latest_usage_date = 1880.1.1
+	}
+}
+
+rp_marian_langiewicz = { # Dictator of the January Uprising, died 1887
+	first_name = rp_name_marian
+	last_name = rp_name_langiewicz
+	dna = dna_rp_marian_langiewicz
+	female = no
+	historical = yes
+	birth_date = 1827.8.5
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_republican_leader
+	home_region = STATE_POSEN
+	traits = {
+		ambitious
+		forest_commander
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = general
+		earliest_usage_date = 1858.1.1
+		latest_usage_date = 1885.1.1
+	}
+}
+
+rp_tadeusz_rozwadowski = { # Chief of staff in 1920, died 1928
+	first_name = rp_name_tadeusz
+	last_name = rp_name_rozwadowski
+	dna = dna_rp_tadeusz_rozwadowski
+	female = no
+	historical = yes
+	birth_date = 1866.5.19
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_royalist
+	home_region = STATE_EAST_GALICIA
+	traits = {
+		tactful
+		experienced_artillery_commander
+		experienced_offensive_planner
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = general
+		earliest_usage_date = 1907.1.1
+		latest_usage_date = 1928.10.18
+	}
+}
+
+rp_jozef_haller = { # Commander of the Blue Army, died 1960
+	first_name = rp_name_jozef
+	last_name = rp_name_haller
+	dna = dna_rp_jozef_haller
+	female = no
+	historical = yes
+	birth_date = 1873.8.13
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_traditionalist
+	home_region = STATE_WEST_GALICIA
+	traits = {
+		pious
+		charismatic
+		popular_commander
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = general
+		earliest_usage_date = 1910.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+rp_wladyslaw_sikorski = { # General and prime minister, died 1943
+	first_name = rp_name_wladyslaw
+	last_name = rp_name_sikorski
+	dna = dna_rp_wladyslaw_sikorski
+	female = no
+	historical = yes
+	birth_date = 1881.5.20
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_liberal_leader
+	home_region = STATE_WEST_GALICIA
+	traits = {
+		ambitious
+		engineer
+		basic_offensive_planner
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = general
+		earliest_usage_date = 1914.1.1
+		latest_usage_date = 1936.1.1
+	}
+}
+
+rp_kazimierz_porebski = { # First commander of the Polish Navy, died 1933
+	first_name = rp_name_kazimierz
+	last_name = rp_name_porebski
+	dna = dna_rp_kazimierz_porebski
+	female = no
+	historical = yes
+	birth_date = 1872.11.15
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_VILNIUS
+	traits = {
+		innovative
+		experienced_naval_commander
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = admiral
+		earliest_usage_date = 1905.1.1
+		latest_usage_date = 1933.1.21
+	}
+}
+
+rp_jozef_unrug = { # Admiral, defender of Hel, died 1973
+	first_name = rp_name_jozef
+	last_name = rp_name_unrug
+	dna = dna_rp_jozef_unrug
+	female = no
+	historical = yes
+	birth_date = 1884.10.7
+	culture = cu:polish
+	religion = rel:catholic
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_POSEN
+	traits = {
+		honorable
+		basic_naval_commander
+		convoy_raider_commander
+	}
+	trait_generation = { }
+	commander_usage = {
+		country_trigger = {
+			rp_is_polish_state = yes
+		}
+		role = admiral
+		earliest_usage_date = 1915.1.1
+		latest_usage_date = 1936.1.1
+	}
+}

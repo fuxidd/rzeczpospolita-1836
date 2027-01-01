@@ -1,0 +1,32 @@
+﻿# Used by events rp_kindred
+
+# Scope: the Commonwealth. The delegation has its answer
+rp_kindred_close = {
+	hidden_effect = {
+		if = {
+			limit = { has_variable = rp_kindred_pending }
+			remove_variable = rp_kindred_pending
+		}
+	}
+}
+
+# Scope: the Commonwealth. Whoever lost the land hears about it
+rp_kindred_former_owner_reacts = {
+	if = {
+		limit = {
+			exists = scope:rp_kindred_former
+			NOT = { scope:rp_kindred_former ?= this }
+		}
+		change_relations = { country = scope:rp_kindred_former value = $VALUE$ }
+	}
+}
+
+# Scope: the Commonwealth. The question returns in five years
+rp_kindred_postpone = {
+	custom_tooltip = {
+		text = rp_kindred_ask_again_tt
+		scope:rp_kindred_poland ?= {
+			set_variable = { name = rp_kindred_answered days = normal_modifier_time }
+		}
+	}
+}

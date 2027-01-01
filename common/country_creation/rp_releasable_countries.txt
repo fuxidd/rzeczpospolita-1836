@@ -1,0 +1,109 @@
+﻿# Follows the split of Pomerania, Brandenburg and Lower Silesia. The Commonwealth does not hand back Pomerania, Prussia
+# and Danzig, the lands of je_rp_recovered_lands
+REPLACE:POM = {
+	states = { STATE_POMERANIA STATE_HITHER_POMERANIA }
+
+	possible = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:PRU = {
+	states = {
+		STATE_BRANDENBURG
+		STATE_LUBUSZ_LAND
+		STATE_LUSATIA
+		STATE_POMERANIA
+		STATE_HITHER_POMERANIA
+		STATE_WEST_PRUSSIA
+		STATE_EAST_PRUSSIA
+		STATE_LOWER_SILESIA
+		STATE_UPPER_SILESIA
+		STATE_POSEN
+	}
+
+	required_num_states = 3
+
+	possible = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:DZG = {
+	provinces = {
+		x7CB839 x80A0A0
+	}
+
+	possible = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = no }
+}
+
+# The Commonwealth cannot break up its own Polish core: Poland, Galicia-Lodomeria and Krakow
+# are hidden from its release list. Other owners of these lands can still release them.
+# Root is the country that would give up the land
+REPLACE:POL = {
+	states = {
+		STATE_MAZOVIA
+		STATE_GREATER_POLAND
+		STATE_LESSER_POLAND
+		STATE_WEST_GALICIA
+		STATE_POSEN
+		STATE_WEST_PRUSSIA
+		STATE_UPPER_SILESIA
+	}
+
+	required_num_states = 3
+
+	possible = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:GAL = {
+	states = { STATE_EAST_GALICIA STATE_WEST_GALICIA STATE_BUKOVINA }
+
+	required_num_states = 2
+
+	possible = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = no }
+}
+
+REPLACE:KRA = {
+	provinces = { x906060 }
+
+	possible = {
+		NOR = {
+			c:PLC ?= this
+			c:RZC ?= this
+		}
+	}
+
+	ai_will_do = { always = no }
+}

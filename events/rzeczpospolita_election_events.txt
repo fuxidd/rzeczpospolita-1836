@@ -1,0 +1,583 @@
+﻿namespace = plc_election
+
+# Frederick Augustus of Wettin is elected
+plc_election.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.1.t
+	desc = plc_election.1.d
+	flavor = plc_election.1.f
+
+	duration = 3
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:new_ruler_scope
+
+	immediate = {
+		# Set before anything opens, so that the next entries do not read the court of the old king
+		rp_crisis_set_house = { HOUSE = wettyn }
+		set_variable = plc_election_finished
+		rp_france_leave_french_union = yes
+		ruler ?= { save_scope_as = old_ruler_scope }
+		if = {
+			limit = { has_gov_regency = yes }
+			remove_regency_modifier = yes
+		}
+		if = {
+			limit = { exists = heir }
+			heir = {
+				retire_character = { hidden = yes }
+			}
+		}
+		create_character = {
+			first_name = rp_friedrich_august
+			last_name = rp_wettin
+			dna = dna_rp_friedrich_august
+			historical = yes
+			ruler = yes
+			birth_date = 1797.5.18
+			culture = cu:north_german
+			religion = rel:catholic
+			interest_group = ig_landowners
+			ideology = ideology_moderate
+			traits = {
+				meticulous
+			}
+		}
+		create_character = {
+			first_name = rp_johann
+			last_name = rp_wettin
+			dna = dna_rp_johann
+			historical = yes
+			heir = yes
+			birth_date = 1801.12.12
+			culture = cu:north_german
+			religion = rel:catholic
+			interest_group = ig_landowners
+			ideology = ideology_moderate
+			traits = {
+				erudite
+			}
+		}
+		ruler ?= { save_scope_as = new_ruler_scope }
+		# The defeated Habsburg goes abroad, as deposed French pretenders do
+		scope:old_ruler_scope ?= { rp_france_dismiss_old_ruler = yes }
+	}
+
+	option = {
+		name = plc_election.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = exile_old_ruler_tt
+		}
+		if = {
+			limit = { plc_can_unite_with_saxony = yes }
+			create_diplomatic_pact = {
+				country = c:SAX
+				type = personal_union
+			}
+		}
+		# A returning Wettin finds his Saxony turned into Germany
+		else_if = {
+			limit = {
+				is_subject = no
+				country_has_monarchy_law = yes
+				c:GER ?= { rp_wettin_germany_can_return = yes }
+			}
+			create_diplomatic_pact = {
+				country = c:GER
+				type = personal_union
+			}
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					c:SAX ?= { is_subject_of = ROOT }
+				}
+				NOT = {
+					c:GER ?= { is_subject_of = ROOT }
+				}
+			}
+			custom_tooltip = plc_election_no_saxon_union_tt
+		}
+		add_modifier = {
+			name = modifier_plc_wettyn_rule
+			days = moderately_long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_plc_saxon_manufactures
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:SAX }
+			change_relations = { country = c:SAX value = 50 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 15 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -25 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+	}
+}
+
+# Adam Jerzy Czartoryski is elected
+plc_election.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.2.t
+	desc = plc_election.2.d
+	flavor = plc_election.2.f
+
+	duration = 3
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:new_ruler_scope
+
+	immediate = {
+		# Set before anything opens, so that the next entries do not read the court of the old king
+		rp_crisis_set_house = { HOUSE = czartoryski }
+		set_variable = plc_election_finished
+		rp_france_leave_french_union = yes
+		ruler ?= { save_scope_as = old_ruler_scope }
+		if = {
+			limit = { has_gov_regency = yes }
+			remove_regency_modifier = yes
+		}
+		if = {
+			limit = { exists = heir }
+			heir = {
+				retire_character = { hidden = yes }
+			}
+		}
+		create_character = {
+			first_name = rp_adam_jerzy
+			last_name = rp_czartoryski
+			dna = dna_rp_adam_jerzy_czartoryski
+			historical = yes
+			ruler = yes
+			birth_date = 1770.1.14
+			culture = cu:polish
+			religion = rel:catholic
+			interest_group = ig_intelligentsia
+			ideology = ideology_reformer
+			traits = {
+				experienced_political_operator
+			}
+		}
+		create_character = {
+			first_name = rp_wladyslaw
+			last_name = rp_czartoryski
+			dna = dna_rp_wladyslaw_czartoryski
+			historical = yes
+			heir = yes
+			birth_date = 1828.7.3
+			culture = cu:polish
+			religion = rel:catholic
+			interest_group = ig_intelligentsia
+			ideology = ideology_reformer
+		}
+		ruler ?= { save_scope_as = new_ruler_scope }
+		# The defeated Habsburg goes abroad, as deposed French pretenders do
+		scope:old_ruler_scope ?= { rp_france_dismiss_old_ruler = yes }
+	}
+
+	option = {
+		name = plc_election.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = exile_old_ruler_tt
+		}
+		add_modifier = {
+			name = modifier_plc_czartoryski_rule
+			days = moderately_long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_plc_legacy_of_pulawy
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 30 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 45 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -15 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -15 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -40 }
+		}
+	}
+}
+
+# Louis-Napoleon Bonaparte is elected
+plc_election.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.3.t
+	desc = plc_election.3.d
+	flavor = plc_election.3.f
+
+	duration = 3
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:new_ruler_scope
+
+	immediate = {
+		# Set before anything opens, so that the next entries do not read the court of the old king
+		rp_crisis_set_house = { HOUSE = bonaparte }
+		set_variable = plc_election_finished
+		rp_france_leave_french_union = yes
+		ruler ?= { save_scope_as = old_ruler_scope }
+		if = {
+			limit = { has_gov_regency = yes }
+			remove_regency_modifier = yes
+		}
+		if = {
+			limit = { exists = heir }
+			heir = {
+				retire_character = { hidden = yes }
+			}
+		}
+		create_character = {
+			first_name = rp_louis_napoleon
+			last_name = rp_bonaparte
+			historical = yes
+			ruler = yes
+			birth_date = 1808.4.20
+			culture = cu:french
+			religion = rel:catholic
+			interest_group = ig_armed_forces
+			ideology = ideology_bonapartist
+			dna = dna_emperor_napoleon_03
+			traits = {
+				ambitious
+				demagogue
+				experienced_political_operator
+			}
+			on_created = {
+				set_variable = { name = dynasty_var value = flag:house_bonaparte }
+			}
+		}
+		ruler ?= { save_scope_as = new_ruler_scope }
+		# The defeated Habsburg goes abroad, as deposed French pretenders do
+		scope:old_ruler_scope ?= { rp_france_dismiss_old_ruler = yes }
+	}
+
+	option = {
+		name = plc_election.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = exile_old_ruler_tt
+		}
+		custom_tooltip = rp_bonaparte_forces_unitary_tt
+		add_modifier = {
+			name = modifier_plc_bonaparte_rule
+			days = moderately_long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_plc_heirs_of_grande_armee
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -40 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -40 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -45 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -20 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+	}
+}
+
+# No candidate wins, the Habsburgs keep the crown
+plc_election.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.4.t
+	desc = plc_election.4.d
+	flavor = plc_election.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		set_variable = plc_election_finished
+	}
+
+	option = {
+		name = plc_election.4.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_plc_habsburg_status_quo
+			days = moderately_long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_plc_austrian_civil_service
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 35 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+	}
+}
+
+# Campaign event - wettyn
+plc_election.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.11.t
+	desc = plc_election.11.d
+	flavor = plc_election.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 365 }
+
+	trigger = {
+		has_journal_entry = je_plc_great_election
+		NOT = { has_variable = plc_election_finished }
+	}
+
+	option = {
+		name = plc_election.11.a
+		custom_tooltip = {
+			text = plc_election_wettyn_gain_tt
+			je:je_plc_great_election ?= {
+				add_progress = { value = 8 name = wettyn_progress_bar }
+			}
+		}
+		every_interest_group = {
+			limit = {
+				NOR = { is_interest_group_type = ig_landowners is_interest_group_type = ig_devout }
+			}
+			add_modifier = {
+				name = rp_election_snubbed
+				days = 180
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { var:plc_election_ai ?= flag:wettyn }
+				add = 90
+			}
+		}
+	}
+
+	option = {
+		name = plc_election.11.b
+		default_option = yes
+		custom_tooltip = {
+			text = plc_election_wettyn_loss_tt
+			je:je_plc_great_election ?= {
+				add_progress = { value = -3 name = wettyn_progress_bar }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Campaign event - czartoryski
+plc_election.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.12.t
+	desc = plc_election.12.d
+	flavor = plc_election.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 365 }
+
+	trigger = {
+		has_journal_entry = je_plc_great_election
+		NOT = { has_variable = plc_election_finished }
+	}
+
+	option = {
+		name = plc_election.12.a
+		custom_tooltip = {
+			text = plc_election_czartoryski_gain_tt
+			je:je_plc_great_election ?= {
+				add_progress = { value = 8 name = czartoryski_progress_bar }
+			}
+		}
+		every_interest_group = {
+			limit = {
+				NOR = { is_interest_group_type = ig_industrialists is_interest_group_type = ig_intelligentsia }
+			}
+			add_modifier = {
+				name = rp_election_snubbed
+				days = 180
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { var:plc_election_ai ?= flag:czartoryski }
+				add = 90
+			}
+		}
+	}
+
+	option = {
+		name = plc_election.12.b
+		default_option = yes
+		custom_tooltip = {
+			text = plc_election_czartoryski_loss_tt
+			je:je_plc_great_election ?= {
+				add_progress = { value = -3 name = czartoryski_progress_bar }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Campaign event - bonaparte
+plc_election.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = plc_election.13.t
+	desc = plc_election.13.d
+	flavor = plc_election.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 365 }
+
+	trigger = {
+		has_journal_entry = je_plc_great_election
+		NOT = { has_variable = plc_election_finished }
+	}
+
+	option = {
+		name = plc_election.13.a
+		custom_tooltip = {
+			text = plc_election_bonaparte_gain_tt
+			je:je_plc_great_election ?= {
+				add_progress = { value = 8 name = bonaparte_progress_bar }
+			}
+		}
+		every_interest_group = {
+			limit = {
+				NOR = { is_interest_group_type = ig_armed_forces is_interest_group_type = ig_petty_bourgeoisie }
+			}
+			add_modifier = {
+				name = rp_election_snubbed
+				days = 180
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { var:plc_election_ai ?= flag:bonaparte }
+				add = 90
+			}
+		}
+	}
+
+	option = {
+		name = plc_election.13.b
+		default_option = yes
+		custom_tooltip = {
+			text = plc_election_bonaparte_loss_tt
+			je:je_plc_great_election ?= {
+				add_progress = { value = -3 name = bonaparte_progress_bar }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}

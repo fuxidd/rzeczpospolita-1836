@@ -1,0 +1,246 @@
+﻿# The crown loses its footing after the Great Election. Who leads the opposition decides what follows:
+# the magnates raise a rokosz and choose a new king, the republicans do away with the throne
+je_rp_crisis_monarchy = {
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+
+	group = je_group_crises
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+		country_has_monarchy_law = yes
+		NOR = {
+			has_variable = rp_crisis_over
+			has_variable = rp_crisis_revolt
+		}
+	}
+
+	possible = {
+		is_subject = no
+		OR = {
+			government_legitimacy < 35
+			ig:ig_landowners ?= { ig_approval <= define:NPolitics|APPROVAL_THRESHOLD_ANGRY }
+			custom_tooltip = {
+				text = rp_crisis_republicans_organized_tt
+				any_political_movement = {
+					rp_crisis_movement_is_republican = yes
+					political_movement_radicalism >= 0.5
+				}
+			}
+			custom_tooltip = {
+				text = rp_crisis_republicans_backed_tt
+				has_variable = rp_crisis_republicans_backed
+			}
+		}
+	}
+
+	immediate = {
+		trigger_event = { id = rp_crisis.1 popup = yes }
+	}
+
+	scripted_progress_bar = rp_crisis_progress_bar
+
+	scripted_button = rp_crisis_sejm_button
+	scripted_button = rp_crisis_privileges_button
+	scripted_button = rp_crisis_emergency_button
+	scripted_button = rp_crisis_republicans_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_crisis_monarchy_status_magnates
+				trigger = { rp_crisis_magnates_lead = yes }
+			}
+			triggered_desc = {
+				desc = je_rp_crisis_monarchy_status_republicans
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			80 = 0
+			4 = rp_crisis.2
+			4 = rp_crisis.3
+			4 = rp_crisis.4
+			4 = rp_crisis.5
+			4 = rp_crisis.6
+		}
+	}
+
+	outcome = {
+		header = je_rp_crisis_monarchy_breaking_header
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_crisis_monarchy_breaking_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_crisis_monarchy_breaking_tt
+				scope:journal_entry = { "scripted_bar_progress(rp_crisis_progress_bar)" >= 100 }
+			}
+		}
+		effect = {
+			if = {
+				limit = { rp_crisis_magnates_lead = yes }
+				trigger_event = { id = rp_crisis.20 popup = yes }
+			}
+			else = {
+				trigger_event = { id = rp_crisis.10 popup = yes }
+			}
+			hidden_effect = { rp_crisis_calm = yes }
+		}
+	}
+
+	outcome = {
+		header = je_rp_crisis_monarchy_averted_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_crisis_monarchy_averted_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_crisis_monarchy_averted_tt
+				scope:journal_entry = { "scripted_bar_progress(rp_crisis_progress_bar)" <= 0 }
+			}
+		}
+		effect = {
+			add_modifier = {
+				name = modifier_rp_crisis_crown_steadied
+				days = long_modifier_time
+			}
+			hidden_effect = { rp_crisis_calm = yes }
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { country_has_monarchy_law = yes }
+				is_subject = yes
+			}
+		}
+		effect = {
+			rp_crisis_calm = yes
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# The king has refused to yield. The rising gathers strength until it breaks out or burns out
+je_rp_crisis_insurrection = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_crises
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = rp_crisis_emergency_button
+	scripted_button = rp_crisis_yield_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_crisis_insurrection_status_war
+				trigger = {
+					any_enemy_in_war = { is_revolutionary = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_crisis_insurrection_status_rokosz
+				trigger = { var:rp_crisis_revolt ?= flag:rokosz }
+			}
+			triggered_desc = {
+				desc = je_rp_crisis_insurrection_status_revolution
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			every_civil_war = {
+				limit = {
+					is_civil_war_type = revolution
+					political_movement ?= { has_modifier = modifier_rp_crisis_insurrection }
+				}
+				add_civil_war_progress = 0.05
+			}
+			# The leaders of the opposition declare for the rising as soon as it takes shape
+			if = {
+				limit = {
+					any_civil_war = {
+						is_civil_war_type = revolution
+						political_movement ?= { has_modifier = modifier_rp_crisis_insurrection }
+					}
+					has_insurrectionary_interest_groups = no
+				}
+				if = {
+					limit = {
+						var:rp_crisis_revolt ?= flag:rokosz
+						ig:ig_landowners ?= { is_in_government = no }
+					}
+					ig:ig_landowners ?= { join_revolution = yes }
+				}
+				else_if = {
+					limit = {
+						var:rp_crisis_revolt ?= flag:revolution
+						ig:ig_intelligentsia ?= { is_in_government = no }
+					}
+					ig:ig_intelligentsia ?= { join_revolution = yes }
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_rp_crisis_insurrection_settled_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_crisis_insurrection_settled_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_crisis_insurrection_settled_tt
+				NOT = { has_variable = rp_crisis_revolt }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_rp_crisis_insurrection_faded_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_crisis_insurrection_faded_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_crisis_insurrection_faded_tt
+				has_variable = rp_crisis_revolt
+				NOT = { has_variable = rp_crisis_insurrection_timer }
+				rp_crisis_revolution_ongoing = no
+			}
+		}
+		effect = {
+			trigger_event = { id = rp_crisis.41 popup = yes }
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

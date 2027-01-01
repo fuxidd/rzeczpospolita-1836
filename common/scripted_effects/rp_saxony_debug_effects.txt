@@ -1,0 +1,11 @@
+﻿# Testing only. Used by events rp_saxony_debug
+rp_saxon_debug_take = {
+	s:$STATE$ = {
+		every_scope_state = {
+			limit = {
+				NOT = { owner = c:SAX }
+			}
+			set_state_owner = c:SAX
+		}
+	}
+}

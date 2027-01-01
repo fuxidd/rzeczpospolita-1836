@@ -1,0 +1,223 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_france_upkeep }
+}
+
+on_revolution_start = {
+	on_actions = { rp_france_revolution_start }
+}
+
+# Root = the Commonwealth. The friendship of Paris lasts as long as the Bonapartes do
+rp_france_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		OR = {
+			has_variable = rp_france_league
+			has_variable = rp_france_coalition_war
+			has_variable = rp_france_throne_won
+			has_modifier = modifier_rp_france_vistula_legion
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				has_modifier = modifier_rp_france_vistula_legion
+				rp_france_bonaparte_reigns = no
+			}
+			remove_modifier = modifier_rp_france_vistula_legion
+		}
+		# Campaigns in which the new Duchy still claimed Pomerania and Silesia
+		if = {
+			limit = {
+				has_variable = rp_france_duchy_opened
+				NOT = { has_variable = rp_france_claims_trimmed }
+			}
+			rp_france_trim_claims = yes
+		}
+		# The coalition has gone home and the union still stands
+		if = {
+			limit = {
+				has_variable = rp_france_coalition_war
+				NOT = {
+					any_diplomatic_play = {
+						is_diplomatic_play_type = dp_rp_france_coalition
+						any_scope_play_involved = { this = ROOT }
+					}
+				}
+				is_at_war = no
+			}
+			remove_variable = rp_france_coalition_war
+			if = {
+				limit = { rp_france_in_union = yes }
+				trigger_event = { id = rp_france.35 popup = yes }
+			}
+		}
+		# Campaigns in which the departure of the king made us a junior partner of France. The country regains its
+		# independence, the Bonaparte his throne in Paris, and the nobility chooses its king again
+		if = {
+			limit = {
+				is_subject_type = subject_type_personal_union
+				overlord ?= { c:FRA ?= this }
+			}
+			rp_france_leave_french_union = yes
+			if = {
+				limit = {
+					NOT = {
+						c:FRA ?= { ruler_is_bonapartist = yes }
+					}
+				}
+				c:FRA ?= { rp_france_return_exiled_king = yes }
+			}
+			set_variable = { name = rp_france_league value = flag:king }
+			if = {
+				limit = { has_modifier = modifier_rp_france_gratitude }
+				remove_modifier = modifier_rp_france_gratitude
+			}
+			add_modifier = {
+				name = modifier_rp_france_gratitude
+				days = 7300
+			}
+			rp_crisis_clear_reign = yes
+			rp_crisis_set_house = { HOUSE = other }
+			trigger_event = { id = rp_crisis.21 days = 1 popup = yes }
+		}
+		else_if = {
+			limit = {
+				has_variable = rp_france_alliance_due
+				has_variable = rp_france_league
+				is_subject = no
+				c:FRA ?= {
+					ruler_is_bonapartist = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			rp_france_sign_alliance = yes
+		}
+		# The union has ended in some other way, for example together with the reign here
+		if = {
+			limit = {
+				var:rp_france_league ?= flag:union
+				rp_france_in_union = no
+			}
+			if = {
+				limit = {
+					c:FRA ?= {
+						country_has_monarchy_law = yes
+						is_revolutionary = no
+						is_subject = no
+						NOT = { has_war_with = ROOT }
+					}
+				}
+				rp_france_dissolve_union = yes
+				if = {
+					limit = { rp_france_bonaparte_reigns = no }
+					rp_france_lose_league = yes
+				}
+			}
+			else = {
+				rp_france_lose_league = yes
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = rp_france_league
+				NOT = { var:rp_france_league ?= flag:union }
+				rp_france_civil_war_ongoing = no
+				OR = {
+					NOT = { exists = c:FRA }
+					c:FRA ?= {
+						OR = {
+							NOT = { ruler_is_bonapartist = yes }
+							has_war_with = ROOT
+						}
+					}
+				}
+			}
+			rp_france_lose_league = yes
+			trigger_event = { id = rp_france.36 popup = yes }
+		}
+		# The young empire defends itself against its own chambers
+		if = {
+			limit = {
+				c:FRA ?= {
+					has_modifier = modifier_rp_france_young_empire
+					is_player = no
+					ruler_is_bonapartist = yes
+					rp_france_votes_republic = yes
+				}
+			}
+			c:FRA ?= {
+				cancel_enactment = yes
+				add_modifier = {
+					name = modifier_rp_france_chamber_dissolved
+					days = 730
+				}
+			}
+		}
+		# After the fall of the empire the exiles write to Warsaw. If France has called them back by itself, the entry returns
+		# and brings the good news
+		if = {
+			limit = { rp_france_empire_is_lost = yes }
+			if = {
+				limit = {
+					NOT = { has_variable = rp_france_empire_fell }
+				}
+				rp_france_mark_fall = yes
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = rp_france_quiet }
+					NOT = { has_variable = rp_france_letter_sent }
+				}
+				set_variable = { name = rp_france_letter_sent days = 365 }
+				trigger_event = { id = rp_france.37 popup = yes }
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = rp_france_empire_fell
+				has_variable = rp_france_throne_won
+				NOT = { has_variable = rp_france_league }
+				NOT = { has_variable = rp_france_closed }
+				rp_france_bonaparte_reigns = yes
+				is_subject = no
+				rp_france_empire_restored = yes
+				c:FRA ?= {
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			rp_france_reopen = yes
+		}
+	}
+}
+
+# Root = France, scope:target = the rebels
+rp_france_revolution_start = {
+	trigger = {
+		c:FRA ?= this
+		exists = scope:target
+		scope:target ?= {
+			var:civil_war_type_var ?= movement_type:movement_bonapartist
+		}
+		any_country = {
+			rp_is_commonwealth = yes
+			has_variable = rp_france_revolution
+		}
+	}
+	effect = {
+		scope:target ?= {
+			add_modifier = {
+				name = modifier_rp_france_volunteers
+			}
+		}
+		random_country = {
+			limit = {
+				rp_is_commonwealth = yes
+				has_variable = rp_france_revolution
+			}
+			set_variable = rp_france_rising
+			trigger_event = { id = rp_france.13 days = 3 popup = yes }
+		}
+	}
+}

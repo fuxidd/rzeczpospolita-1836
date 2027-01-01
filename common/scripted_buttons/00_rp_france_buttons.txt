@@ -1,0 +1,287 @@
+﻿### For je_rp_france_eagle
+
+rp_france_agents_button = {
+	name = "rp_france_agents_button"
+	desc = "rp_france_agents_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		in_default = no
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_france_gain_8_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 8 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_agents
+			days = 730
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+	}
+}
+
+rp_france_press_button = {
+	name = "rp_france_press_button"
+	desc = "rp_france_press_button_desc"
+
+	cooldown = { days = 1095 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_france_peace_with_france_tt
+			c:FRA ?= {
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_press
+			days = 1095
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -10 }
+		}
+	}
+}
+
+rp_france_ashes_button = {
+	name = "rp_france_ashes_button"
+	desc = "rp_france_ashes_button_desc"
+
+	visible = {
+		NOT = { has_global_variable = fra_return_of_napoleon_ashes }
+		exists = c:GBR
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_france_ashes_not_asked_tt
+			NOT = { has_variable = rp_france_ashes_asked }
+		}
+		custom_tooltip = {
+			text = rp_france_peace_with_britain_tt
+			c:GBR ?= {
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 30
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_france_ashes_ask_tt
+			set_variable = { name = rp_france_ashes_asked days = 1825 }
+			save_scope_as = rp_france_asker
+			c:GBR ?= {
+				trigger_event = { id = rp_france.5 days = 30 popup = yes }
+			}
+		}
+	}
+}
+
+rp_france_legion_button = {
+	name = "rp_france_legion_button"
+	desc = "rp_france_legion_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_france_legion_raised }
+	}
+
+	possible = {
+		in_default = no
+		is_at_war = no
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_france_gain_5_tt
+			je:je_rp_france_eagle ?= {
+				add_progress = { value = 5 name = rp_france_support_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_france_vistula_legion
+		}
+		add_modifier = {
+			name = modifier_rp_france_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		if = {
+			limit = {
+				exists = c:FRA
+				NOT = { c:FRA ?= this }
+			}
+			change_relations = { country = c:FRA value = -15 }
+		}
+		hidden_effect = {
+			set_variable = rp_france_legion_raised
+		}
+	}
+}
+
+rp_france_decide_button = {
+	name = "rp_france_decide_button"
+	desc = "rp_france_decide_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_france_support_full_tt
+			scope:journal_entry = { "scripted_bar_progress(rp_france_support_bar)" >= 100 }
+		}
+		rp_france_can_act = yes
+		custom_tooltip = {
+			text = rp_france_not_choosing_tt
+			NOT = { has_variable = rp_france_choosing }
+		}
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_france_decide_tt
+			trigger_event = { id = rp_france.10 popup = yes }
+		}
+	}
+}
+
+### For je_rp_france_new_duchy
+
+rp_france_campaign_button = {
+	name = "rp_france_campaign_button"
+	desc = "rp_france_campaign_button_desc"
+
+	cooldown = { days = 3650 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_france_peace_with_france_tt
+			c:FRA ?= {
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		add_modifier = {
+			name = modifier_rp_france_campaign
+			days = 1825
+		}
+		if = {
+			limit = {
+				exists = c:PRU
+				NOT = { c:PRU ?= this }
+			}
+			change_relations = { country = c:PRU value = -20 }
+		}
+	}
+}
+
+rp_france_rhine_button = {
+	name = "rp_france_rhine_button"
+	desc = "rp_france_rhine_button_desc"
+
+	visible = {
+		NOT = { exists = c:RHN }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_france_rhine_regions_tt
+			owns_entire_state_region = STATE_WEST_PRUSSIA
+		}
+		custom_tooltip = {
+			text = rp_france_rhine_courts_tt
+			any_country = {
+				rp_france_rhine_candidate = yes
+				count >= 4
+			}
+		}
+		custom_tooltip = {
+			text = rp_france_no_germany_tt
+			NOT = { exists = c:GER }
+		}
+		custom_tooltip = {
+			text = rp_france_prussia_broken_tt
+			trigger_if = {
+				limit = { exists = c:PRU }
+				c:PRU ?= { country_rank < rank_value:great_power }
+			}
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_france_not_choosing_tt
+			NOT = { has_variable = rp_france_rhine_choosing }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_france_rhine_tt
+			trigger_event = { id = rp_france.41 popup = yes }
+		}
+	}
+}

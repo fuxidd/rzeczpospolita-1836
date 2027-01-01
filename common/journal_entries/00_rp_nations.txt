@@ -1,0 +1,539 @@
+﻿# Opens after the Great Election. The winner of the election decides which path the court supports
+je_rp_question_of_nations = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+		NOT = { has_variable = rp_nations_path }
+	}
+
+	possible = {
+		is_subject = no
+		country_has_monarchy_law = yes
+	}
+
+	can_deactivate = yes
+
+	immediate = {
+		rp_nations_set_house = yes
+		if = {
+			limit = { rp_king_forces_unitary = yes }
+			trigger_event = { id = rp_nations.2 days = 30 popup = yes }
+		}
+		else = {
+			trigger_event = { id = rp_nations.1 days = 30 popup = yes }
+		}
+	}
+
+	scripted_button = rp_choose_unitary_button
+	scripted_button = rp_choose_federation_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_question_of_nations_status_habsburg
+				trigger = { var:rp_nations_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = je_rp_question_of_nations_status_wettyn
+				trigger = { var:rp_nations_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = je_rp_question_of_nations_status_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = je_rp_question_of_nations_status_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = je_rp_question_of_nations_status_other
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_rp_question_of_nations_unitary_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_question_of_nations_unitary_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_question_of_nations_unitary_tt
+				var:rp_nations_path ?= flag:unitary
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_question_of_nations_unitary_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_rp_question_of_nations_federation_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_question_of_nations_federation_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_question_of_nations_federation_tt
+				var:rp_nations_path ?= flag:federation
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_question_of_nations_federation_effect_tt
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Unitary path, part one: the Commonwealth becomes Poland
+je_rp_unitary_poland = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		var:rp_nations_path ?= flag:unitary
+		NOT = { has_variable = rp_unitary_proclaimed }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+		is_subject = no
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		add_modifier = { name = modifier_rp_unification_commission }
+		rp_nations_radicalize_minorities_small = yes
+	}
+
+	scripted_progress_bar = rp_unification_progress_bar
+
+	scripted_button = rp_polish_schools_button
+	scripted_button = rp_settlement_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_unitary_poland_status_waiting
+				trigger = {
+					NOT = { has_technology_researched = nationalism }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_unitary_poland_status_working
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			# Only for campaigns in which the entry was opened before nationalism
+			if = {
+				limit = {
+					NOT = { has_technology_researched = nationalism }
+					has_modifier = modifier_rp_unification_commission
+				}
+				remove_modifier = modifier_rp_unification_commission
+			}
+			else_if = {
+				limit = {
+					has_technology_researched = nationalism
+					NOT = { has_variable = rp_unitary_proclaimed }
+					NOT = { has_modifier = modifier_rp_unification_commission }
+				}
+				add_modifier = { name = modifier_rp_unification_commission }
+			}
+			if = {
+				limit = {
+					has_technology_researched = nationalism
+					NOT = { has_variable = rp_unitary_proclaimed }
+					NOT = { has_variable = rp_nations_vote }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_unification_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_nations_vote
+				trigger_event = { id = rp_unitary.1 popup = yes }
+			}
+		}
+		random_events = {
+			92 = 0
+			2 = rp_unitary.5
+			2 = rp_unitary.6
+			2 = rp_unitary.7
+			2 = rp_unitary.8
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_unitary_poland_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_unitary_poland_goal_tt
+				has_variable = rp_unitary_proclaimed
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_modifier = modifier_rp_unification_commission }
+				remove_modifier = modifier_rp_unification_commission
+			}
+			custom_tooltip = je_rp_unitary_poland_completed_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_unitary_poland_failed
+		trigger = {
+			custom_tooltip = {
+				text = rp_nations_fail_tt
+				OR = {
+					NOT = { country_has_monarchy_law = yes }
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = { has_modifier = modifier_rp_unification_commission }
+				remove_modifier = modifier_rp_unification_commission
+			}
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Unitary path, part two: states with a Polish majority become Polish homelands
+je_rp_polish_homelands = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = rp_unitary_proclaimed
+		NOT = { has_variable = rp_homelands_closed }
+	}
+
+	possible = {
+		is_subject = no
+		country_has_monarchy_law = yes
+	}
+
+	immediate = {
+		hidden_effect = {
+			# The commission closes by itself after 15 years at the latest, see rp_homelands_commission_month
+			if = {
+				limit = {
+					NOT = { has_variable = rp_homelands_months_left }
+				}
+				set_variable = { name = rp_homelands_months_left value = rp_homelands_term }
+			}
+		}
+	}
+
+	scripted_button = rp_settlement_button
+	scripted_button = rp_polish_schools_button
+	scripted_button = rp_add_homelands_button
+	scripted_button = rp_close_homelands_button
+
+	status_desc = {
+		first_valid = {
+			# Campaigns in which the entry was opened before the months were counted
+			triggered_desc = {
+				desc = je_rp_polish_homelands_status_uncounted
+				trigger = {
+					NOT = { has_variable = rp_homelands_months_left }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_polish_homelands_status_ready
+				trigger = {
+					any_scope_state = { rp_state_can_become_homeland = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_polish_homelands_status_contested
+				trigger = {
+					any_scope_state = { rp_state_is_contested_homeland = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_polish_homelands_status_waiting
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Blue: Polish homeland with a Polish majority. Amber: Poles are still a minority or the state is not a homeland yet
+	map_color = {
+		if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_polish_homelands }
+				is_incorporated = yes
+				rp_state_is_under_recovery = no
+				state_region = { is_homeland = cu:polish }
+				culture_percent_state = {
+					target = cu:polish
+					value >= rp_homeland_polish_share
+				}
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_polish_homelands }
+				is_incorporated = yes
+				rp_state_is_under_recovery = no
+			}
+			value = "russification_amber"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_polish_homelands }
+				is_incorporated = yes
+				rp_state_is_under_recovery = no
+			}
+			custom_tooltip_no_bullet = rp_polish_homelands_map_tt
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			rp_homelands_commission_month = yes
+		}
+		random_events = {
+			92 = 0
+			2 = rp_unitary.5
+			2 = rp_unitary.6
+			2 = rp_unitary.7
+			2 = rp_unitary.8
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_polish_homelands_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_polish_homelands_goal_tt
+				has_variable = rp_homelands_closed
+			}
+		}
+		effect = {
+			trigger_event = { id = rp_unitary.3 popup = yes }
+			if = {
+				limit = {
+					NOT = { has_journal_entry = je_rp_recovered_lands }
+					NOT = { has_variable = rp_recovered_done }
+					NOT = { var:rp_oder_choice ?= flag:saxony }
+				}
+				custom_tooltip = rp_close_homelands_recovered_tt
+			}
+			hidden_effect = {
+				remove_variable = rp_homelands_months_left
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_polish_homelands_failed
+		trigger = {
+			custom_tooltip = {
+				text = rp_nations_fail_tt
+				OR = {
+					NOT = { country_has_monarchy_law = yes }
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_polish_homelands_fail_effect_tt
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Federal path: every accord adds a nation to the union
+je_rp_federation = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = rp_ruthenian_accord_progress_bar
+	scripted_progress_bar = rp_latvian_accord_progress_bar
+	scripted_progress_bar = rp_silesian_accord_progress_bar
+
+	scripted_button = rp_ruthenian_privileges_button
+	scripted_button = rp_latvian_privileges_button
+	scripted_button = rp_silesian_privileges_button
+	scripted_button = rp_close_federation_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_federation_status_countdown
+				trigger = {
+					has_variable = rp_accord_ruthenian
+					has_variable = rp_federation_months_left
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_federation_status_three_nations
+				trigger = { has_variable = rp_accord_ruthenian }
+			}
+			triggered_desc = {
+				desc = je_rp_federation_status_open
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_variable = rp_accord_ruthenian }
+					NOT = { has_variable = rp_nations_vote }
+					rp_holds_ruthenia = yes
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_ruthenian_accord_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_nations_vote
+				trigger_event = { id = rp_federation.1 popup = yes }
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = rp_accord_latvian }
+					NOT = { has_variable = rp_nations_vote }
+					rp_holds_latvia = yes
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_latvian_accord_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_nations_vote
+				trigger_event = { id = rp_federation.2 popup = yes }
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = rp_accord_silesian }
+					NOT = { has_variable = rp_nations_vote }
+					rp_holds_silesia = yes
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_silesian_accord_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_nations_vote
+				trigger_event = { id = rp_federation.3 popup = yes }
+			}
+			rp_federation_sejm_month = yes
+		}
+		random_events = {
+			88 = 0
+			4 = rp_federation.5
+			4 = rp_federation.6
+			4 = rp_federation.7
+			4 = rp_federation.8
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_federation_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_federation_goal_tt
+				OR = {
+					has_variable = rp_federation_closed
+					AND = {
+						has_variable = rp_accord_ruthenian
+						has_variable = rp_accord_latvian
+						has_variable = rp_accord_silesian
+					}
+				}
+			}
+		}
+		effect = {
+			trigger_event = { id = rp_federation.4 days = 14 popup = yes }
+			hidden_effect = {
+				if = {
+					limit = { has_variable = rp_federation_months_left }
+					remove_variable = rp_federation_months_left
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_federation_failed
+		trigger = {
+			custom_tooltip = {
+				text = rp_nations_fail_tt
+				OR = {
+					NOT = { country_has_monarchy_law = yes }
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_federation_fail_effect_tt
+		}
+	}
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

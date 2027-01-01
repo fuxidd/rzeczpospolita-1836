@@ -1,0 +1,414 @@
+﻿### For je_plc_great_election
+# Same structure as divided_monarchists_*_progress_bar, scaled to a 0-100 bar and a five-year election
+
+# Bars shown together define their look with textures instead of default/default_green/default_bad:
+# the journal gives such bars a taller slot, so stacked bars keep an even gap.
+wettyn_progress_bar = {
+	name = "wettyn_progress_bar"
+	desc = "wettyn_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_green_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_green_glow_line.dds"
+
+	monthly_progress = {
+		# Interest group clout, weighted double while in government
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					is_interest_group_type = ig_landowners
+					is_in_government = yes
+				}
+			}
+			add = {
+				desc = "plc_election_from_ig_landowners_government"
+				every_interest_group = {
+					limit = { is_interest_group_type = ig_landowners }
+					add = {
+						value = this.ig_clout
+						multiply = 2.5
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "plc_election_from_ig_landowners"
+					every_interest_group = {
+						limit = { is_interest_group_type = ig_landowners }
+						add = {
+							value = this.ig_clout
+							multiply = 1.25
+						}
+					}
+				}
+			}
+		}
+		# Interest group clout, weighted double while in government
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					is_interest_group_type = ig_devout
+					is_in_government = yes
+				}
+			}
+			add = {
+				desc = "plc_election_from_ig_devout_government"
+				every_interest_group = {
+					limit = { is_interest_group_type = ig_devout }
+					add = {
+						value = this.ig_clout
+						multiply = 2.5
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "plc_election_from_ig_devout"
+					every_interest_group = {
+						limit = { is_interest_group_type = ig_devout }
+						add = {
+							value = this.ig_clout
+							multiply = 1.25
+						}
+					}
+				}
+			}
+		}
+		# Approval of the backing interest groups
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					OR = { is_interest_group_type = ig_landowners is_interest_group_type = ig_devout }
+					ig_approval > 0
+				}
+			}
+			add = {
+				desc = "plc_election_from_approval"
+				every_interest_group = {
+					limit = {
+						OR = { is_interest_group_type = ig_landowners is_interest_group_type = ig_devout }
+						ig_approval > 0
+					}
+					add = {
+						value = ig_approval
+						multiply = 0.03
+					}
+				}
+			}
+		}
+		# Buildings
+		progress_condition = {
+			limit = {
+				any_scope_building = {
+					is_building_group = bg_agriculture
+					NOT = { is_building_group = bg_subsistence_agriculture }
+					weekly_profit > 0
+				}
+			}
+			add = {
+				desc = "plc_election_from_farms"
+				every_scope_building = {
+					limit = {
+						is_building_group = bg_agriculture
+						NOT = { is_building_group = bg_subsistence_agriculture }
+						weekly_profit > 0
+					}
+					add = this.level
+				}
+				divide = 400
+			}
+		}
+		# Legitimacy - a weak government helps every pretender, a strong one holds them back
+		add = {
+			desc = "plc_election_from_legitimacy"
+			value = government_legitimacy
+			divide = 100
+			subtract = 0.5
+			multiply = -0.5
+		}
+		# Official endorsement from the scripted button
+		progress_condition = {
+			limit = { has_variable = plc_supporting_wettyn }
+			add = {
+				desc = "plc_election_from_support"
+				value = 0.75
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}
+
+czartoryski_progress_bar = {
+	name = "czartoryski_progress_bar"
+	desc = "czartoryski_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_bad_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_bad_glow_line.dds"
+
+	monthly_progress = {
+		# Interest group clout, weighted double while in government
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					is_interest_group_type = ig_industrialists
+					is_in_government = yes
+				}
+			}
+			add = {
+				desc = "plc_election_from_ig_industrialists_government"
+				every_interest_group = {
+					limit = { is_interest_group_type = ig_industrialists }
+					add = {
+						value = this.ig_clout
+						multiply = 2.5
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "plc_election_from_ig_industrialists"
+					every_interest_group = {
+						limit = { is_interest_group_type = ig_industrialists }
+						add = {
+							value = this.ig_clout
+							multiply = 1.25
+						}
+					}
+				}
+			}
+		}
+		# Interest group clout, weighted double while in government
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					is_interest_group_type = ig_intelligentsia
+					is_in_government = yes
+				}
+			}
+			add = {
+				desc = "plc_election_from_ig_intelligentsia_government"
+				every_interest_group = {
+					limit = { is_interest_group_type = ig_intelligentsia }
+					add = {
+						value = this.ig_clout
+						multiply = 2.5
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "plc_election_from_ig_intelligentsia"
+					every_interest_group = {
+						limit = { is_interest_group_type = ig_intelligentsia }
+						add = {
+							value = this.ig_clout
+							multiply = 1.25
+						}
+					}
+				}
+			}
+		}
+		# Approval of the backing interest groups
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					OR = { is_interest_group_type = ig_industrialists is_interest_group_type = ig_intelligentsia }
+					ig_approval > 0
+				}
+			}
+			add = {
+				desc = "plc_election_from_approval"
+				every_interest_group = {
+					limit = {
+						OR = { is_interest_group_type = ig_industrialists is_interest_group_type = ig_intelligentsia }
+						ig_approval > 0
+					}
+					add = {
+						value = ig_approval
+						multiply = 0.03
+					}
+				}
+			}
+		}
+		# Buildings
+		progress_condition = {
+			limit = {
+				any_scope_building = {
+					is_building_group = bg_manufacturing
+					weekly_profit > 0
+				}
+			}
+			add = {
+				desc = "plc_election_from_factories"
+				every_scope_building = {
+					limit = {
+						is_building_group = bg_manufacturing
+						weekly_profit > 0
+					}
+					add = this.level
+				}
+				divide = 400
+			}
+		}
+		# Legitimacy - a weak government helps every pretender, a strong one holds them back
+		add = {
+			desc = "plc_election_from_legitimacy"
+			value = government_legitimacy
+			divide = 100
+			subtract = 0.5
+			multiply = -0.5
+		}
+		# Official endorsement from the scripted button
+		progress_condition = {
+			limit = { has_variable = plc_supporting_czartoryski }
+			add = {
+				desc = "plc_election_from_support"
+				value = 0.75
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}
+
+bonaparte_progress_bar = {
+	name = "bonaparte_progress_bar"
+	desc = "bonaparte_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_default.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_default_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_default_glow_line.dds"
+
+	monthly_progress = {
+		# Interest group clout, weighted double while in government
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					is_interest_group_type = ig_armed_forces
+					is_in_government = yes
+				}
+			}
+			add = {
+				desc = "plc_election_from_ig_armed_forces_government"
+				every_interest_group = {
+					limit = { is_interest_group_type = ig_armed_forces }
+					add = {
+						value = this.ig_clout
+						multiply = 2.5
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "plc_election_from_ig_armed_forces"
+					every_interest_group = {
+						limit = { is_interest_group_type = ig_armed_forces }
+						add = {
+							value = this.ig_clout
+							multiply = 1.25
+						}
+					}
+				}
+			}
+		}
+		# Interest group clout, weighted double while in government
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					is_interest_group_type = ig_petty_bourgeoisie
+					is_in_government = yes
+				}
+			}
+			add = {
+				desc = "plc_election_from_ig_petty_bourgeoisie_government"
+				every_interest_group = {
+					limit = { is_interest_group_type = ig_petty_bourgeoisie }
+					add = {
+						value = this.ig_clout
+						multiply = 2.5
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "plc_election_from_ig_petty_bourgeoisie"
+					every_interest_group = {
+						limit = { is_interest_group_type = ig_petty_bourgeoisie }
+						add = {
+							value = this.ig_clout
+							multiply = 1.25
+						}
+					}
+				}
+			}
+		}
+		# Approval of the backing interest groups
+		progress_condition = {
+			limit = {
+				any_interest_group = {
+					OR = { is_interest_group_type = ig_armed_forces is_interest_group_type = ig_petty_bourgeoisie }
+					ig_approval > 0
+				}
+			}
+			add = {
+				desc = "plc_election_from_approval"
+				every_interest_group = {
+					limit = {
+						OR = { is_interest_group_type = ig_armed_forces is_interest_group_type = ig_petty_bourgeoisie }
+						ig_approval > 0
+					}
+					add = {
+						value = ig_approval
+						multiply = 0.03
+					}
+				}
+			}
+		}
+		# Buildings
+		progress_condition = {
+			limit = {
+				any_scope_building = {
+					is_building_group = bg_military
+					occupancy >= 0.5
+				}
+			}
+			add = {
+				desc = "plc_election_from_military"
+				every_scope_building = {
+					limit = {
+						is_building_group = bg_military
+						occupancy >= 0.5
+					}
+					add = this.level
+				}
+				divide = 400
+			}
+		}
+		# Legitimacy - a weak government helps every pretender, a strong one holds them back
+		add = {
+			desc = "plc_election_from_legitimacy"
+			value = government_legitimacy
+			divide = 100
+			subtract = 0.5
+			multiply = -0.5
+		}
+		# Official endorsement from the scripted button
+		progress_condition = {
+			limit = { has_variable = plc_supporting_bonaparte }
+			add = {
+				desc = "plc_election_from_support"
+				value = 0.75
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}

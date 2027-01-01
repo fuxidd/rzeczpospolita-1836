@@ -1,0 +1,639 @@
+﻿# Events of je_rp_federation
+namespace = rp_federation
+
+# The Ruthenian accord. The Commonwealth becomes a union of three nations
+rp_federation.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_federation.1.d_habsburg
+				trigger = { var:rp_nations_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = rp_federation.1.d_wettyn
+				trigger = { var:rp_nations_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = rp_federation.1.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_federation.1.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_federation.1.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_federation.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		NOT = { has_variable = rp_accord_ruthenian }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_federation.1.a
+		default_option = yes
+		remove_variable = rp_nations_vote
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:ukrainian }
+			}
+			add_primary_culture = cu:ukrainian
+		}
+		add_loyalists = { value = large_radicals culture = cu:ukrainian }
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:byelorussian }
+			}
+			add_primary_culture = cu:byelorussian
+		}
+		add_loyalists = { value = large_radicals culture = cu:byelorussian }
+		add_modifier = { name = modifier_rp_three_nations }
+		custom_tooltip = {
+			text = rp_three_nations_tt
+			set_variable = rp_accord_ruthenian
+		}
+		add_radicals = { value = small_radicals culture = cu:polish }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		rp_nations_support_empire = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_federation.1.b
+		remove_variable = rp_nations_vote
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:ukrainian }
+			}
+			add_primary_culture = cu:ukrainian
+		}
+		add_loyalists = { value = large_radicals culture = cu:ukrainian }
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:byelorussian }
+			}
+			add_primary_culture = cu:byelorussian
+		}
+		add_loyalists = { value = large_radicals culture = cu:byelorussian }
+		add_modifier = { name = modifier_rp_three_nations }
+		custom_tooltip = {
+			text = rp_three_nations_tt
+			set_variable = rp_accord_ruthenian
+		}
+		add_radicals = { value = small_radicals culture = cu:polish }
+		if = {
+			limit = {
+				s:STATE_KIEV = {
+					any_scope_state = {
+						NOT = { owner ?= ROOT }
+					}
+				}
+			}
+			s:STATE_KIEV = { add_claim = ROOT }
+		}
+		if = {
+			limit = {
+				s:STATE_CHERNIHIV = {
+					any_scope_state = {
+						NOT = { owner ?= ROOT }
+					}
+				}
+			}
+			s:STATE_CHERNIHIV = { add_claim = ROOT }
+		}
+		if = {
+			limit = {
+				s:STATE_MINSK = {
+					any_scope_state = {
+						NOT = { owner ?= ROOT }
+					}
+				}
+			}
+			s:STATE_MINSK = { add_claim = ROOT }
+		}
+		if = {
+			limit = {
+				s:STATE_MOGILEV = {
+					any_scope_state = {
+						NOT = { owner ?= ROOT }
+					}
+				}
+			}
+			s:STATE_MOGILEV = { add_claim = ROOT }
+		}
+		if = {
+			limit = {
+				s:STATE_VITEBSK = {
+					any_scope_state = {
+						NOT = { owner ?= ROOT }
+					}
+				}
+			}
+			s:STATE_VITEBSK = { add_claim = ROOT }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -50 }
+		}
+		rp_nations_support_empire = yes
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_federation.1.c
+		remove_variable = rp_nations_vote
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_loss_30_tt
+				je:je_rp_federation = {
+					add_progress = { value = -30 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+# The Latvian accord
+rp_federation.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.2.t
+	desc = rp_federation.2.d
+	flavor = rp_federation.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = { has_variable = rp_accord_latvian }
+	}
+
+	option = {
+		name = rp_federation.2.a
+		default_option = yes
+		remove_variable = rp_nations_vote
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:latvian }
+			}
+			add_primary_culture = cu:latvian
+		}
+		add_loyalists = { value = large_radicals culture = cu:latvian }
+		add_modifier = { name = modifier_rp_latvian_union }
+		custom_tooltip = {
+			text = rp_latvian_union_tt
+			set_variable = rp_accord_latvian
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_federation.2.b
+		remove_variable = rp_nations_vote
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_latvian_loss_30_tt
+				je:je_rp_federation = {
+					add_progress = { value = -30 name = rp_latvian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# The Silesian accord
+rp_federation.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.3.t
+	desc = rp_federation.3.d
+	flavor = rp_federation.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "asia_union_leader"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = { has_variable = rp_accord_silesian }
+	}
+
+	option = {
+		name = rp_federation.3.a
+		default_option = yes
+		remove_variable = rp_nations_vote
+		if = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:silesian }
+			}
+			add_primary_culture = cu:silesian
+		}
+		add_loyalists = { value = large_radicals culture = cu:silesian }
+		add_modifier = { name = modifier_rp_silesian_union }
+		custom_tooltip = {
+			text = rp_silesian_union_tt
+			set_variable = rp_accord_silesian
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -15 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_federation.3.b
+		remove_variable = rp_nations_vote
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_silesian_loss_30_tt
+				je:je_rp_federation = {
+					add_progress = { value = -30 name = rp_silesian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# The union is complete
+rp_federation.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.4.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_federation.4.d_habsburg
+				trigger = { var:rp_nations_house ?= flag:habsburg }
+			}
+			triggered_desc = {
+				desc = rp_federation.4.d_wettyn
+				trigger = { var:rp_nations_house ?= flag:wettyn }
+			}
+			triggered_desc = {
+				desc = rp_federation.4.d_czartoryski
+				trigger = { var:rp_nations_house ?= flag:czartoryski }
+			}
+			triggered_desc = {
+				desc = rp_federation.4.d_bonaparte
+				trigger = { var:rp_nations_house ?= flag:bonaparte }
+			}
+			triggered_desc = {
+				desc = rp_federation.4.d_other
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_federation.4.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_federation.4.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_union_of_nations
+			days = very_long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The language of the courts
+rp_federation.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.5.t
+	desc = rp_federation.5.d
+	flavor = rp_federation.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "middleeast_courtroom_upheaval"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_federation
+		NOT = { has_variable = rp_accord_ruthenian }
+		rp_holds_ruthenia = yes
+	}
+
+	option = {
+		name = rp_federation.5.a
+		default_option = yes
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_gain_8_tt
+				je:je_rp_federation = {
+					add_progress = { value = 8 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_bilingual_courts
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_federation.5.b
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_loss_5_tt
+				je:je_rp_federation = {
+					add_progress = { value = -5 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Polish nobles protest against the federation
+rp_federation.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.6.t
+	desc = rp_federation.6.d
+	flavor = rp_federation.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_federation
+		NOT = { has_variable = rp_accord_ruthenian }
+	}
+
+	option = {
+		name = rp_federation.6.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_nobles_rebuffed
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_gain_5_tt
+				je:je_rp_federation = {
+					add_progress = { value = 5 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_federation.6.b
+		add_modifier = {
+			name = modifier_rp_nobles_appeased
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_loss_8_tt
+				je:je_rp_federation = {
+					add_progress = { value = -8 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Volunteers ask for Cossack regiments
+rp_federation.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.7.t
+	desc = rp_federation.7.d
+	flavor = rp_federation.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_federation
+		NOT = { has_variable = rp_accord_ruthenian }
+		any_scope_state = {
+			is_incorporated = yes
+			state_region = { is_homeland = cu:ukrainian }
+		}
+	}
+
+	option = {
+		name = rp_federation.7.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_cossack_regiments
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_gain_5_tt
+				je:je_rp_federation = {
+					add_progress = { value = 5 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_federation.7.b
+		add_radicals = { value = small_radicals culture = cu:ukrainian }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# The tsar claims to protect the Orthodox
+rp_federation.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_federation.8.t
+	desc = rp_federation.8.d
+	flavor = rp_federation.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_federation
+		NOT = { has_variable = rp_accord_ruthenian }
+		rp_holds_ruthenia = yes
+		exists = c:RUS
+		c:RUS ?= { NOT = { has_war_with = ROOT } }
+	}
+
+	option = {
+		name = rp_federation.8.a
+		default_option = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_gain_5_tt
+				je:je_rp_federation = {
+					add_progress = { value = 5 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_federation.8.b
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_federation }
+			custom_tooltip = {
+				text = rp_ruthenian_loss_8_tt
+				je:je_rp_federation = {
+					add_progress = { value = -8 name = rp_ruthenian_accord_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}

@@ -1,0 +1,42 @@
+﻿CHARACTERS = {
+	c:PLC ?= {
+		create_character = {
+			first_name = rp_karol
+			last_name = rp_habsburg
+			dna = dna_rp_karol_habsburg
+			historical = yes
+			ruler = yes
+			birth_date = 1771.9.5
+			interest_group = ig_landowners
+			on_created = { set_variable = rp_habsburg_dynasty }
+		}
+		create_character = {
+			first_name = rp_albrecht
+			last_name = rp_habsburg
+			dna = dna_rp_albrecht_habsburg
+			historical = yes
+			heir = yes
+			birth_date = 1817.8.3
+			interest_group = ig_landowners
+			on_created = { set_variable = rp_habsburg_dynasty }
+		}
+
+		# Postacie krakowskie (KRA nie istnieje w tym scenariuszu)
+		create_character = {
+			template = KRA_Kasper_Wieloglowski
+			ruler = no
+		}
+		create_character = {
+			template = KRA_Jozef_Haller
+			ruler = no
+		}
+		create_character = {
+			template = KRA_Jan_Schindler
+			ruler = no
+		}
+		create_character = {
+			template = KRA_Hilary_Walenty_Meciszewski
+			ruler = no
+		}
+	}
+}

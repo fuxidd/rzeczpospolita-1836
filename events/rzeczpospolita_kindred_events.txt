@@ -1,0 +1,138 @@
+﻿# A second Poland, born of a rising against a foreign ruler, asks to join the Commonwealth
+namespace = rp_kindred
+
+rp_kindred.1 = {
+	type = country_event
+	placement = scope:rp_kindred_state
+
+	title = rp_kindred.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_kindred.1.d_protected
+				trigger = {
+					scope:rp_kindred_poland ?= { is_subject = yes }
+				}
+			}
+			triggered_desc = {
+				desc = rp_kindred.1.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_kindred.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_white_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		rp_is_commonwealth = yes
+		is_subject = no
+		is_at_war = no
+		any_country = { rp_kindred_can_ask = yes }
+	}
+
+	immediate = {
+		random_country = {
+			limit = { rp_kindred_can_ask = yes }
+			save_scope_as = rp_kindred_poland
+			# The vanilla variable expires
+			set_variable = rp_kindred_rising
+			capital ?= { save_scope_as = rp_kindred_state }
+			var:rp_kindred_former ?= { save_scope_as = rp_kindred_former }
+		}
+		# Risings that began before this version
+		if = {
+			limit = {
+				NOT = { exists = scope:rp_kindred_former }
+			}
+			random_country = {
+				limit = { has_variable = polish_rebel_country_enemy_var }
+				save_scope_as = rp_kindred_former
+			}
+		}
+	}
+
+	# One Poland is enough
+	option = {
+		name = rp_kindred.1.a
+		default_option = yes
+		trigger = {
+			scope:rp_kindred_poland ?= {
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+			}
+		}
+		if = {
+			limit = {
+				scope:rp_kindred_poland ?= { is_subject = yes }
+			}
+			change_infamy = 2
+			rp_kindred_former_owner_reacts = { VALUE = -20 }
+		}
+		else = {
+			change_infamy = 5
+			rp_kindred_former_owner_reacts = { VALUE = -40 }
+		}
+		annex_with_incorporation = scope:rp_kindred_poland
+		add_modifier = {
+			name = modifier_rp_kindred_union
+			days = normal_modifier_time
+		}
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		rp_kindred_close = yes
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	# Protection first
+	option = {
+		name = rp_kindred.1.b
+		trigger = {
+			scope:rp_kindred_poland ?= { is_subject = no }
+			scope:rp_kindred_poland ?= {
+				is_at_war = no
+				is_diplomatic_play_committed_participant = no
+			}
+		}
+		change_infamy = 2
+		rp_kindred_former_owner_reacts = { VALUE = -20 }
+		create_diplomatic_pact = {
+			country = scope:rp_kindred_poland
+			type = protectorate
+		}
+		rp_kindred_postpone = yes
+		rp_kindred_close = yes
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	# Let them live on their own
+	option = {
+		name = rp_kindred.1.c
+		if = {
+			limit = {
+				scope:rp_kindred_poland ?= { is_subject = no }
+			}
+			rp_kindred_former_owner_reacts = { VALUE = 15 }
+		}
+		if = {
+			limit = { exists = scope:rp_kindred_poland }
+			change_relations = { country = scope:rp_kindred_poland value = 20 }
+		}
+		add_radicals = { value = small_radicals culture = cu:polish }
+		rp_kindred_postpone = yes
+		rp_kindred_close = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+}

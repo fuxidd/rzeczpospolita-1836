@@ -1,0 +1,58 @@
+﻿# Leaders of the national movements. Created by the rp_awakening_*_leader effects
+
+rp_mikalojus_akelaitis = { # Publisher of Lithuanian books for the people, died 1887
+	first_name = rp_awakening_name_mikalojus
+	last_name = rp_awakening_name_akelaitis
+	female = no
+	historical = yes
+	birth_date = 1829.12.5
+	is_agitator = yes
+	culture = cu:lithuanian
+	religion = rel:catholic
+	interest_group = ig_rural_folk
+	ideology = ideology_radical
+	home_region = STATE_LITHUANIA
+	traits = {
+		persistent
+		literary
+	}
+	trait_generation = { }
+}
+
+rp_yakiv_holovatsky = { # Priest, scholar and co-founder of the Ruthenian Triad, died 1888
+	first_name = rp_awakening_name_yakiv
+	last_name = rp_awakening_name_holovatsky
+	female = no
+	historical = yes
+	birth_date = 1814.10.17
+	is_agitator = yes
+	culture = cu:ukrainian
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_EAST_GALICIA
+	traits = {
+		cautious
+		literary
+	}
+	trait_generation = { }
+}
+
+rp_krisjanis_valdemars = { # Leader of the Young Latvians and founder of naval schools, died 1891
+	first_name = rp_awakening_name_krisjanis
+	last_name = rp_awakening_name_valdemars
+	female = no
+	historical = yes
+	birth_date = 1825.12.2
+	is_agitator = yes
+	culture = cu:latvian
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_COURLAND
+	traits = {
+		ambitious
+		literary
+	}
+	trait_generation = { }
+}

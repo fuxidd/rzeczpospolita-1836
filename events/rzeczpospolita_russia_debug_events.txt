@@ -1,0 +1,71 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_russia_macros.txt
+namespace = rp_russia_debug
+
+# All Ruthenian lands, without waiting for 1850
+rp_russia_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		set_variable = rp_russia_early_start
+		rp_russia_debug_take = { STATE = STATE_BREST }
+		rp_russia_debug_take = { STATE = STATE_MINSK }
+		rp_russia_debug_take = { STATE = STATE_MOGILEV }
+		rp_russia_debug_take = { STATE = STATE_VITEBSK }
+		rp_russia_debug_take = { STATE = STATE_VOLHYNIA }
+		rp_russia_debug_take = { STATE = STATE_KIEV }
+		rp_russia_debug_take = { STATE = STATE_CHERNIHIV }
+		rp_russia_debug_take = { STATE = STATE_KHARKOV }
+		rp_russia_debug_take = { STATE = STATE_KURSK }
+		rp_russia_debug_take = { STATE = STATE_ROSTOV }
+		rp_russia_debug_take = { STATE = STATE_TAURIDA }
+		rp_russia_debug_take = { STATE = STATE_CHERSON }
+		rp_russia_debug_take = { STATE = STATE_CRIMEA }
+		rp_russia_debug_take = { STATE = STATE_BESSARABIA }
+		rp_russia_debug_take = { STATE = STATE_EAST_GALICIA }
+		rp_russia_debug_take = { STATE = STATE_BUKOVINA }
+		rp_russia_debug_take = { STATE = STATE_RUTHENIA }
+	}
+}
+
+# Moscow
+rp_russia_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		rp_russia_debug_take = { STATE = STATE_MOSCOW }
+	}
+}
+
+# Saint Petersburg
+rp_russia_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		rp_russia_debug_take = { STATE = STATE_INGRIA }
+	}
+}
+
+# All lands of Rus'
+rp_russia_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		rp_russia_debug_take = { STATE = STATE_MOSCOW }
+		rp_russia_debug_take = { STATE = STATE_INGRIA }
+		rp_russia_debug_take = { STATE = STATE_SMOLENSK }
+		rp_russia_debug_take = { STATE = STATE_PSKOV }
+		rp_russia_debug_take = { STATE = STATE_NOVGOROD }
+		rp_russia_debug_take = { STATE = STATE_TVER }
+		rp_russia_debug_take = { STATE = STATE_YAROSLAVL }
+		rp_russia_debug_take = { STATE = STATE_KOSTROMA }
+		rp_russia_debug_take = { STATE = STATE_VOLOGDA }
+		rp_russia_debug_take = { STATE = STATE_NIZHNY_NOVGOROD }
+		rp_russia_debug_take = { STATE = STATE_RYAZAN }
+		rp_russia_debug_take = { STATE = STATE_TULA }
+		rp_russia_debug_take = { STATE = STATE_ORYOL }
+	}
+}

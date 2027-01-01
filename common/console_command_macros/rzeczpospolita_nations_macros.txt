@@ -1,0 +1,32 @@
+﻿# Testing only. Available in the console when the game runs in debug mode.
+plc_nations = {
+	args = 0
+	commands = {
+		"event rp_nations.1 PLC"
+	}
+	description = "Question of nations: choose the path"
+}
+
+plc_unitary = {
+	args = 0
+	commands = {
+		"event rp_nations_debug.1 PLC"
+	}
+	description = "Unitary Poland: unification +25"
+}
+
+plc_federation = {
+	args = 0
+	commands = {
+		"event rp_nations_debug.2 PLC"
+	}
+	description = "Federation: every accord +25"
+}
+
+plc_poles = {
+	args = 0
+	commands = {
+		"event rp_nations_debug.3 PLC"
+	}
+	description = "Unitary Poland: a quarter of all minorities becomes Polish"
+}

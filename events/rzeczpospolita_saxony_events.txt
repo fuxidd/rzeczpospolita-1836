@@ -1,0 +1,926 @@
+﻿# Events of je_rp_saxon_germany
+namespace = rp_saxony
+
+# One king, two crowns
+rp_saxony.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.1.t
+	desc = rp_saxony.1.d
+	flavor = rp_saxony.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		exists = c:SAX
+		rp_has_wettin_union = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_saxony.1.a
+		default_option = yes
+		rp_saxon_claim_circle_1 = yes
+		add_modifier = {
+			name = modifier_rp_saxon_campaign
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -15 }
+		}
+		custom_tooltip = rp_saxon_how_to_tt
+		ai_chance = {
+			base = 90
+		}
+	}
+
+	option = {
+		name = rp_saxony.1.b
+		custom_tooltip = {
+			text = rp_saxon_abandoned_tt
+			set_variable = rp_saxon_declined
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_restraint
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = 30 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 15 }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# The north
+rp_saxony.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.2.t
+	desc = rp_saxony.2.d
+	flavor = rp_saxony.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:SAX
+		rp_has_wettin_union = yes
+	}
+
+	option = {
+		name = rp_saxony.2.a
+		default_option = yes
+		rp_saxon_claim_circle_2 = yes
+		add_modifier = {
+			name = modifier_rp_saxon_campaign
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_saxony.2.b
+		rp_saxon_claim_circle_2 = yes
+		add_modifier = {
+			name = modifier_rp_saxon_diplomacy
+			days = normal_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_saxon_small_courts_tt
+			every_country = {
+				limit = {
+					rp_is_wettin_crown = no
+					country_rank < rank_value:major_power
+					OR = {
+						country_has_primary_culture = cu:north_german
+						country_has_primary_culture = cu:south_german
+					}
+				}
+				change_relations = { country = ROOT value = 20 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The south and the price of Vienna's consent
+rp_saxony.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.3.t
+	desc = rp_saxony.3.d
+	flavor = rp_saxony.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:SAX
+		rp_has_wettin_union = yes
+	}
+
+	option = {
+		name = rp_saxony.3.a
+		default_option = yes
+		rp_saxon_claim_circle_3 = yes
+		add_modifier = {
+			name = modifier_rp_saxon_arbiter
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 25 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -20 }
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_saxony.3.b
+		rp_saxon_claim_circle_3 = yes
+		rp_saxon_claim_habsburg_lands = yes
+		rp_habsburg_claim_bohemia = yes
+		custom_tooltip = rp_saxon_how_to_bohemia_tt
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_goodwill
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -60 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -20 }
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+# Only Prussia is left
+rp_saxony.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.4.t
+	desc = rp_saxony.4.d
+	flavor = rp_saxony.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:SAX
+		rp_has_wettin_union = yes
+	}
+
+	option = {
+		name = rp_saxony.4.a
+		default_option = yes
+		rp_saxon_claim_circle_4_west = yes
+		rp_saxon_claim_circle_4_east = yes
+		add_modifier = {
+			name = modifier_rp_saxon_campaign
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -60 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = 20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_saxony.4.b
+		rp_saxon_claim_circle_4_west = yes
+		add_modifier = {
+			name = modifier_rp_saxon_diplomacy
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -30 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Germany is proclaimed in Dresden
+rp_saxony.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.5.t
+	desc = rp_saxony.5.d
+	flavor = rp_saxony.5.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/rp_habsburg_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_has_wettin_union = yes
+		NOT = { has_variable = rp_saxon_germany_proclaimed }
+		NOT = {
+			c:GER ?= { rp_is_wettin_crown = no }
+		}
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_saxony.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_saxon_proclaimed_union_tt
+			rp_saxon_proclaim_germany = yes
+			set_variable = rp_saxon_germany_proclaimed
+		}
+		custom_tooltip = {
+			text = rp_saxon_german_crown_tt
+			c:GER ?= {
+				add_modifier = { name = modifier_rp_german_crown }
+				rp_saxon_refresh_loyalty = yes
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_two_crowns
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -40 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -30 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -15 }
+		}
+		hidden_effect = {
+			# Our own king does not dispute his own title
+			if = {
+				limit = {
+					has_journal_entry = je_rp_road_to_empire
+					NOT = { has_variable = rp_imperial_title_recognized }
+				}
+				c:GER ?= { set_variable = rp_empire_recognized }
+			}
+			trigger_event = { id = rp_saxony.20 days = 365 popup = yes }
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_saxony.5.b
+		custom_tooltip = {
+			text = rp_saxon_proclaimed_free_tt
+			rp_saxon_proclaim_germany = yes
+			set_variable = rp_saxon_germany_proclaimed
+			c:GER ?= {
+				make_independent = yes
+				if = {
+					limit = { has_modifier = modifier_rp_saxon_lands }
+					remove_modifier = modifier_rp_saxon_lands
+				}
+				remove_variable = rp_wettin_crown
+				change_relations = { country = ROOT value = 100 }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_kingmaker
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# The Sejm asks why Poles die for Dresden
+rp_saxony.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.6.t
+	desc = rp_saxony.6.d
+	flavor = rp_saxony.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_saxon_germany
+		exists = c:SAX
+	}
+
+	option = {
+		name = rp_saxony.6.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_saxon_sejm_reassured
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_saxony.6.b
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_war_contribution
+				days = normal_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_arbiter
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_saxony.6.c
+		add_modifier = {
+			name = modifier_rp_saxon_sejm_grumbles
+			days = 730
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# Students in Leipzig want a Germany without kings
+rp_saxony.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.7.t
+	desc = rp_saxony.7.d
+	flavor = rp_saxony.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_saxon_germany
+		exists = c:SAX
+	}
+
+	option = {
+		name = rp_saxony.7.a
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_grievance
+				days = 730
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_diplomacy
+			days = 730
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_saxony.7.b
+		default_option = yes
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_goodwill
+				days = normal_modifier_time
+			}
+		}
+		c:SAX ?= {
+			add_radicals = { value = medium_radicals }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+# The Leipzig fair
+rp_saxony.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.8.t
+	desc = rp_saxony.8.d
+	flavor = rp_saxony.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 5475 }
+
+	trigger = {
+		has_journal_entry = je_rp_saxon_germany
+		exists = c:SAX
+	}
+
+	option = {
+		name = rp_saxony.8.a
+		add_modifier = {
+			name = modifier_rp_saxon_leipzig_fair
+			days = normal_modifier_time
+		}
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_grievance
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_saxony.8.b
+		default_option = yes
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_goodwill
+				days = normal_modifier_time
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+# The Kapellmeister of Dresden
+rp_saxony.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.9.t
+	desc = rp_saxony.9.d
+	flavor = rp_saxony.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_art_gallery"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_saxon_germany
+		exists = c:SAX
+		game_date >= 1843.1.1
+		game_date < 1865.1.1
+	}
+
+	option = {
+		name = rp_saxony.9.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_saxon_dresden_opera
+			days = normal_modifier_time
+		}
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_goodwill
+				days = normal_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_saxony.9.b
+		c:SAX ?= {
+			add_modifier = {
+				name = modifier_rp_saxon_grievance
+				days = 730
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Root: a small German state. The Wettins offer it a place in their crown
+rp_saxony.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.10.t
+	desc = rp_saxony.10.d
+	flavor = rp_saxony.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = scope:rp_inviter
+		scope:rp_inviter ?= { has_journal_entry = je_rp_saxon_germany }
+		is_subject = no
+	}
+
+	option = {
+		name = rp_saxony.10.a
+		custom_tooltip = {
+			text = rp_saxon_invite_accept_tt
+			scope:rp_inviter ?= {
+				trigger_event = { id = rp_saxony.11 days = 7 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = {
+					scope:rp_inviter ?= { relations:root >= relations_threshold:amicable }
+				}
+				add = 25
+			}
+			modifier = {
+				trigger = { country_rank <= rank_value:insignificant_power }
+				add = 25
+			}
+			modifier = {
+				trigger = {
+					scope:rp_inviter ?= { var:rp_saxon_stage >= 2 }
+				}
+				add = 15
+			}
+			modifier = {
+				trigger = {
+					scope:rp_inviter ?= { var:rp_saxon_stage >= 3 }
+				}
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_saxony.10.b
+		default_option = yes
+		custom_tooltip = {
+			text = rp_saxon_invite_refuse_tt
+			scope:rp_inviter ?= {
+				trigger_event = { id = rp_saxony.12 days = 7 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A small state accepts
+rp_saxony.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.11.t
+	desc = rp_saxony.11.d
+	flavor = rp_saxony.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = c:SAX
+		rp_has_wettin_union = yes
+		exists = scope:rp_invited
+		scope:rp_invited ?= {
+			is_country_alive = yes
+			is_subject = no
+		}
+	}
+
+	option = {
+		name = rp_saxony.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_saxon_annex_tt
+			c:SAX = { annex = scope:rp_invited }
+			rp_saxon_count_regions = yes
+			c:SAX ?= { rp_saxon_refresh_loyalty = yes }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -10 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -5 }
+		}
+		ai_chance = {
+			base = 95
+		}
+	}
+
+	option = {
+		name = rp_saxony.11.b
+		scope:rp_invited ?= {
+			change_relations = { country = ROOT value = 20 }
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# A small state refuses
+rp_saxony.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.12.t
+	desc = rp_saxony.12.d
+	flavor = rp_saxony.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = scope:rp_invited
+	}
+
+	option = {
+		name = rp_saxony.12.a
+		default_option = yes
+		scope:rp_invited ?= {
+			change_relations = { country = ROOT value = -10 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The crown of Saint Wenceslas
+rp_saxony.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.13.t
+	desc = rp_saxony.13.d
+	flavor = rp_saxony.13.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_has_wettin_union = yes
+		rp_habsburg_holds_bohemia = yes
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_saxony.13.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_saxon_bohemia_kingdom_tt
+			set_variable = rp_saxon_bohemia_settled
+			rp_saxon_restore_bohemia = yes
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_arbiter
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -20 }
+		}
+		ai_chance = {
+			base = 90
+		}
+	}
+
+	option = {
+		name = rp_saxony.13.b
+		custom_tooltip = {
+			text = rp_saxon_bohemia_province_tt
+			set_variable = rp_saxon_bohemia_settled
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# A year with two courts
+rp_saxony.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_saxony.20.t
+	desc = rp_saxony.20.d
+	flavor = rp_saxony.20.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		c:GER ?= { rp_wettin_crown_in_union = yes }
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_saxony.20.a
+		default_option = yes
+		c:GER ?= {
+			add_modifier = {
+				name = modifier_rp_german_ministries
+				days = very_long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_sejm_grumbles
+			days = 730
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_saxony.20.b
+		c:GER ?= {
+			add_modifier = {
+				name = modifier_rp_german_governor
+				days = long_modifier_time
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_saxon_arbiter
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}

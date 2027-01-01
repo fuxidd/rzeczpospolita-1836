@@ -1,0 +1,41 @@
+﻿# Testing only. Available in the console when the game runs in debug mode. Pause the game first.
+plc_saxony_1 = {
+	args = 0
+	commands = {
+		"event rp_saxony_debug.1 PLC"
+	}
+	description = "Germany under the Wettins: take Thuringia and Hesse"
+}
+
+plc_saxony_2 = {
+	args = 0
+	commands = {
+		"event rp_saxony_debug.2 PLC"
+	}
+	description = "Germany under the Wettins: take the north"
+}
+
+plc_saxony_3 = {
+	args = 0
+	commands = {
+		"event rp_saxony_debug.3 PLC"
+	}
+	description = "Germany under the Wettins: take the south"
+}
+
+plc_saxony_4 = {
+	args = 0
+	commands = {
+		"event rp_saxony_debug.4 PLC"
+		"event rp_saxony_debug.5 PLC"
+	}
+	description = "Germany under the Wettins: take western Prussia and Holstein, learn Nationalism"
+}
+
+plc_saxony_bohemia = {
+	args = 0
+	commands = {
+		"event rp_saxony_debug.6 PLC"
+	}
+	description = "Germany under the Wettins: the Commonwealth takes Bohemia and Moravia"
+}

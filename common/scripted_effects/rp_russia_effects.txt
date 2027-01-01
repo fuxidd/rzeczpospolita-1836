@@ -1,0 +1,192 @@
+﻿# Used by the partition of Russia: events rp_russia
+
+# Scope: country. Claims a state region unless it is already ours
+rp_russia_claim = {
+	if = {
+		limit = {
+			NOT = { country_or_subject_owns_entire_state_region = $STATE$ }
+		}
+		s:$STATE$ = { add_claim = ROOT }
+	}
+}
+
+rp_russia_claim_all_rus = {
+	rp_russia_claim = { STATE = STATE_MOSCOW }
+	rp_russia_claim = { STATE = STATE_INGRIA }
+	rp_russia_claim = { STATE = STATE_SMOLENSK }
+	rp_russia_claim = { STATE = STATE_PSKOV }
+	rp_russia_claim = { STATE = STATE_NOVGOROD }
+	rp_russia_claim = { STATE = STATE_TVER }
+	rp_russia_claim = { STATE = STATE_YAROSLAVL }
+	rp_russia_claim = { STATE = STATE_KOSTROMA }
+	rp_russia_claim = { STATE = STATE_VOLOGDA }
+	rp_russia_claim = { STATE = STATE_NIZHNY_NOVGOROD }
+	rp_russia_claim = { STATE = STATE_RYAZAN }
+	rp_russia_claim = { STATE = STATE_TULA }
+	rp_russia_claim = { STATE = STATE_ORYOL }
+}
+
+# The part of a state held by OWNER goes to a nation, which is created when it does not exist yet
+rp_russia_free_state = {
+	if = {
+		limit = {
+			exists = c:$OWNER$
+			exists = s:$STATE$.region_state:$OWNER$
+		}
+		if = {
+			limit = { exists = c:$TAG$ }
+			s:$STATE$.region_state:$OWNER$ = { set_state_owner = c:$TAG$ }
+		}
+		else = {
+			create_country = {
+				tag = $TAG$
+				origin = c:$OWNER$
+				state = s:$STATE$.region_state:$OWNER$
+				on_created = {
+				}
+			}
+			c:$TAG$ ?= {
+				if = {
+					limit = { is_subject = yes }
+					make_independent = yes
+				}
+			}
+		}
+	}
+}
+
+# Every subject of the tsar becomes independent
+rp_russia_free_subjects = {
+	every_country = {
+		limit = { is_subject_of = c:RUS }
+		make_independent = yes
+	}
+}
+
+# The Baltic governorates were Russian provinces, not a nation. Estonia goes free, Livonia follows the Latvians
+rp_russia_dissolve_baltic_governorates = {
+	if = {
+		limit = {
+			c:UBD ?= { is_subject_of = c:RUS }
+		}
+		rp_russia_free_state = { STATE = STATE_TALINN TAG = EST OWNER = UBD }
+		rp_russia_free_state = { STATE = STATE_TARTU TAG = EST OWNER = UBD }
+		if = {
+			limit = {
+				NOT = { has_variable = rp_accord_latvian }
+			}
+			rp_russia_free_state = { STATE = STATE_RIGA TAG = LAT OWNER = UBD }
+		}
+		# Whatever is left joins the Commonwealth
+		c:UBD ?= {
+			every_scope_state = {
+				set_state_owner = ROOT
+			}
+		}
+	}
+}
+
+# The Russian-American Company falls to the new owner of the empire
+rp_russia_take_company = {
+	if = {
+		limit = {
+			c:ALK ?= { is_subject_of = c:RUS }
+		}
+		annex = c:ALK
+	}
+}
+
+# A Russia that survives as our puppet takes over its own provinces and company before its subjects go free
+rp_russia_absorb_provinces = {
+	c:RUS ?= {
+		if = {
+			limit = {
+				c:UBD ?= { is_subject_of = c:RUS }
+			}
+			annex = c:UBD
+		}
+		if = {
+			limit = {
+				c:ALK ?= { is_subject_of = c:RUS }
+			}
+			annex = c:ALK
+		}
+	}
+}
+
+# The non-Russian nations of the empire become independent. The Latvians stay with us once they have joined the union
+rp_russia_free_nations = {
+	rp_russia_dissolve_baltic_governorates = yes
+	rp_russia_take_company = yes
+	rp_russia_free_subjects = yes
+	rp_russia_free_state = { STATE = STATE_TALINN TAG = EST OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_TARTU TAG = EST OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_UUSIMAA TAG = FIN OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_ALAND TAG = FIN OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_WEST_KARELIA TAG = FIN OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_OSTROBOTHNIA TAG = FIN OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_KUOPIO TAG = FIN OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_OULU TAG = FIN OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_GREATER_CAUCASUS TAG = GEO OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_KARS TAG = GEO OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_ARMENIA TAG = ARM OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_AZERBAIJAN TAG = AZB OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_ELIZAVETPOL TAG = AZB OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_DAGESTAN TAG = DAG OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_NORTH_CAUCASUS TAG = CHC OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_KUBAN TAG = CIR OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_KALMYKIA TAG = KLM OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_SEMIRECHE TAG = KAZ OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_AKMOLINSK TAG = KAZ OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_URALSK TAG = KAZ OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_AKTOBE TAG = KAZ OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_SYRDARYA TAG = KAZ OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_UZBEKIA TAG = UZB OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_KHIVA TAG = UZB OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_TAJIKISTAN TAG = UZB OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_FERGANA TAG = KYR OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_KIRGHIZIA TAG = KYR OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_TURKMENIA TAG = TRC OWNER = RUS }
+	rp_russia_free_state = { STATE = STATE_MERZ TAG = TRC OWNER = RUS }
+	if = {
+		limit = {
+			NOT = { has_variable = rp_accord_latvian }
+		}
+		rp_russia_free_state = { STATE = STATE_RIGA TAG = LAT OWNER = RUS }
+	}
+}
+
+# Minor subjects fall together with the tsar, major powers go free
+rp_russia_annex_subjects = {
+	every_country = {
+		limit = {
+			is_subject_of = c:RUS
+			country_rank < rank_value:major_power
+		}
+		save_temporary_scope_as = rp_russian_subject
+		make_independent = yes
+		ROOT = { annex = scope:rp_russian_subject }
+	}
+	rp_russia_free_subjects = yes
+}
+
+# The other powers react to the partition
+rp_russia_powers_react = {
+	every_country = {
+		limit = {
+			country_rank >= rank_value:great_power
+			NOT = { this = ROOT }
+			NOT = { c:RUS ?= this }
+		}
+		change_relations = { country = ROOT value = $VALUE$ }
+	}
+}
+
+# Scope: country. Called every week by je_rp_unite_ruthenia and every month by rp_russia_upkeep
+rp_russia_check_ruthenia = {
+	if = {
+		limit = { rp_can_proclaim_ruthenia = yes }
+		set_variable = rp_ruthenia_united
+		trigger_event = { id = rp_russia.1 popup = yes }
+	}
+}

@@ -1,0 +1,40 @@
+﻿# Scope: political movement. Movements that want to do away with the king
+rp_crisis_movement_is_republican = {
+	OR = {
+		is_political_movement_type = movement_radical
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_communist
+		is_political_movement_type = movement_anarchist
+	}
+}
+
+# Scope: country. The magnates lead the opposition, the republicans are not organized yet
+rp_crisis_magnates_lead = {
+	NOT = { has_variable = rp_crisis_republicans_backed }
+	ig:ig_landowners ?= {
+		ig_approval < 0
+		ig_counts_as_marginal = no
+	}
+	NOT = {
+		any_political_movement = {
+			rp_crisis_movement_is_republican = yes
+			political_movement_radicalism >= 0.5
+		}
+	}
+}
+
+# Scope: country. A republic that the founding event can shape
+rp_crisis_has_republic_law = {
+	OR = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_parliamentary_republic
+	}
+}
+
+# Scope: country. A revolution is growing or already being fought
+rp_crisis_revolution_ongoing = {
+	OR = {
+		any_civil_war = { is_civil_war_type = revolution }
+		any_enemy_in_war = { is_revolutionary = yes }
+	}
+}

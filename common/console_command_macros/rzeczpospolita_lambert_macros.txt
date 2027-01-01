@@ -1,0 +1,48 @@
+﻿# Testing only. Available in the console when the game runs in debug mode. Pause the game first.
+plc_lambert_council = {
+	args = 0
+	commands = {
+		"event rp_lambert.1 PLC"
+	}
+	description = "Hotel Lambert: open the royal council at once"
+}
+
+plc_lambert_ready = {
+	args = 0
+	commands = {
+		"event rp_lambert_debug.1 PLC"
+	}
+	description = "Hotel Lambert: both risings are ready"
+}
+
+plc_lambert_free = {
+	args = 0
+	commands = {
+		"event rp_lambert_debug.2 PLC"
+	}
+	description = "Hotel Lambert: Bulgaria and Georgia win at once"
+}
+
+plc_lambert_league = {
+	args = 0
+	commands = {
+		"event rp_lambert_debug.3 PLC"
+	}
+	description = "Hotel Lambert: the free nations join the League"
+}
+
+plc_lambert_note = {
+	args = 0
+	commands = {
+		"event rp_lambert_debug.4 PLC"
+	}
+	description = "Hotel Lambert: full suspicion of the two courts"
+}
+
+plc_lambert_london = {
+	args = 0
+	commands = {
+		"event rp_lambert_debug.5 PLC"
+	}
+	description = "Hotel Lambert: full support in London"
+}

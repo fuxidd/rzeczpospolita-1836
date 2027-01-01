@@ -1,0 +1,14 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_russia_upkeep }
+}
+
+# Covers a union that already held every Ruthenian land before je_rp_unite_ruthenia could activate
+rp_russia_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = rp_accord_ruthenian
+	}
+	effect = {
+		rp_russia_check_ruthenia = yes
+	}
+}

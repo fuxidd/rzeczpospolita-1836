@@ -1,0 +1,408 @@
+﻿# A Czartoryski wears the Polish crown. Opened by event rp_lambert.1
+
+# The secret diplomacy of the crown: two nations are prepared for a rising
+je_rp_lambert_network = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = rp_lambert_balkans_bar
+	scripted_progress_bar = rp_lambert_caucasus_bar
+	scripted_progress_bar = rp_lambert_suspicion_bar
+
+	scripted_button = rp_lambert_raise_balkans_button
+	scripted_button = rp_lambert_raise_caucasus_button
+	scripted_button = rp_lambert_belgrade_button
+	scripted_button = rp_lambert_circassia_button
+	scripted_button = rp_lambert_salon_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_lambert_network_status_rising
+				trigger = {
+					rp_lambert_rising_ongoing = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_network_status_suspicion
+				trigger = {
+					je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_suspicion_bar)" >= 70 }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_network_status_ready
+				trigger = {
+					OR = {
+						AND = {
+							NOT = { has_variable = rp_lambert_balkans }
+							je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_balkans_bar)" >= 100 }
+						}
+						AND = {
+							NOT = { has_variable = rp_lambert_caucasus }
+							je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_caucasus_bar)" >= 100 }
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_network_status
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	# Amber: still held by the empire. Blue: free
+	map_color = {
+		if = {
+			limit = { rp_lambert_state_is_oppressed = yes }
+			value = "russification_amber"
+		}
+		else_if = {
+			limit = { rp_lambert_state_is_front = yes }
+			value = "russification_blue"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = { rp_lambert_state_is_oppressed = yes }
+			custom_tooltip_no_bullet = rp_lambert_map_oppressed_tt
+		}
+		else_if = {
+			limit = { rp_lambert_state_is_front = yes }
+			custom_tooltip_no_bullet = rp_lambert_map_free_tt
+		}
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_variable = rp_lambert_note }
+					je:je_rp_lambert_network ?= { "scripted_bar_progress(rp_lambert_suspicion_bar)" >= 100 }
+				}
+				# Keeps the event from being sent again while it waits for an answer
+				set_variable = { name = rp_lambert_note days = 180 }
+				trigger_event = { id = rp_lambert.9 popup = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			rp_lambert_check_fronts = yes
+		}
+		random_events = {
+			72 = 0
+			4 = rp_lambert.2
+			4 = rp_lambert.3
+			4 = rp_lambert.4
+			4 = rp_lambert.5
+			4 = rp_lambert.6
+			4 = rp_lambert.7
+			4 = rp_lambert.8
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_lambert_network_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_lambert_network_goal_tt
+				rp_lambert_fronts_settled = yes
+				rp_lambert_fronts_lost = no
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_lambert_network_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_lambert_network_failed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_lambert_network_fail_tt
+				OR = {
+					rp_lambert_on_throne = no
+					is_subject = yes
+					rp_lambert_fronts_lost = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_lambert_network_fail_effect_tt
+				set_variable = rp_lambert_closed
+			}
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# The League of Nations against the two black eagles. Opened by the first nation that breaks free
+je_rp_lambert_league = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = rp_lambert_proclaim_button
+	scripted_button = rp_lambert_invite_button
+	scripted_button = rp_lambert_treasury_button
+
+	current_value = {
+		value = rp_lambert_progress
+	}
+
+	goal_add_value = {
+		value = rp_lambert_left
+	}
+
+	progressbar = yes
+
+	progress_desc = je_rp_lambert_league_progress
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_lambert_league_status_ready
+				trigger = {
+					rp_lambert_members >= rp_lambert_league_goal
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_league_status_invite
+				trigger = {
+					any_country = { rp_lambert_can_be_invited = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_league_status
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	# Blue: the Commonwealth and the League. Amber: the two black eagles
+	map_color = {
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						rp_is_commonwealth = yes
+						has_variable = rp_lambert_member
+					}
+				}
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				owner ?= { rp_lambert_black_eagle = yes }
+			}
+			value = "russification_amber"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				owner ?= {
+					OR = {
+						rp_is_commonwealth = yes
+						has_variable = rp_lambert_member
+					}
+				}
+			}
+			custom_tooltip_no_bullet = rp_lambert_map_league_tt
+		}
+		else_if = {
+			limit = {
+				owner ?= { rp_lambert_black_eagle = yes }
+			}
+			custom_tooltip_no_bullet = rp_lambert_map_eagle_tt
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			84 = 0
+			4 = rp_lambert.23
+			4 = rp_lambert.24
+			4 = rp_lambert.25
+			4 = rp_lambert.26
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_lambert_league_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_lambert_league_goal_tt
+				has_variable = rp_lambert_league_proclaimed
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_lambert_league_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_lambert_league_failed
+		trigger = {
+			custom_tooltip = {
+				text = rp_lambert_fail_tt
+				OR = {
+					rp_lambert_on_throne = no
+					is_subject = yes
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = {
+				text = je_rp_lambert_league_fail_effect_tt
+				rp_lambert_clear_reign = yes
+			}
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 100
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# London, the first patron of the Czartoryskis and the most careful one. Opened by the royal council, whatever it decides
+je_rp_lambert_london = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = rp_lambert_london_bar
+
+	scripted_button = rp_lambert_dinner_button
+	scripted_button = rp_lambert_portfolio_button
+	scripted_button = rp_lambert_trade_button
+	scripted_button = rp_lambert_credit_button
+	scripted_button = rp_lambert_guarantee_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_lambert_london_status_ready
+				trigger = {
+					je:je_rp_lambert_london ?= { "scripted_bar_progress(rp_lambert_london_bar)" >= 100 }
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_london_status_rivalry
+				trigger = {
+					exists = c:RUS
+					rp_lambert_london_fears_tsar = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_london_status_caution
+				trigger = {
+					exists = c:RUS
+					rp_lambert_london_likes_tsar = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_rp_lambert_london_status
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			85 = 0
+			5 = rp_lambert.43
+			5 = rp_lambert.44
+			5 = rp_lambert.45
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_lambert_london_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_lambert_london_goal_tt
+				has_variable = rp_lambert_london_answered
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_lambert_london_effect_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_rp_lambert_london_failed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_lambert_london_fail_tt
+				OR = {
+					rp_lambert_on_throne = no
+					is_subject = yes
+					rp_lambert_london_reachable = no
+				}
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_lambert_london_fail_effect_tt
+		}
+	}
+
+	transferable = no
+	can_revolution_inherit = no
+
+	weight = 90
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

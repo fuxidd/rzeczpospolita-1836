@@ -1,0 +1,130 @@
+﻿# Used by the unification of Germany under the Wettins
+
+# Whole state regions needed for each step
+rp_saxon_north_goal = 2
+rp_saxon_south_goal = 4
+rp_saxon_prussia_goal = 7
+rp_saxon_goal_undecided = 13
+rp_saxon_goal_without_oder = 12
+rp_saxon_goal_with_oder = 10
+
+# Scope: the Commonwealth. Depends on who receives the lands on the Oder, see rp_recovered.11
+rp_saxon_germany_goal = {
+	value = rp_saxon_goal_undecided
+	if = {
+		limit = { var:rp_oder_choice ?= flag:poland }
+		value = rp_saxon_goal_without_oder
+	}
+	else_if = {
+		limit = { var:rp_oder_choice ?= flag:saxony }
+		value = rp_saxon_goal_with_oder
+	}
+}
+
+# Scope: the Wettin crown. Goal regions it holds whole, 0 to 18
+rp_saxon_regions_held = {
+	value = 0
+	if = {
+		limit = { owns_entire_state_region = STATE_SAXONY }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_HESSE }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_HANNOVER }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_BRUNSWICK }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_MECKLENBURG }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_ELBE }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_FRANCONIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_BAVARIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_WURTTEMBERG }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_BADEN }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_ANHALT }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_WESTPHALIA }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_RUHR }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_NORTH_RHINE }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_RHINELAND }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_SCHLESWIG_HOLSTEIN }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_BRANDENBURG }
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_POMERANIA }
+		add = 1
+	}
+}
+
+# Scope: the Wettin crown. German lands in which it holds anything at all. Saxony itself counts once it is whole
+rp_saxon_lands_held = {
+	value = 0
+	every_scope_state = {
+		limit = {
+			rp_state_can_go_to_saxony = yes
+			NOT = { state_region = s:STATE_SAXONY }
+		}
+		add = 1
+	}
+	if = {
+		limit = { owns_entire_state_region = STATE_SAXONY }
+		add = 1
+	}
+}
+
+# Scope: the Commonwealth. The last count, refreshed every week by the journal entry
+rp_saxon_progress_value = {
+	value = 0
+	if = {
+		limit = { has_variable = rp_saxon_progress }
+		add = var:rp_saxon_progress
+	}
+}
+
+rp_saxon_progress_left = {
+	value = rp_saxon_germany_goal
+	subtract = rp_saxon_progress_value
+	min = 0
+}

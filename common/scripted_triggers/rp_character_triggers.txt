@@ -1,0 +1,8 @@
+﻿# Countries whose politics, army and companies use the Polish historical figures
+rp_is_polish_state = {
+	OR = {
+		c:PLC ?= this
+		c:RZC ?= this
+		c:POL ?= this
+	}
+}

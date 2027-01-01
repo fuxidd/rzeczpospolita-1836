@@ -1,0 +1,44 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_nations_house_upkeep rp_nations_upkeep }
+}
+
+rp_nations_house_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		rp_nations_house_is_wrong = yes
+	}
+	effect = {
+		rp_nations_correct_house = yes
+	}
+}
+
+rp_nations_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = rp_nations_path
+	}
+	effect = {
+		rp_nations_sync_cultures = yes
+		if = {
+			limit = { has_variable = rp_unitary_proclaimed }
+			rp_nations_polonise_states = yes
+		}
+	}
+}
+
+on_half_yearly_pulse_country = {
+	on_actions = { rp_nations_resistance }
+}
+
+rp_nations_resistance = {
+	trigger = {
+		rp_is_commonwealth = yes
+		OR = {
+			rp_unification_under_way = yes
+			has_journal_entry = je_rp_polish_homelands
+		}
+	}
+	effect = {
+		rp_nations_pressure = yes
+	}
+}

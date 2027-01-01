@@ -1,0 +1,14 @@
+{
+  "name": "Rzeczpospolita 1836",
+  "id": "rzeczpospolita_1836",
+  "version": "0.1.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Alternatywna Rzeczpospolita pod boczną linią Habsburgów",
+  "tags": [
+    "Alternative History"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

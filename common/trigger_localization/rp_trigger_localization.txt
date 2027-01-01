@@ -1,0 +1,5 @@
+﻿# The base game has no text for a comparison of a country variable
+country_var_equal = {
+	global = TRIGGER_RP_COUNTRY_VAR_EQUAL
+	global_not = TRIGGER_RP_COUNTRY_VAR_EQUAL_NOT
+}

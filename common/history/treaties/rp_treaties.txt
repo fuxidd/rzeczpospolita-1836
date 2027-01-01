@@ -1,0 +1,17 @@
+﻿TREATIES = {
+	create_treaty = {
+		name = treaty_name_rp_vienna
+		first_country = c:PLC
+		second_country = c:AUS
+
+		is_draft = no
+		entered_into_force_on = 1815.10.26
+		binding_period = { years = 35 }
+
+		articles_to_create = {
+			{
+				article = defensive_pact
+			}
+		}
+	}
+}

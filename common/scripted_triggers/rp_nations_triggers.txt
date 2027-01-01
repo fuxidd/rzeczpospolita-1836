@@ -1,0 +1,187 @@
+﻿rp_is_commonwealth = {
+	OR = {
+		c:PLC ?= this
+		c:RZC ?= this
+	}
+}
+
+# The Napoleonic and the Saxon court want one centralized kingdom
+rp_king_favours_unitary = {
+	OR = {
+		var:rp_nations_house ?= flag:bonaparte
+		var:rp_nations_house ?= flag:wettyn
+	}
+}
+
+# A Bonaparte does not ask. He decides for the unitary state himself
+rp_king_forces_unitary = {
+	var:rp_nations_house ?= flag:bonaparte
+}
+
+# Czartoryski and the Habsburgs would rather share power between the nations
+rp_king_favours_federation = {
+	OR = {
+		var:rp_nations_house ?= flag:czartoryski
+		var:rp_nations_house ?= flag:habsburg
+	}
+}
+
+# Scope: state. Can receive Polish settlers
+rp_state_needs_settlers = {
+	is_incorporated = yes
+	culture_percent_state = {
+		target = cu:polish
+		value < rp_homeland_polish_share
+	}
+	NOT = { has_modifier = modifier_rp_borderland_settlement }
+	rp_state_is_under_recovery = no
+}
+
+# Scope: state. Mostly Polish, sends settlers
+rp_state_is_heartland = {
+	is_incorporated = yes
+	culture_percent_state = {
+		target = cu:polish
+		value >= rp_heartland_polish_share
+	}
+}
+
+# Scope: state. Poles are numerous enough and the state is calm, but it is not yet a Polish homeland
+rp_state_can_become_homeland = {
+	is_incorporated = yes
+	turmoil < 0.25
+	culture_percent_state = {
+		target = cu:polish
+		value >= rp_homeland_claim_share
+	}
+	state_region = {
+		NOT = { is_homeland = cu:polish }
+	}
+	rp_state_is_under_recovery = no
+}
+
+# Scope: state. The same, but Poles are the majority. The commission declares such states by itself when it closes
+rp_state_can_become_undisputed_homeland = {
+	rp_state_can_become_homeland = yes
+	culture_percent_state = {
+		target = cu:polish
+		value >= rp_homeland_polish_share
+	}
+}
+
+# Scope: state. One of the mixed homelands of 1836 where Poles are still a minority
+rp_state_is_contested_homeland = {
+	OR = {
+		state_region = s:STATE_VILNIUS
+		state_region = s:STATE_BREST
+		state_region = s:STATE_EAST_GALICIA
+	}
+	culture_percent_state = {
+		target = cu:polish
+		value < rp_homeland_polish_share
+	}
+}
+
+# Scope: country. Holds enough Ruthenian land to speak for Ruthenia
+rp_holds_ruthenia = {
+	any_scope_state = {
+		is_incorporated = yes
+		state_region = {
+			OR = {
+				is_homeland = cu:ukrainian
+				is_homeland = cu:byelorussian
+			}
+		}
+		count >= 2
+	}
+}
+
+rp_holds_latvia = {
+	any_scope_state = {
+		is_incorporated = yes
+		state_region = { is_homeland = cu:latvian }
+	}
+}
+
+rp_holds_silesia = {
+	any_scope_state = {
+		is_incorporated = yes
+		state_region = { is_homeland = cu:silesian }
+	}
+}
+
+# Scope: country. An elected king reigns, but the court has been remembered as someone else's
+rp_nations_house_is_wrong = {
+	OR = {
+		has_modifier = modifier_plc_wettyn_rule
+		has_modifier = modifier_plc_czartoryski_rule
+		has_modifier = modifier_plc_bonaparte_rule
+	}
+	OR = {
+		var:rp_nations_house ?= flag:other
+		var:rp_nations_house ?= flag:habsburg
+		var:rp_empire_house ?= flag:other
+		var:rp_empire_house ?= flag:habsburg
+	}
+}
+
+# The unification commission sits only in a country that already thinks in terms of nations. Campaigns in which the entry
+# was opened before nationalism keep their progress, but the work stands still until then
+rp_unification_under_way = {
+	has_journal_entry = je_rp_unitary_poland
+	has_technology_researched = nationalism
+}
+
+# Scope: state. A minority lives here in its own homeland
+rp_state_is_minority_homeland = {
+	state_region = {
+		OR = {
+			is_homeland = cu:lithuanian
+			is_homeland = cu:ukrainian
+			is_homeland = cu:byelorussian
+			is_homeland = cu:latvian
+			is_homeland = cu:north_german
+			is_homeland = cu:silesian
+			is_homeland = cu:sorb
+		}
+	}
+}
+
+# Scope: country. Nowhere in the mixed homelands are Poles a minority, and no state waits to be declared
+rp_homelands_are_settled = {
+	NOT = {
+		any_scope_state = {
+			OR = {
+				rp_state_is_contested_homeland = yes
+				rp_state_can_become_homeland = yes
+			}
+		}
+	}
+}
+
+# Scope: country. Every incorporated state is a Polish homeland already
+rp_homelands_nothing_left = {
+	NOT = {
+		any_scope_state = {
+			is_incorporated = yes
+			rp_state_is_under_recovery = no
+			state_region = {
+				NOT = { is_homeland = cu:polish }
+			}
+		}
+	}
+}
+
+# Scope: country. A nation within our borders has not concluded its accord yet
+rp_federation_nation_waits = {
+	OR = {
+		AND = {
+			rp_holds_latvia = yes
+			NOT = { has_variable = rp_accord_latvian }
+		}
+		AND = {
+			rp_holds_silesia = yes
+			NOT = { has_variable = rp_accord_silesian }
+		}
+	}
+}

@@ -1,0 +1,2276 @@
+﻿# Events of je_rp_lambert_network and je_rp_lambert_league
+namespace = rp_lambert
+
+# The royal council. The king decides whether the crown may have a secret
+rp_lambert.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.1.t
+	desc = rp_lambert.1.d
+	flavor = rp_lambert.1.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		rp_lambert_on_throne = yes
+		NOR = {
+			has_variable = rp_lambert_opened
+			has_variable = rp_lambert_closed
+		}
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_lambert.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_network_opens_tt
+			rp_lambert_open_network = yes
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_opens_tt
+			rp_lambert_open_london = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_council
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 75
+		}
+	}
+
+	option = {
+		name = rp_lambert.1.b
+		custom_tooltip = {
+			text = rp_lambert_declined_tt
+			set_variable = rp_lambert_closed
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_opens_tt
+			rp_lambert_open_london = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_open_diplomacy
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = 15 }
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+# A British schooner off the Circassian coast
+rp_lambert.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.2.t
+	desc = rp_lambert.2.d
+	flavor = rp_lambert.2.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitators_sneaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_caucasus }
+		exists = c:RUS
+		exists = c:GBR
+	}
+
+	option = {
+		name = rp_lambert.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_caucasus_gain_15_tt
+			rp_lambert_add_caucasus = { VALUE = 15 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_10_tt
+			rp_lambert_add_suspicion = { VALUE = 10 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.2.b
+		custom_tooltip = {
+			text = rp_lambert_caucasus_gain_5_tt
+			rp_lambert_add_caucasus = { VALUE = 5 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_press
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_london }
+			custom_tooltip = {
+				text = rp_lambert_london_gain_10_tt
+				rp_lambert_add_london = { VALUE = 10 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Czajkowski wants to raise Cossacks for the sultan
+rp_lambert.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.3.t
+	desc = rp_lambert.3.d
+	flavor = rp_lambert.3.f
+
+	duration = 3
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_balkans }
+		exists = c:TUR
+	}
+
+	option = {
+		name = rp_lambert.3.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_cossacks
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 35 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_5_tt
+			rp_lambert_add_suspicion = { VALUE = 5 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.3.b
+		custom_tooltip = {
+			text = rp_lambert_balkans_gain_15_tt
+			rp_lambert_add_balkans = { VALUE = 15 }
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -10 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_5_tt
+			rp_lambert_add_suspicion = { VALUE = 5 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Garasanin and the draft for Serbia
+rp_lambert.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.4.t
+	desc = rp_lambert.4.d
+	flavor = rp_lambert.4.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_balkans }
+		exists = c:SER
+	}
+
+	option = {
+		name = rp_lambert.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_balkans_gain_15_tt
+			rp_lambert_add_balkans = { VALUE = 15 }
+		}
+		if = {
+			limit = { exists = c:SER }
+			change_relations = { country = c:SER value = 25 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.4.b
+		custom_tooltip = {
+			text = rp_lambert_balkans_gain_8_tt
+			rp_lambert_add_balkans = { VALUE = 8 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_5_tt
+			rp_lambert_add_suspicion = { VALUE = -5 }
+		}
+		if = {
+			limit = { exists = c:SER }
+			change_relations = { country = c:SER value = 5 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_council
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Mickiewicz wants to lead a legion to the Balkans
+rp_lambert.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.5.t
+	desc = rp_lambert.5.d
+	flavor = rp_lambert.5.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/bicorne_hat.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_balkans }
+		game_date < 1856.1.1
+	}
+
+	option = {
+		name = rp_lambert.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_balkans_gain_15_tt
+			rp_lambert_add_balkans = { VALUE = 15 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_8_tt
+			rp_lambert_add_suspicion = { VALUE = 8 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_legion
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = -15 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.5.b
+		custom_tooltip = {
+			text = rp_lambert_balkans_loss_5_tt
+			rp_lambert_add_balkans = { VALUE = -5 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_poet_scolded
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 10 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# A spy in the salon
+rp_lambert.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.6.t
+	desc = rp_lambert.6.d
+	flavor = rp_lambert.6.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		exists = c:RUS
+	}
+
+	option = {
+		name = rp_lambert.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_20_tt
+			rp_lambert_add_suspicion = { VALUE = -20 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_spy_turned
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.6.b
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_10_tt
+			rp_lambert_add_suspicion = { VALUE = -10 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_spies_expelled
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Chopin plays at the ball
+rp_lambert.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.7.t
+	desc = rp_lambert.7.d
+	flavor = rp_lambert.7.f
+
+	duration = 3
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		exists = c:FRA
+		game_date < 1849.10.1
+	}
+
+	option = {
+		name = rp_lambert.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_10_tt
+			rp_lambert_add_suspicion = { VALUE = -10 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_chopin
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.7.b
+		custom_tooltip = {
+			text = rp_lambert_balkans_gain_5_tt
+			rp_lambert_add_balkans = { VALUE = 5 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_caucasus_gain_5_tt
+			rp_lambert_add_caucasus = { VALUE = 5 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_5_tt
+			rp_lambert_add_suspicion = { VALUE = 5 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 10 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A resolution in the House of Commons
+rp_lambert.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.8.t
+	desc = rp_lambert.8.d
+	flavor = rp_lambert.8.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_caucasus }
+		exists = c:GBR
+	}
+
+	option = {
+		name = rp_lambert.8.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_caucasus_gain_10_tt
+			rp_lambert_add_caucasus = { VALUE = 10 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_10_tt
+			rp_lambert_add_suspicion = { VALUE = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 25 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -15 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_london }
+			custom_tooltip = {
+				text = rp_lambert_london_gain_8_tt
+				rp_lambert_add_london = { VALUE = 8 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.8.b
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_10_tt
+			rp_lambert_add_suspicion = { VALUE = -10 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_press
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_london }
+			custom_tooltip = {
+				text = rp_lambert_london_gain_5_tt
+				rp_lambert_add_london = { VALUE = 5 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The note of the two courts
+rp_lambert.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.9.t
+	desc = rp_lambert.9.d
+	flavor = rp_lambert.9.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_imperial_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+	}
+
+	option = {
+		name = rp_lambert.9.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_80_tt
+			rp_lambert_add_suspicion = { VALUE = -80 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_balkans_loss_10_tt
+			rp_lambert_add_balkans = { VALUE = -10 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_caucasus_loss_10_tt
+			rp_lambert_add_caucasus = { VALUE = -10 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_exposed
+			days = normal_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_note
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.9.b
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_60_tt
+			rp_lambert_add_suspicion = { VALUE = -60 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_defiant
+			days = normal_modifier_time
+		}
+		change_infamy = 10
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -40 }
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -40 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_note
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Bulgaria is ready
+rp_lambert.10 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.10.t
+	desc = rp_lambert.10.d
+	flavor = rp_lambert.10.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_balkans }
+		rp_lambert_balkans_oppressed = yes
+	}
+
+	option = {
+		name = rp_lambert.10.a
+		trigger = {
+			is_subject = no
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			NOT = {
+				c:TUR ?= { has_truce_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = rp_lambert_rising_balkans_tt
+			save_scope_as = rp_lambert_host
+			rp_lambert_raise_balkans = yes
+		}
+		custom_tooltip = {
+			text = rp_lambert_we_join_tt
+			rp_lambert_back_rising = { COUNTRY = scope:rp_lambert_host TAG = BUL }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_campaign
+			days = 1825
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_30_tt
+			rp_lambert_add_suspicion = { VALUE = 30 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+
+	option = {
+		name = rp_lambert.10.b
+		trigger = {
+			always = yes
+		}
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_rising_balkans_tt
+			save_scope_as = rp_lambert_host
+			rp_lambert_raise_balkans = yes
+		}
+		c:BUL ?= {
+			add_modifier = {
+				name = modifier_rp_lambert_volunteers
+				days = 1825
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_medium
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_20_tt
+			rp_lambert_add_suspicion = { VALUE = 20 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.10.c
+		trigger = {
+			c:TUR ?= {
+				is_player = no
+				is_subject = no
+				relations:root >= relations_threshold:cordial
+			}
+		}
+		custom_tooltip = {
+			text = rp_lambert_porte_tt
+			rp_lambert_bargain_with_porte = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_liberator
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 30 }
+		}
+		if = {
+			limit = { exists = c:SER }
+			change_relations = { country = c:SER value = -15 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_league_opens_tt
+			rp_lambert_open_league = yes
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.10.e
+		custom_tooltip = {
+			text = rp_lambert_wait_tt
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# Georgia is ready
+rp_lambert.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.11.t
+	desc = rp_lambert.11.d
+	flavor = rp_lambert.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_network
+		NOT = { has_variable = rp_lambert_caucasus }
+		rp_lambert_caucasus_oppressed = yes
+	}
+
+	option = {
+		name = rp_lambert.11.a
+		trigger = {
+			is_subject = no
+			is_at_war = no
+			is_diplomatic_play_committed_participant = no
+			NOT = {
+				c:RUS ?= { has_truce_with = ROOT }
+			}
+		}
+		custom_tooltip = {
+			text = rp_lambert_rising_caucasus_tt
+			save_scope_as = rp_lambert_host
+			rp_lambert_raise_caucasus = yes
+		}
+		custom_tooltip = {
+			text = rp_lambert_we_join_tt
+			rp_lambert_back_rising = { COUNTRY = scope:rp_lambert_host TAG = GEO }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_campaign
+			days = 1825
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_30_tt
+			rp_lambert_add_suspicion = { VALUE = 30 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+
+	option = {
+		name = rp_lambert.11.b
+		trigger = {
+			always = yes
+		}
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_rising_caucasus_tt
+			save_scope_as = rp_lambert_host
+			rp_lambert_raise_caucasus = yes
+		}
+		c:GEO ?= {
+			add_modifier = {
+				name = modifier_rp_lambert_volunteers
+				days = 1825
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_medium
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_gain_20_tt
+			rp_lambert_add_suspicion = { VALUE = 20 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.11.c
+		custom_tooltip = {
+			text = rp_lambert_wait_tt
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# Bulgaria is free
+rp_lambert.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.13.t
+	desc = rp_lambert.13.d
+	flavor = rp_lambert.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		var:rp_lambert_balkans ?= flag:free
+	}
+
+	option = {
+		name = rp_lambert.13.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_league_opens_tt
+			rp_lambert_open_league = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_liberator
+			days = long_modifier_time
+		}
+		c:BUL ?= {
+			change_relations = { country = ROOT value = 40 }
+		}
+		add_loyalists = {
+			culture = cu:polish
+			value = small_radicals
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.13.b
+		custom_tooltip = {
+			text = rp_lambert_league_opens_tt
+			rp_lambert_open_league = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_arbiter
+			days = long_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_20_tt
+			rp_lambert_add_suspicion = { VALUE = -20 }
+		}
+		if = {
+			limit = { exists = c:TUR }
+			change_relations = { country = c:TUR value = 15 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Georgia is free
+rp_lambert.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.14.t
+	desc = rp_lambert.14.d
+	flavor = rp_lambert.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		var:rp_lambert_caucasus ?= flag:free
+	}
+
+	option = {
+		name = rp_lambert.14.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_league_opens_tt
+			rp_lambert_open_league = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_liberator
+			days = long_modifier_time
+		}
+		c:GEO ?= {
+			change_relations = { country = ROOT value = 40 }
+		}
+		add_loyalists = {
+			culture = cu:polish
+			value = small_radicals
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.14.b
+		custom_tooltip = {
+			text = rp_lambert_league_opens_tt
+			rp_lambert_open_league = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_arbiter
+			days = long_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_lambert_suspicion_loss_20_tt
+			rp_lambert_add_suspicion = { VALUE = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 15 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A rising has been crushed. scope: rp_lambert_lost_front says which one
+rp_lambert.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.16.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_lambert.16.d_balkans
+				trigger = { var:rp_lambert_lost_front ?= flag:balkans }
+			}
+			triggered_desc = {
+				desc = rp_lambert.16.d_caucasus
+				trigger = { var:rp_lambert_lost_front ?= flag:caucasus }
+			}
+			triggered_desc = {
+				desc = rp_lambert.16.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_lambert.16.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_before_the_battle"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_lambert_lost_front
+	}
+
+	option = {
+		name = rp_lambert.16.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_restart_tt
+			if = {
+				limit = { var:rp_lambert_lost_front ?= flag:balkans }
+				remove_variable = rp_lambert_balkans
+				rp_lambert_add_balkans = { VALUE = -70 }
+			}
+			if = {
+				limit = { var:rp_lambert_lost_front ?= flag:caucasus }
+				remove_variable = rp_lambert_caucasus
+				rp_lambert_add_caucasus = { VALUE = -70 }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_forsaken
+			days = normal_modifier_time
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_lost_front
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.16.b
+		custom_tooltip = {
+			text = rp_lambert_front_closed_tt
+			remove_variable = rp_lambert_lost_front
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_open_diplomacy
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Root: the invited nation. The Commonwealth proposes a league of nations
+rp_lambert.20 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.20.t
+	desc = rp_lambert.20.d
+	flavor = rp_lambert.20.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		exists = scope:rp_lambert_host
+		rp_lambert_nation_is_free = yes
+	}
+
+	option = {
+		name = rp_lambert.20.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_accept_tt
+			scope:rp_lambert_host ?= {
+				trigger_event = { id = rp_lambert.21 days = 7 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { has_variable = rp_lambert_liberated }
+				add = 100
+			}
+			modifier = {
+				trigger = {
+					scope:rp_lambert_host ?= { relations:root >= relations_threshold:amicable }
+				}
+				add = 60
+			}
+			modifier = {
+				trigger = {
+					scope:rp_lambert_host ?= { country_rank >= rank_value:great_power }
+				}
+				add = 20
+			}
+			modifier = {
+				trigger = {
+					c:GBR ?= this
+					scope:rp_lambert_host ?= { has_modifier = modifier_rp_lambert_patron }
+				}
+				add = 80
+			}
+		}
+	}
+
+	option = {
+		name = rp_lambert.20.b
+		custom_tooltip = {
+			text = rp_lambert_refuse_tt
+			set_variable = { name = rp_lambert_refused days = 1095 }
+			scope:rp_lambert_host ?= {
+				trigger_event = { id = rp_lambert.22 days = 7 popup = yes }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A nation joins the League
+rp_lambert.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.21.t
+	desc = rp_lambert.21.d
+	flavor = rp_lambert.21.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+		exists = scope:rp_lambert_invited
+		scope:rp_lambert_invited ?= { rp_lambert_nation_is_free = yes }
+	}
+
+	option = {
+		name = rp_lambert.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_joined_tt
+			rp_lambert_join_league = yes
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# A nation refuses
+rp_lambert.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.22.t
+	desc = rp_lambert.22.d
+	flavor = rp_lambert.22.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+		exists = scope:rp_lambert_invited
+	}
+
+	option = {
+		name = rp_lambert.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_ask_later_tt
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# Two members quarrel over one valley
+rp_lambert.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.23.t
+	desc = rp_lambert.23.d
+	flavor = rp_lambert.23.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 3650 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+		rp_lambert_members >= 2
+	}
+
+	option = {
+		name = rp_lambert.23.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_arbiter
+			days = normal_modifier_time
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.23.b
+		add_modifier = {
+			name = modifier_rp_lambert_quarrel
+			days = 730
+		}
+		custom_tooltip = {
+			text = rp_lambert_members_cooler_tt
+			every_country = {
+				limit = { has_variable = rp_lambert_member }
+				change_relations = { country = ROOT value = -10 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A common staff or a common market
+rp_lambert.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.24.t
+	desc = rp_lambert.24.d
+	flavor = rp_lambert.24.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+		rp_lambert_members >= 1
+	}
+
+	option = {
+		name = rp_lambert.24.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_common_staff
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.24.b
+		add_modifier = {
+			name = modifier_rp_lambert_common_market
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The tsar offers a bargain
+rp_lambert.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.25.t
+	desc = rp_lambert.25.d
+	flavor = rp_lambert.25.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_imperial_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+		exists = c:RUS
+	}
+
+	option = {
+		name = rp_lambert.25.a
+		default_option = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_members_warmer_tt
+			every_country = {
+				limit = { has_variable = rp_lambert_member }
+				change_relations = { country = ROOT value = 30 }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_defiant
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_lambert.25.b
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 40 }
+		}
+		custom_tooltip = {
+			text = rp_lambert_members_cooler_20_tt
+			every_country = {
+				limit = { has_variable = rp_lambert_member }
+				change_relations = { country = ROOT value = -20 }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_open_diplomacy
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# What language should the League speak
+rp_lambert.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.26.t
+	desc = rp_lambert.26.d
+	flavor = rp_lambert.26.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_art_gallery"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+	}
+
+	option = {
+		name = rp_lambert.26.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_salon
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.26.b
+		add_modifier = {
+			name = modifier_rp_lambert_council
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The League of Nations is proclaimed
+rp_lambert.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.30.t
+	desc = rp_lambert.30.d
+	flavor = rp_lambert.30.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_imperial_eagle.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_league
+		rp_lambert_members >= 2
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_lambert.30.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_proclaimed_tt
+			set_variable = rp_lambert_league_proclaimed
+		}
+		add_modifier = { name = modifier_rp_lambert_league }
+		custom_tooltip = {
+			text = rp_lambert_east_tt
+			set_variable = rp_russia_early_start
+		}
+		rp_russia_claim = { STATE = STATE_KIEV }
+		rp_russia_claim = { STATE = STATE_MINSK }
+		add_modifier = {
+			name = modifier_rp_lambert_campaign
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -60 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+			trigger_event = { id = rp_lambert.31 days = 365 popup = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_lambert.30.b
+		custom_tooltip = {
+			text = rp_lambert_proclaimed_tt
+			set_variable = rp_lambert_league_proclaimed
+		}
+		add_modifier = { name = modifier_rp_lambert_league }
+		rp_russia_claim = { STATE = STATE_WEST_PRUSSIA }
+		rp_russia_claim = { STATE = STATE_UPPER_SILESIA }
+		add_modifier = {
+			name = modifier_rp_lambert_campaign
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:PRU }
+			change_relations = { country = c:PRU value = -60 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+			trigger_event = { id = rp_lambert.31 days = 365 popup = yes }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_lambert.30.c
+		custom_tooltip = {
+			text = rp_lambert_proclaimed_tt
+			set_variable = rp_lambert_league_proclaimed
+		}
+		add_modifier = { name = modifier_rp_lambert_league }
+		add_modifier = {
+			name = modifier_rp_lambert_congress
+			days = long_modifier_time
+		}
+		change_infamy = -15
+		rp_nations_support_empire = yes
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 30 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 30 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+			trigger_event = { id = rp_lambert.31 days = 365 popup = yes }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# A year of the League
+rp_lambert.31 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.31.t
+	desc = rp_lambert.31.d
+	flavor = rp_lambert.31.f
+
+	duration = 3
+
+	gui_window = event_window_1char_tabloid
+	left_icon = scope:rp_ruler_scope
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	on_opened_soundeffect = "event:/SFX/Events/misc/1Character_Banner"
+
+	trigger = {
+		has_modifier = modifier_rp_lambert_league
+	}
+
+	immediate = {
+		ruler ?= { save_scope_as = rp_ruler_scope }
+	}
+
+	option = {
+		name = rp_lambert.31.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_arbiter
+			days = long_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_lambert_members_warmer_tt
+			every_country = {
+				limit = { has_variable = rp_lambert_member }
+				change_relations = { country = ROOT value = 30 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.31.b
+		add_modifier = {
+			name = modifier_rp_lambert_salon
+			days = long_modifier_time
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_chopin
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The League falls apart
+rp_lambert.32 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.32.t
+	desc = rp_lambert.32.d
+	flavor = rp_lambert.32.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_hostile_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_lambert_league_proclaimed
+	}
+
+	option = {
+		name = rp_lambert.32.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_forsaken
+			days = 730
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# A commercial treaty, the first thing London understands
+rp_lambert.40 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.40.t
+	desc = rp_lambert.40.d
+	flavor = rp_lambert.40.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+		NOT = { has_variable = rp_lambert_london_trade }
+	}
+
+	option = {
+		name = rp_lambert.40.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_british_trade_tt
+			set_variable = rp_lambert_london_trade
+			rp_lambert_sign_british_trade = yes
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_british_trade
+			days = long_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_gain_10_tt
+			rp_lambert_add_london = { VALUE = 10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 25 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_lambert.40.b
+		custom_tooltip = {
+			text = rp_lambert_no_british_trade_tt
+			set_variable = rp_lambert_london_trade
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_own_tariffs
+			days = long_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_lambert_london_loss_10_tt
+			rp_lambert_add_london = { VALUE = -10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+# A loan in the City
+rp_lambert.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.41.t
+	desc = rp_lambert.41.d
+	flavor = rp_lambert.41.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+		NOT = { has_variable = rp_lambert_london_credit }
+	}
+
+	option = {
+		name = rp_lambert.41.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_credit_taken_tt
+			set_variable = rp_lambert_london_credit
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_city_credit
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 10 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.41.b
+		custom_tooltip = {
+			text = rp_lambert_credit_taken_tt
+			set_variable = rp_lambert_london_credit
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_city_credit
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Lord Palmerston answers. London gives a guarantee only when it needs us, otherwise it gives sympathy
+rp_lambert.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.42.t
+	desc = rp_lambert.42.d
+	flavor = rp_lambert.42.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_monarch_holding_court"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+		NOT = { has_variable = rp_lambert_london_answered }
+		rp_lambert_london_reachable = yes
+	}
+
+	option = {
+		name = rp_lambert.42.a
+		default_option = yes
+		trigger = {
+			NOT = {
+				AND = {
+					exists = c:RUS
+					rp_lambert_london_likes_tsar = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			text = rp_lambert_guarantee_tt
+			set_variable = rp_lambert_london_answered
+			rp_lambert_sign_british_guarantee = yes
+		}
+		add_modifier = { name = modifier_rp_lambert_patron }
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+
+	option = {
+		name = rp_lambert.42.b
+		custom_tooltip = {
+			text = rp_lambert_sympathy_tt
+			set_variable = rp_lambert_london_answered
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_sympathy
+			days = very_long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		hidden_effect = {
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_lambert.42.c
+		custom_tooltip = {
+			text = rp_lambert_london_later_tt
+			remove_variable = rp_lambert_pending
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+# Richard Cobden and his pamphlet of 1836, which defends Russia in the name of trade
+rp_lambert.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.43.t
+	desc = rp_lambert.43.d
+	flavor = rp_lambert.43.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+		game_date < 1865.4.1
+		exists = c:GBR
+	}
+
+	option = {
+		name = rp_lambert.43.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_london_gain_8_tt
+			rp_lambert_add_london = { VALUE = 8 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_expenses
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.43.b
+		custom_tooltip = {
+			text = rp_lambert_london_loss_8_tt
+			rp_lambert_add_london = { VALUE = -8 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_press
+			days = normal_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The House of Commons resolves, the Foreign Office regrets
+rp_lambert.44 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.44.t
+	desc = rp_lambert.44.d
+	flavor = rp_lambert.44.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+		exists = c:GBR
+		exists = c:RUS
+	}
+
+	option = {
+		name = rp_lambert.44.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_london_gain_5_tt
+			rp_lambert_add_london = { VALUE = 5 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 5 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.44.b
+		custom_tooltip = {
+			text = rp_lambert_london_loss_5_tt
+			rp_lambert_add_london = { VALUE = -5 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# England has chosen free trade and eats foreign bread
+rp_lambert.45 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.45.t
+	desc = rp_lambert.45.d
+	flavor = rp_lambert.45.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_capitalists_meeting"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 36500 }
+
+	trigger = {
+		has_journal_entry = je_rp_lambert_london
+		c:GBR ?= { has_law_or_variant = law_type:law_free_trade }
+	}
+
+	option = {
+		name = rp_lambert.45.a
+		default_option = yes
+		custom_tooltip = {
+			text = rp_lambert_london_gain_12_tt
+			rp_lambert_add_london = { VALUE = 12 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_corn
+			days = long_modifier_time
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 15 }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+
+	option = {
+		name = rp_lambert.45.b
+		custom_tooltip = {
+			text = rp_lambert_london_loss_5_tt
+			rp_lambert_add_london = { VALUE = -5 }
+		}
+		add_modifier = {
+			name = modifier_rp_lambert_bread_at_home
+			days = long_modifier_time
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# Britain fights Russia. General Zamoyski offers a Polish division on British pay
+rp_lambert.46 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_lambert.46.t
+	desc = rp_lambert.46.d
+	flavor = rp_lambert.46.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_military_parade"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_lambert_london_opened
+		rp_lambert_london_reachable = yes
+		c:GBR ?= { has_war_with = c:RUS }
+	}
+
+	option = {
+		name = rp_lambert.46.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_lambert_british_pay
+			days = normal_modifier_time
+		}
+		custom_tooltip = {
+			text = rp_lambert_british_pay_tt
+			c:GBR ?= {
+				add_modifier = {
+					name = modifier_rp_lambert_volunteers
+					days = 730
+				}
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_london }
+			custom_tooltip = {
+				text = rp_lambert_london_gain_20_tt
+				rp_lambert_add_london = { VALUE = 20 }
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 30 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -40 }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_lambert.46.b
+		add_modifier = {
+			name = modifier_rp_lambert_own_colours
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_london }
+			custom_tooltip = {
+				text = rp_lambert_london_gain_5_tt
+				rp_lambert_add_london = { VALUE = 5 }
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -5 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = {
+		name = rp_lambert.46.c
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_lambert_london }
+			custom_tooltip = {
+				text = rp_lambert_london_loss_15_tt
+				rp_lambert_add_london = { VALUE = -15 }
+			}
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}

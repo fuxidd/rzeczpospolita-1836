@@ -1,0 +1,261 @@
+﻿# Used by the Third Crown: je_rp_habsburg_loyalty, je_rp_habsburg_inheritance, events rp_habsburg
+
+# ROOT = the Commonwealth
+rp_habsburg_choose_loyalty = {
+	set_variable = { name = rp_habsburg_path value = flag:loyalty }
+	add_journal_entry = { type = je_rp_habsburg_loyalty }
+}
+
+# ROOT = the Commonwealth. The way out of the Metternich system opens and the pact with Vienna ends
+rp_habsburg_choose_inheritance = {
+	set_variable = { name = rp_habsburg_path value = flag:inheritance }
+	hidden_effect = {
+		c:AUS.power_bloc ?= {
+			add_leverage = { target = ROOT value = -1000 }
+		}
+		if = {
+			limit = { rp_habsburg_has_pact_with_vienna = yes }
+			every_scope_treaty = {
+				limit = {
+					binds = c:AUS
+					any_scope_article = {
+						OR = {
+							has_type = alliance
+							has_type = defensive_pact
+						}
+					}
+				}
+				withdraw = { country = ROOT }
+			}
+		}
+		save_scope_as = rp_habsburg_heir
+		c:AUS ?= {
+			trigger_event = { id = rp_habsburg.10 days = 14 popup = yes }
+		}
+	}
+	add_journal_entry = { type = je_rp_habsburg_inheritance }
+}
+
+# ROOT = the Commonwealth. Only the lands we do not hold yet
+rp_habsburg_claim = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = $STATE$ }
+		}
+		s:$STATE$ = { add_claim = ROOT }
+	}
+}
+
+rp_habsburg_claim_bohemia = {
+	rp_habsburg_claim = { STATE = STATE_BOHEMIA }
+	rp_habsburg_claim = { STATE = STATE_MORAVIA }
+}
+
+# Needed only when there is no Hungary left that could change its king
+rp_habsburg_claim_hungary = {
+	rp_habsburg_claim = { STATE = STATE_CENTRAL_HUNGARY }
+	rp_habsburg_claim = { STATE = STATE_TRANSDANUBIA }
+	rp_habsburg_claim = { STATE = STATE_SLOVAKIA }
+	set_variable = rp_habsburg_hungary_claimed
+}
+
+rp_habsburg_claim_vienna = {
+	rp_habsburg_claim = { STATE = STATE_AUSTRIA }
+	rp_habsburg_claim = { STATE = STATE_STYRIA }
+	rp_habsburg_claim = { STATE = STATE_TYROL }
+	rp_habsburg_claim = { STATE = STATE_SLOVENIA }
+}
+
+# ROOT = the Commonwealth. Bukovina passes from Austria to us
+rp_habsburg_take_bukovina = {
+	c:AUS ?= {
+		every_scope_state = {
+			limit = { state_region = s:STATE_BUKOVINA }
+			set_state_owner = ROOT
+		}
+	}
+}
+
+# ROOT = the Commonwealth. Hungary enters the union, whatever its status was before
+rp_habsburg_crown_hungary = {
+	if = {
+		limit = { rp_habsburg_hungary_can_be_restored = yes }
+		random_scope_state = {
+			limit = { state_region = s:STATE_CENTRAL_HUNGARY }
+			save_scope_as = rp_hungarian_capital
+		}
+		create_country = {
+			origin = ROOT
+			tag = HUN
+			state = scope:rp_hungarian_capital
+		}
+		every_scope_state = {
+			limit = { rp_state_is_hungarian_crown = yes }
+			set_state_owner = c:HUN
+		}
+	}
+	c:HUN ?= {
+		if = {
+			limit = {
+				NOT = { country_has_monarchy_law = yes }
+			}
+			activate_law = law_type:law_monarchy
+		}
+	}
+	if = {
+		limit = {
+			rp_habsburg_hungary_is_ours = yes
+			rp_habsburg_holds_hungary = no
+		}
+		c:HUN ?= { change_subject_type = subject_type_personal_union }
+	}
+	else_if = {
+		limit = {
+			c:HUN ?= { is_subject = no }
+		}
+		create_diplomatic_pact = {
+			country = c:HUN
+			type = personal_union
+		}
+	}
+	set_variable = rp_habsburg_hungarian_crown
+}
+
+# ROOT = the Commonwealth. Bohemia becomes a kingdom of its own under our king
+rp_habsburg_restore_bohemia = {
+	if = {
+		limit = {
+			NOT = { exists = c:BOH }
+			any_scope_state = { state_region = s:STATE_BOHEMIA }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_BOHEMIA }
+			save_scope_as = rp_bohemian_capital
+		}
+		create_country = {
+			origin = ROOT
+			tag = BOH
+			state = scope:rp_bohemian_capital
+		}
+	}
+	if = {
+		limit = { exists = c:BOH }
+		every_scope_state = {
+			limit = { rp_state_is_bohemian_crown = yes }
+			set_state_owner = c:BOH
+		}
+		c:BOH = {
+			if = {
+				limit = {
+					NOT = { country_has_monarchy_law = yes }
+				}
+				activate_law = law_type:law_monarchy
+			}
+		}
+		if = {
+			limit = {
+				c:BOH = {
+					is_subject_of = ROOT
+					NOT = { is_subject_type = subject_type_personal_union }
+				}
+			}
+			c:BOH = { change_subject_type = subject_type_personal_union }
+		}
+		else_if = {
+			limit = {
+				c:BOH = { is_subject = no }
+			}
+			create_diplomatic_pact = {
+				country = c:BOH
+				type = personal_union
+			}
+		}
+		c:BOH = {
+			add_modifier = { name = modifier_rp_habsburg_bohemian_kingdom }
+		}
+	}
+}
+
+# Scope: the Commonwealth. The reign of the Habsburgs is over, see rp_crisis_clear_reign
+rp_habsburg_clear_reign = {
+	if = {
+		limit = { has_modifier = modifier_rp_habsburg_three_crowns }
+		remove_modifier = modifier_rp_habsburg_three_crowns
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_habsburg_family_pact }
+		remove_modifier = modifier_rp_habsburg_family_pact
+	}
+	if = {
+		limit = { has_modifier = modifier_rp_habsburg_hofburg }
+		remove_modifier = modifier_rp_habsburg_hofburg
+	}
+	if = {
+		limit = { has_variable = rp_habsburg_vienna_claimed }
+		remove_variable = rp_habsburg_vienna_claimed
+	}
+}
+
+# ROOT = the Commonwealth. The hereditary lands become an archduchy of their own under our king.
+# Works whether or not the old Habsburg Monarchy (AUS) still exists
+rp_habsburg_restore_austria = {
+	if = {
+		limit = {
+			NOT = { exists = c:OES }
+			any_scope_state = { state_region = s:STATE_AUSTRIA }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_AUSTRIA }
+			save_scope_as = rp_austrian_capital
+		}
+		create_country = {
+			origin = ROOT
+			tag = OES
+			state = scope:rp_austrian_capital
+		}
+	}
+	if = {
+		limit = { exists = c:OES }
+		every_scope_state = {
+			limit = { rp_state_is_archduchy = yes }
+			set_state_owner = c:OES
+		}
+		c:OES = {
+			if = {
+				limit = {
+					NOT = { country_has_monarchy_law = yes }
+				}
+				activate_law = law_type:law_monarchy
+			}
+		}
+		if = {
+			limit = {
+				c:OES = {
+					is_subject_of = ROOT
+					NOT = { is_subject_type = subject_type_personal_union }
+				}
+			}
+			c:OES = { change_subject_type = subject_type_personal_union }
+		}
+		else_if = {
+			limit = {
+				c:OES = { is_subject = no }
+			}
+			create_diplomatic_pact = {
+				country = c:OES
+				type = personal_union
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_rp_habsburg_three_crowns
+				c:OES = {
+					NOT = { has_modifier = modifier_rp_habsburg_shared_throne }
+				}
+			}
+			c:OES = {
+				add_modifier = { name = modifier_rp_habsburg_shared_throne }
+			}
+		}
+	}
+}

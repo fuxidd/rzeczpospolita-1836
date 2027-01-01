@@ -1,0 +1,276 @@
+﻿# National awakenings of the Lithuanians, Ruthenians and Latvians. Runs beside the unitary and the federal path and also without either
+je_rp_awakening = {
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	group = je_group_poland
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+		NOT = { has_variable = rp_awakening_closed }
+	}
+
+	possible = {
+		is_subject = no
+		custom_tooltip = {
+			text = rp_awakening_date_tt
+			OR = {
+				has_technology_researched = nationalism
+				game_date >= 1846.1.1
+				# Set only by the console macros
+				has_variable = rp_awakening_early_start
+			}
+		}
+		custom_tooltip = {
+			text = rp_awakening_holds_any_tt
+			OR = {
+				rp_awakening_holds_lithuanian = yes
+				rp_awakening_holds_ruthenian = yes
+				rp_awakening_holds_latvian = yes
+			}
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			# No movement can fade and the entry cannot close during the first months
+			set_variable = { name = rp_awakening_opening value = yes days = 180 }
+		}
+		trigger_event = { id = rp_awakening.1 days = 7 popup = yes }
+	}
+
+	scripted_progress_bar = rp_awakening_lithuanian_progress_bar
+	scripted_progress_bar = rp_awakening_ruthenian_progress_bar
+	scripted_progress_bar = rp_awakening_latvian_progress_bar
+
+	scripted_button = rp_awakening_societies_button
+	scripted_button = rp_awakening_surveillance_button
+	scripted_button = rp_awakening_council_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_rp_awakening_status_unitary
+				trigger = { var:rp_nations_path ?= flag:unitary }
+			}
+			triggered_desc = {
+				desc = je_rp_awakening_status_federation
+				trigger = { var:rp_nations_path ?= flag:federation }
+			}
+			triggered_desc = {
+				desc = je_rp_awakening_status_undecided
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					rp_awakening_lithuanian_settled = no
+					rp_awakening_holds_lithuanian = yes
+					NOT = { has_variable = rp_awakening_vote }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_awakening_lithuanian_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_awakening_vote
+				trigger_event = { id = rp_awakening.11 popup = yes }
+			}
+			else_if = {
+				limit = {
+					rp_awakening_lithuanian_settled = no
+					rp_awakening_holds_lithuanian = yes
+					NOT = { has_variable = rp_awakening_opening }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_awakening_lithuanian_progress_bar)" <= 0
+					}
+				}
+				set_variable = rp_awakening_lithuanian_faded
+				trigger_event = { id = rp_awakening.14 popup = yes }
+			}
+			# The federal accord already answers these demands
+			if = {
+				limit = {
+					has_variable = rp_accord_ruthenian
+					rp_awakening_ruthenian_settled = no
+				}
+				set_variable = rp_awakening_ruthenian_granted
+			}
+			if = {
+				limit = {
+					rp_awakening_ruthenian_settled = no
+					rp_awakening_holds_ruthenian = yes
+					NOT = { has_variable = rp_awakening_vote }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_awakening_ruthenian_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_awakening_vote
+				trigger_event = { id = rp_awakening.12 popup = yes }
+			}
+			else_if = {
+				limit = {
+					rp_awakening_ruthenian_settled = no
+					rp_awakening_holds_ruthenian = yes
+					NOT = { has_variable = rp_awakening_opening }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_awakening_ruthenian_progress_bar)" <= 0
+					}
+				}
+				set_variable = rp_awakening_ruthenian_faded
+				trigger_event = { id = rp_awakening.15 popup = yes }
+			}
+			# The federal accord already answers these demands
+			if = {
+				limit = {
+					has_variable = rp_accord_latvian
+					rp_awakening_latvian_settled = no
+				}
+				set_variable = rp_awakening_latvian_granted
+			}
+			if = {
+				limit = {
+					rp_awakening_latvian_settled = no
+					rp_awakening_holds_latvian = yes
+					NOT = { has_variable = rp_awakening_vote }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_awakening_latvian_progress_bar)" >= 100
+					}
+				}
+				set_variable = rp_awakening_vote
+				trigger_event = { id = rp_awakening.13 popup = yes }
+			}
+			else_if = {
+				limit = {
+					rp_awakening_latvian_settled = no
+					rp_awakening_holds_latvian = yes
+					NOT = { has_variable = rp_awakening_opening }
+					scope:journal_entry = {
+						"scripted_bar_progress(rp_awakening_latvian_progress_bar)" <= 0
+					}
+				}
+				set_variable = rp_awakening_latvian_faded
+				trigger_event = { id = rp_awakening.16 popup = yes }
+			}
+			if = {
+				limit = {
+					rp_awakening_all_settled = yes
+					NOT = { has_variable = rp_awakening_opening }
+					NOT = { has_variable = rp_awakening_vote }
+				}
+				set_variable = rp_awakening_closed
+			}
+		}
+		random_events = {
+			82 = 0
+			3 = rp_awakening.21
+			3 = rp_awakening.22
+			3 = rp_awakening.23
+			3 = rp_awakening.24
+			3 = rp_awakening.25
+			3 = rp_awakening.26
+		}
+	}
+
+	# Homelands of the three nations
+	map_color = {
+		if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_awakening }
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:lithuanian
+				}
+			}
+			value = "pebrine_decree_medium_green"
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_awakening }
+				is_incorporated = yes
+				state_region = {
+					OR = {
+						is_homeland = cu:ukrainian
+						is_homeland = cu:byelorussian
+					}
+				}
+			}
+			value = "russification_blue"
+		}
+		else_if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_awakening }
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:latvian
+				}
+			}
+			value = "restoration_imperial_red_2"
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_awakening }
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:lithuanian
+				}
+			}
+			custom_tooltip_no_bullet = rp_awakening_map_lithuanian_tt
+		}
+		if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_awakening }
+				is_incorporated = yes
+				state_region = {
+					OR = {
+						is_homeland = cu:ukrainian
+						is_homeland = cu:byelorussian
+					}
+				}
+			}
+			custom_tooltip_no_bullet = rp_awakening_map_ruthenian_tt
+		}
+		if = {
+			limit = {
+				owner ?= { has_journal_entry = je_rp_awakening }
+				is_incorporated = yes
+				state_region = {
+					is_homeland = cu:latvian
+				}
+			}
+			custom_tooltip_no_bullet = rp_awakening_map_latvian_tt
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_rp_awakening_completed
+		trigger = {
+			custom_tooltip = {
+				text = je_rp_awakening_goal_tt
+				has_variable = rp_awakening_closed
+			}
+		}
+		effect = {
+			custom_tooltip = je_rp_awakening_effect_tt
+			hidden_effect = {
+				trigger_event = { id = rp_awakening.30 popup = yes }
+			}
+		}
+	}
+
+	weight = 90
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

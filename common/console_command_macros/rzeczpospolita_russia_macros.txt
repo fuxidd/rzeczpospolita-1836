@@ -1,0 +1,32 @@
+﻿# Testing only. Available in the console when the game runs in debug mode. Pause the game first.
+plc_ruthenia = {
+	args = 0
+	commands = {
+		"event rp_russia_debug.1 PLC"
+	}
+	description = "Partition of Russia: take every Ruthenian land, skip the 1850 date"
+}
+
+plc_moscow = {
+	args = 0
+	commands = {
+		"event rp_russia_debug.2 PLC"
+	}
+	description = "Partition of Russia: take Moscow"
+}
+
+plc_petersburg = {
+	args = 0
+	commands = {
+		"event rp_russia_debug.3 PLC"
+	}
+	description = "Partition of Russia: take Saint Petersburg"
+}
+
+plc_rus = {
+	args = 0
+	commands = {
+		"event rp_russia_debug.4 PLC"
+	}
+	description = "Partition of Russia: take all lands of Rus'"
+}

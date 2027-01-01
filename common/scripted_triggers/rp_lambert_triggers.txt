@@ -1,0 +1,157 @@
+﻿# Used by the Hôtel Lambert: je_rp_lambert_network, je_rp_lambert_league
+
+# Scope: country. A Czartoryski reigns in the Commonwealth
+rp_lambert_on_throne = {
+	rp_is_commonwealth = yes
+	has_variable = plc_election_finished
+	country_has_monarchy_law = yes
+	OR = {
+		var:rp_nations_house ?= flag:czartoryski
+		AND = {
+			has_modifier = modifier_plc_czartoryski_rule
+			NOR = {
+				var:rp_nations_house ?= flag:wettyn
+				var:rp_nations_house ?= flag:bonaparte
+			}
+		}
+	}
+}
+
+# Scope: country. The two courts that took lands from the Commonwealth, Russia and Prussia, under any later name
+rp_lambert_black_eagle = {
+	OR = {
+		c:RUS ?= this
+		c:PRU ?= this
+		c:NGF ?= this
+		c:GER ?= this
+	}
+}
+
+# The fronts are open as long as the old empire holds the land of the rising
+rp_lambert_balkans_oppressed = {
+	exists = c:TUR
+	exists = s:STATE_BULGARIA.region_state:TUR
+}
+
+rp_lambert_caucasus_oppressed = {
+	exists = c:RUS
+	exists = s:STATE_GREATER_CAUCASUS.region_state:RUS
+}
+
+# Scope: country. Either of the two risings is being fought right now
+rp_lambert_rising_ongoing = {
+	OR = {
+		var:rp_lambert_balkans ?= flag:rising
+		var:rp_lambert_caucasus ?= flag:rising
+	}
+}
+
+# Scope: country. No front is left to work on
+rp_lambert_fronts_settled = {
+	has_variable = rp_lambert_balkans
+	has_variable = rp_lambert_caucasus
+	rp_lambert_rising_ongoing = no
+	# The event about a lost rising still waits for an answer and may open the front again
+	NOT = { has_variable = rp_lambert_lost_front }
+}
+
+# Scope: country. Both nations have been crushed
+rp_lambert_fronts_lost = {
+	var:rp_lambert_balkans ?= flag:crushed
+	var:rp_lambert_caucasus ?= flag:crushed
+	NOT = { has_variable = rp_lambert_lost_front }
+}
+
+# Scope: state
+rp_lambert_state_is_front = {
+	OR = {
+		state_region = s:STATE_BULGARIA
+		state_region = s:STATE_NORTHERN_THRACE
+		state_region = s:STATE_GREATER_CAUCASUS
+		state_region = s:STATE_KUBAN
+		state_region = s:STATE_NORTH_CAUCASUS
+	}
+}
+
+# Scope: state. Still held by the empire that the rising is aimed at
+rp_lambert_state_is_oppressed = {
+	OR = {
+		AND = {
+			OR = {
+				state_region = s:STATE_BULGARIA
+				state_region = s:STATE_NORTHERN_THRACE
+			}
+			owner ?= { c:TUR ?= this }
+		}
+		AND = {
+			OR = {
+				state_region = s:STATE_GREATER_CAUCASUS
+				state_region = s:STATE_KUBAN
+				state_region = s:STATE_NORTH_CAUCASUS
+			}
+			owner ?= { c:RUS ?= this }
+		}
+	}
+}
+
+# Scope: country. Can belong to the League at all. ROOT is not used, so events of other countries may call it
+rp_lambert_nation_is_free = {
+	is_subject = no
+	is_revolutionary = no
+	rp_lambert_black_eagle = no
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. May be invited to the League of Nations. ROOT = the Commonwealth
+rp_lambert_can_be_invited = {
+	NOT = { this = ROOT }
+	rp_lambert_nation_is_free = yes
+	NOR = {
+		has_variable = rp_lambert_member
+		has_variable = rp_lambert_refused
+		has_war_with = ROOT
+	}
+	relations:root >= relations_threshold:cordial
+	OR = {
+		c:FRA ?= this
+		c:GBR ?= this
+		c:SWE ?= this
+		AND = {
+			c:TUR ?= this
+			ROOT = { var:rp_lambert_balkans ?= flag:porte }
+		}
+		country_has_primary_culture = cu:serb
+		country_has_primary_culture = cu:bulgarian
+		country_has_primary_culture = cu:greek
+		country_has_primary_culture = cu:romanian
+		country_has_primary_culture = cu:hungarian
+		country_has_primary_culture = cu:georgian
+		country_has_primary_culture = cu:circassian
+		country_has_primary_culture = cu:chechen
+		country_has_primary_culture = cu:north_italian
+		country_has_primary_culture = cu:south_italian
+		country_has_primary_culture = cu:finnish
+	}
+}
+
+# Scope: country. London can be talked to
+rp_lambert_london_reachable = {
+	c:GBR ?= {
+		is_subject = no
+		NOT = { has_war_with = ROOT }
+	}
+}
+
+# London weighs its own interest first: is Russia a rival now, or a partner?
+rp_lambert_london_fears_tsar = {
+	c:GBR ?= {
+		OR = {
+			has_war_with = c:RUS
+			"relations(c:RUS)" <= relations_threshold:poor
+		}
+	}
+}
+
+rp_lambert_london_likes_tsar = {
+	c:GBR ?= { "relations(c:RUS)" >= relations_threshold:cordial }
+}

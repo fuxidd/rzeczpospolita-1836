@@ -1,0 +1,21 @@
+﻿# Used by events rp_kindred
+
+# Scope: country, ROOT = the Commonwealth. A second Poland, born of a rising against a foreign ruler, that can decide
+# about itself in peace. The vanilla variable covers risings that began before this version
+rp_kindred_can_ask = {
+	country_has_primary_culture = cu:polish
+	rp_is_commonwealth = no
+	OR = {
+		has_variable = rp_kindred_rising
+		has_variable = polish_rebel_country_var
+	}
+	is_player = no
+	is_revolutionary = no
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	OR = {
+		is_subject = no
+		overlord ?= ROOT
+	}
+	NOT = { has_variable = rp_kindred_answered }
+}

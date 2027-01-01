@@ -1,0 +1,157 @@
+﻿# Used by the unification of Germany under the Wettins: je_rp_saxon_germany
+
+# Scope: country. Saxony, or the Germany it has become
+rp_is_wettin_crown = {
+	OR = {
+		c:SAX ?= this
+		AND = {
+			c:GER ?= this
+			has_variable = rp_wettin_crown
+		}
+	}
+}
+
+# Scope: country. The Wettin crown shares its king with the Commonwealth
+rp_wettin_crown_in_union = {
+	rp_is_wettin_crown = yes
+	is_subject_type = subject_type_personal_union
+	overlord ?= { rp_is_commonwealth = yes }
+}
+
+# Scope: the Commonwealth
+rp_has_wettin_union = {
+	OR = {
+		c:SAX ?= { rp_wettin_crown_in_union = yes }
+		c:GER ?= { rp_wettin_crown_in_union = yes }
+	}
+}
+
+# Scope: country. A Germany created by the Wettins can return to the union together with its king. ROOT = the Commonwealth
+rp_wettin_germany_can_return = {
+	c:GER ?= this
+	has_variable = rp_wettin_crown
+	is_subject = no
+	country_has_monarchy_law = yes
+	NOT = { has_war_with = ROOT }
+}
+
+# Scope: state. First circle: Thuringia and Hesse
+rp_state_in_saxon_circle_1 = {
+	OR = {
+		state_region = s:STATE_SAXONY
+		state_region = s:STATE_HESSE
+	}
+}
+
+# Scope: state. Second circle: the north
+rp_state_in_saxon_circle_2 = {
+	OR = {
+		state_region = s:STATE_HANNOVER
+		state_region = s:STATE_BRUNSWICK
+		state_region = s:STATE_MECKLENBURG
+		state_region = s:STATE_ELBE
+	}
+}
+
+# Scope: state. Third circle: the south
+rp_state_in_saxon_circle_3 = {
+	OR = {
+		state_region = s:STATE_FRANCONIA
+		state_region = s:STATE_BAVARIA
+		state_region = s:STATE_WURTTEMBERG
+		state_region = s:STATE_BADEN
+	}
+}
+
+# Scope: state. Fourth circle: lands of Prussia and the Danish duchies
+rp_state_in_saxon_circle_4 = {
+	OR = {
+		state_region = s:STATE_ANHALT
+		state_region = s:STATE_WESTPHALIA
+		state_region = s:STATE_RUHR
+		state_region = s:STATE_NORTH_RHINE
+		state_region = s:STATE_RHINELAND
+		state_region = s:STATE_SCHLESWIG_HOLSTEIN
+		state_region = s:STATE_BRANDENBURG
+		state_region = s:STATE_LUBUSZ_LAND
+		state_region = s:STATE_LUSATIA
+		state_region = s:STATE_POMERANIA
+		state_region = s:STATE_HITHER_POMERANIA
+	}
+	rp_state_is_reserved_for_poland = no
+}
+
+# Scope: state. Never needed for the unification, claimed only by the greater German programme. Bohemia is not among them, see rp_saxon_restore_bohemia
+rp_state_is_habsburg_german_land = {
+	OR = {
+		state_region = s:STATE_AUSTRIA
+		state_region = s:STATE_TYROL
+		state_region = s:STATE_STYRIA
+	}
+}
+
+# Scope: state. Counts towards the unification
+rp_state_is_saxon_goal = {
+	OR = {
+		rp_state_in_saxon_circle_1 = yes
+		rp_state_in_saxon_circle_2 = yes
+		rp_state_in_saxon_circle_3 = yes
+		rp_state_in_saxon_circle_4 = yes
+	}
+}
+
+# Scope: state. Land the Commonwealth can hand over to Saxony
+rp_state_can_go_to_saxony = {
+	OR = {
+		rp_state_is_saxon_goal = yes
+		rp_state_is_habsburg_german_land = yes
+	}
+}
+
+# Scope: country. A small German state that may join Saxony of its own will. ROOT = the Commonwealth
+rp_can_be_invited_by_saxony = {
+	NOT = { rp_is_wettin_crown = yes }
+	NOT = { this = ROOT }
+	is_country_type = recognized
+	is_subject = no
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+	country_rank < rank_value:major_power
+	OR = {
+		country_has_primary_culture = cu:north_german
+		country_has_primary_culture = cu:south_german
+	}
+	capital = {
+		OR = {
+			rp_state_in_saxon_circle_1 = yes
+			AND = {
+				rp_state_in_saxon_circle_2 = yes
+				ROOT = { var:rp_saxon_stage >= 2 }
+			}
+			AND = {
+				rp_state_in_saxon_circle_3 = yes
+				ROOT = { var:rp_saxon_stage >= 3 }
+			}
+			AND = {
+				rp_state_in_saxon_circle_4 = yes
+				ROOT = { var:rp_saxon_stage >= 4 }
+			}
+		}
+	}
+	relations:root >= relations_threshold:cordial
+}
+
+# Scope: the Commonwealth. Whoever receives the Oder, the other side is satisfied with less, see rp_saxon_germany_goal
+rp_saxon_holds_enough = {
+	OR = {
+		c:SAX ?= { rp_saxon_regions_held >= rp_saxon_goal_undecided }
+		AND = {
+			var:rp_oder_choice ?= flag:poland
+			c:SAX ?= { rp_saxon_regions_held >= rp_saxon_goal_without_oder }
+		}
+		AND = {
+			var:rp_oder_choice ?= flag:saxony
+			c:SAX ?= { rp_saxon_regions_held >= rp_saxon_goal_with_oder }
+		}
+	}
+}

@@ -1,0 +1,40 @@
+﻿# Testing only. Available in the console when the game runs in debug mode.
+plc_awakening = {
+	args = 0
+	commands = {
+		"event rp_awakening_debug.1 PLC"
+	}
+	description = "National awakenings: open the journal entry"
+}
+
+plc_lithuanians = {
+	args = 0
+	commands = {
+		"event rp_awakening_debug.2 PLC"
+	}
+	description = "National awakenings: Lithuanian pressure +50"
+}
+
+plc_ruthenians = {
+	args = 0
+	commands = {
+		"event rp_awakening_debug.3 PLC"
+	}
+	description = "National awakenings: Ruthenian pressure +50"
+}
+
+plc_latvians = {
+	args = 0
+	commands = {
+		"event rp_awakening_debug.4 PLC"
+	}
+	description = "National awakenings: Latvian pressure +50"
+}
+
+plc_uprising = {
+	args = 0
+	commands = {
+		"event rp_awakening_debug.5 PLC"
+	}
+	description = "National awakenings: a silenced nation prepares a rising"
+}

@@ -1,0 +1,154 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_awakening_macros.txt
+namespace = rp_awakening_debug
+
+# Opens the entry before its time, also again after it has closed
+rp_awakening_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		# The game refuses a second copy of an entry that is still waiting, so a waiting entry is only released from its date
+		set_variable = rp_awakening_early_start
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_rp_awakening }
+				has_variable = rp_awakening_closed
+			}
+			if = {
+				limit = { has_variable = rp_awakening_closed }
+				remove_variable = rp_awakening_closed
+			}
+			if = {
+				limit = { has_variable = rp_awakening_vote }
+				remove_variable = rp_awakening_vote
+			}
+			if = {
+				limit = { has_variable = rp_awakening_lithuanian_granted }
+				remove_variable = rp_awakening_lithuanian_granted
+			}
+			if = {
+				limit = { has_variable = rp_awakening_lithuanian_suppressed }
+				remove_variable = rp_awakening_lithuanian_suppressed
+			}
+			if = {
+				limit = { has_variable = rp_awakening_lithuanian_faded }
+				remove_variable = rp_awakening_lithuanian_faded
+			}
+			if = {
+				limit = { has_variable = rp_awakening_lithuanian_refused }
+				remove_variable = rp_awakening_lithuanian_refused
+			}
+			if = {
+				limit = { has_variable = rp_awakening_lithuanian_commission }
+				remove_variable = rp_awakening_lithuanian_commission
+			}
+			if = {
+				limit = { has_variable = rp_awakening_ruthenian_granted }
+				remove_variable = rp_awakening_ruthenian_granted
+			}
+			if = {
+				limit = { has_variable = rp_awakening_ruthenian_suppressed }
+				remove_variable = rp_awakening_ruthenian_suppressed
+			}
+			if = {
+				limit = { has_variable = rp_awakening_ruthenian_faded }
+				remove_variable = rp_awakening_ruthenian_faded
+			}
+			if = {
+				limit = { has_variable = rp_awakening_ruthenian_refused }
+				remove_variable = rp_awakening_ruthenian_refused
+			}
+			if = {
+				limit = { has_variable = rp_awakening_ruthenian_commission }
+				remove_variable = rp_awakening_ruthenian_commission
+			}
+			if = {
+				limit = { has_variable = rp_awakening_latvian_granted }
+				remove_variable = rp_awakening_latvian_granted
+			}
+			if = {
+				limit = { has_variable = rp_awakening_latvian_suppressed }
+				remove_variable = rp_awakening_latvian_suppressed
+			}
+			if = {
+				limit = { has_variable = rp_awakening_latvian_faded }
+				remove_variable = rp_awakening_latvian_faded
+			}
+			if = {
+				limit = { has_variable = rp_awakening_latvian_refused }
+				remove_variable = rp_awakening_latvian_refused
+			}
+			if = {
+				limit = { has_variable = rp_awakening_latvian_commission }
+				remove_variable = rp_awakening_latvian_commission
+			}
+			add_journal_entry = { type = je_rp_awakening }
+		}
+	}
+}
+
+# Lithuanian pressure +50
+rp_awakening_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			je:je_rp_awakening = {
+				add_progress = { value = 50 name = rp_awakening_lithuanian_progress_bar }
+			}
+		}
+	}
+}
+
+# Ruthenian pressure +50
+rp_awakening_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			je:je_rp_awakening = {
+				add_progress = { value = 50 name = rp_awakening_ruthenian_progress_bar }
+			}
+		}
+	}
+}
+
+# Latvian pressure +50
+rp_awakening_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			je:je_rp_awakening = {
+				add_progress = { value = 50 name = rp_awakening_latvian_progress_bar }
+			}
+		}
+	}
+}
+
+# The first silenced nation prepares a rising, whatever the mood in its homeland
+rp_awakening_debug.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = rp_awakening_lithuanian_suppressed }
+			trigger_event = { id = rp_awakening.41 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = rp_awakening_ruthenian_suppressed }
+			trigger_event = { id = rp_awakening.42 popup = yes }
+		}
+		else_if = {
+			limit = { has_variable = rp_awakening_latvian_suppressed }
+			trigger_event = { id = rp_awakening.43 popup = yes }
+		}
+	}
+}

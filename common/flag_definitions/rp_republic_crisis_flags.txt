@@ -1,0 +1,28 @@
+﻿# The white and red flag of the republic, vanilla POL_republic
+INJECT:PLC = {
+	flag_definition = {
+		coa = POL_republic
+		subject_canton = POL_republic
+		priority = 35
+		trigger = {
+			scope:actor ?= {
+				has_variable = rp_crisis_republic
+				country_has_monarchy_law = no
+			}
+		}
+	}
+}
+
+INJECT:RZC = {
+	flag_definition = {
+		coa = POL_republic
+		subject_canton = POL_republic
+		priority = 35
+		trigger = {
+			scope:actor ?= {
+				has_variable = rp_crisis_republic
+				country_has_monarchy_law = no
+			}
+		}
+	}
+}

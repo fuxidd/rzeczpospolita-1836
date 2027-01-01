@@ -1,0 +1,540 @@
+﻿### For je_rp_awakening. Pressure of the national movements: a full bar brings an open demand
+
+# Bars shown together define their look with textures instead of default/default_green/default_bad:
+# the journal gives such bars a taller slot, so stacked bars keep an even gap.
+rp_awakening_lithuanian_progress_bar = {
+	name = "rp_awakening_lithuanian_progress_bar"
+	desc = "rp_awakening_lithuanian_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_bad_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_bad_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				rp_awakening_holds_lithuanian = yes
+				NOT = { rp_awakening_lithuanian_settled = yes }
+			}
+			add = {
+				desc = "rp_awakening_from_homelands"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_awakening_lithuanian_refused
+			}
+			add = {
+				desc = "rp_awakening_from_refusal"
+				value = 0.3
+			}
+		}
+		add = {
+			desc = "rp_awakening_from_fervor"
+			value = cu:lithuanian.culture_current_fervor
+			divide = 100
+			max = 0.4
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+			}
+			add = {
+				desc = "rp_awakening_from_nationalism"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = mass_communication
+				institution_investment_level = {
+					institution = institution_schools
+					value >= 2
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_schools"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					turmoil >= 0.25
+					state_region = {
+						is_homeland = cu:lithuanian
+					}
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_citizenship"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				var:rp_nations_path ?= flag:unitary
+			}
+			add = {
+				desc = "rp_awakening_from_unitary_path"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_polish_schools
+			}
+			add = {
+				desc = "rp_unitary_from_polish_schools"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				country_has_primary_culture = cu:lithuanian
+			}
+			add = {
+				desc = "rp_awakening_from_primary_lithuanian"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				NOT = { country_has_primary_culture = cu:lithuanian }
+			}
+			add = {
+				desc = "rp_awakening_from_lost_primary"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_accord_from_open_citizenship"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				var:rp_nations_path ?= flag:federation
+			}
+			add = {
+				desc = "rp_awakening_from_federation_path"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_awakening_societies
+			}
+			add = {
+				desc = "rp_awakening_from_societies"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_awakening_surveillance
+			}
+			add = {
+				desc = "rp_awakening_from_surveillance"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					rp_awakening_lithuanian_settled = yes
+					NOT = { rp_awakening_holds_lithuanian = yes }
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_settled"
+				value = -10
+			}
+		}
+	}
+
+	start_value = 25
+	min_value = 0
+	max_value = 100
+}
+
+rp_awakening_ruthenian_progress_bar = {
+	name = "rp_awakening_ruthenian_progress_bar"
+	desc = "rp_awakening_ruthenian_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_bad_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_bad_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				rp_awakening_holds_ruthenian = yes
+				NOT = { rp_awakening_ruthenian_settled = yes }
+			}
+			add = {
+				desc = "rp_awakening_from_homelands"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_awakening_ruthenian_refused
+			}
+			add = {
+				desc = "rp_awakening_from_refusal"
+				value = 0.3
+			}
+		}
+		add = {
+			desc = "rp_awakening_from_fervor"
+			value = cu:ukrainian.culture_current_fervor
+			divide = 100
+			max = 0.4
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+			}
+			add = {
+				desc = "rp_awakening_from_nationalism"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = mass_communication
+				institution_investment_level = {
+					institution = institution_schools
+					value >= 2
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_schools"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					turmoil >= 0.25
+					state_region = {
+						OR = {
+							is_homeland = cu:ukrainian
+							is_homeland = cu:byelorussian
+						}
+					}
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_citizenship"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				var:rp_nations_path ?= flag:unitary
+			}
+			add = {
+				desc = "rp_awakening_from_unitary_path"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_polish_schools
+			}
+			add = {
+				desc = "rp_unitary_from_polish_schools"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					is_involved_in_journal_entry = je_ukraine_cultural_renaissance
+					is_involved_in_journal_entry = je_belarus_cultural_renaissance
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_renaissance"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_privileges_ruthenian
+			}
+			add = {
+				desc = "rp_accord_from_privileges"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_accord_from_open_citizenship"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				var:rp_nations_path ?= flag:federation
+			}
+			add = {
+				desc = "rp_awakening_from_federation_path"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_awakening_societies
+			}
+			add = {
+				desc = "rp_awakening_from_societies"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_awakening_surveillance
+			}
+			add = {
+				desc = "rp_awakening_from_surveillance"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					rp_awakening_ruthenian_settled = yes
+					NOT = { rp_awakening_holds_ruthenian = yes }
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_settled"
+				value = -10
+			}
+		}
+	}
+
+	start_value = 25
+	min_value = 0
+	max_value = 100
+}
+
+rp_awakening_latvian_progress_bar = {
+	name = "rp_awakening_latvian_progress_bar"
+	desc = "rp_awakening_latvian_progress_bar_desc"
+
+	progress_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+	glow_texture = "gfx/interface/progressbar/progressbar_bad_glow.dds"
+	glow_line_texture = "gfx/interface/progressbar/progressbar_bad_glow_line.dds"
+
+	monthly_progress = {
+		progress_condition = {
+			limit = {
+				rp_awakening_holds_latvian = yes
+				NOT = { rp_awakening_latvian_settled = yes }
+			}
+			add = {
+				desc = "rp_awakening_from_homelands"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_awakening_latvian_refused
+			}
+			add = {
+				desc = "rp_awakening_from_refusal"
+				value = 0.3
+			}
+		}
+		add = {
+			desc = "rp_awakening_from_fervor"
+			value = cu:latvian.culture_current_fervor
+			divide = 100
+			max = 0.4
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = nationalism
+			}
+			add = {
+				desc = "rp_awakening_from_nationalism"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_technology_researched = mass_communication
+				institution_investment_level = {
+					institution = institution_schools
+					value >= 2
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_schools"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				any_scope_state = {
+					turmoil >= 0.25
+					state_region = {
+						is_homeland = cu:latvian
+					}
+				}
+			}
+			add = {
+				desc = "rp_nations_from_turmoil"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_ethnostate
+					has_law_or_variant = law_type:law_national_supremacy
+				}
+			}
+			add = {
+				desc = "rp_unitary_from_citizenship"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				var:rp_nations_path ?= flag:unitary
+			}
+			add = {
+				desc = "rp_awakening_from_unitary_path"
+				value = 0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_polish_schools
+			}
+			add = {
+				desc = "rp_unitary_from_polish_schools"
+				value = 0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_landed_voting
+					has_law_or_variant = law_type:law_serfdom
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_barons"
+				value = 0.2
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = rp_privileges_latvian
+			}
+			add = {
+				desc = "rp_accord_from_privileges"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_cultural_exclusion
+					has_law_or_variant = law_type:law_multicultural
+				}
+			}
+			add = {
+				desc = "rp_accord_from_open_citizenship"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				var:rp_nations_path ?= flag:federation
+			}
+			add = {
+				desc = "rp_awakening_from_federation_path"
+				value = -0.3
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_awakening_societies
+			}
+			add = {
+				desc = "rp_awakening_from_societies"
+				value = -0.4
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_modifier = modifier_rp_awakening_surveillance
+			}
+			add = {
+				desc = "rp_awakening_from_surveillance"
+				value = -0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					rp_awakening_latvian_settled = yes
+					NOT = { rp_awakening_holds_latvian = yes }
+				}
+			}
+			add = {
+				desc = "rp_awakening_from_settled"
+				value = -10
+			}
+		}
+	}
+
+	start_value = 25
+	min_value = 0
+	max_value = 100
+}

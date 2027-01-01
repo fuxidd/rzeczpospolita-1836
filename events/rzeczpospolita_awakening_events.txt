@@ -1,0 +1,1152 @@
+﻿# Events of je_rp_awakening
+namespace = rp_awakening
+
+# The nations of the Commonwealth begin to print, sing and count themselves
+rp_awakening.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.1.t
+	desc = rp_awakening.1.d
+	flavor = rp_awakening.1.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+	}
+
+	option = {
+		name = rp_awakening.1.a
+		default_option = yes
+		rp_awakening_adopt_societies = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 40
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.1.b
+		trigger = {
+			NOT = { has_law_or_variant = law_type:law_protected_speech }
+		}
+		rp_awakening_adopt_surveillance = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.1.c
+		custom_tooltip = rp_awakening_wait_tt
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+# The Lithuanian demands
+rp_awakening.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_awakening.11.d_refused
+				trigger = { has_variable = rp_awakening_lithuanian_refused }
+			}
+			triggered_desc = {
+				desc = rp_awakening.11.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_awakening.11.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		rp_awakening_lithuanian_settled = no
+	}
+
+	option = {
+		name = rp_awakening.11.a
+		default_option = yes
+		rp_awakening_lithuanian_grant = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 50
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.11.b
+		trigger = {
+			NOT = { has_variable = rp_awakening_lithuanian_commission }
+		}
+		rp_awakening_lithuanian_commission = yes
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_awakening.11.c
+		trigger = {
+			NOT = { has_variable = rp_awakening_lithuanian_refused }
+		}
+		rp_awakening_lithuanian_refuse = yes
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.11.e
+		trigger = {
+			has_variable = rp_awakening_lithuanian_refused
+		}
+		rp_awakening_lithuanian_suppress = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+}
+
+# The Ruthenian demands
+rp_awakening.12 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.12.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_awakening.12.d_refused
+				trigger = { has_variable = rp_awakening_ruthenian_refused }
+			}
+			triggered_desc = {
+				desc = rp_awakening.12.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_awakening.12.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitator_speaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		rp_awakening_ruthenian_settled = no
+	}
+
+	option = {
+		name = rp_awakening.12.a
+		default_option = yes
+		rp_awakening_ruthenian_grant = yes
+		add_radicals = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 50
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.12.b
+		trigger = {
+			NOT = { has_variable = rp_awakening_ruthenian_commission }
+		}
+		rp_awakening_ruthenian_commission = yes
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_awakening.12.c
+		trigger = {
+			NOT = { has_variable = rp_awakening_ruthenian_refused }
+		}
+		rp_awakening_ruthenian_refuse = yes
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.12.e
+		trigger = {
+			has_variable = rp_awakening_ruthenian_refused
+		}
+		rp_awakening_ruthenian_suppress = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+}
+
+# The Latvian demands
+rp_awakening.13 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.13.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_awakening.13.d_refused
+				trigger = { has_variable = rp_awakening_latvian_refused }
+			}
+			triggered_desc = {
+				desc = rp_awakening.13.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_awakening.13.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_ruler_speaking_to_people"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_protest.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		rp_awakening_latvian_settled = no
+	}
+
+	option = {
+		name = rp_awakening.13.a
+		default_option = yes
+		rp_awakening_latvian_grant = yes
+		add_radicals = { value = medium_radicals culture = cu:east_german }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 50
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.13.b
+		trigger = {
+			NOT = { has_variable = rp_awakening_latvian_commission }
+		}
+		rp_awakening_latvian_commission = yes
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = rp_awakening.13.c
+		trigger = {
+			NOT = { has_variable = rp_awakening_latvian_refused }
+		}
+		rp_awakening_latvian_refuse = yes
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.13.e
+		trigger = {
+			has_variable = rp_awakening_latvian_refused
+		}
+		rp_awakening_latvian_suppress = yes
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+}
+
+# The Lithuanian movement calms down on its own
+rp_awakening.14 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.14.t
+	desc = rp_awakening.14.d
+	flavor = rp_awakening.14.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_christianity"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_awakening.14.a
+		default_option = yes
+		add_loyalists = { value = small_radicals culture = cu:lithuanian }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The Ruthenian movement calms down on its own
+rp_awakening.15 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.15.t
+	desc = rp_awakening.15.d
+	flavor = rp_awakening.15.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_awakening.15.a
+		default_option = yes
+		add_loyalists = { value = small_radicals culture = cu:ukrainian }
+		add_loyalists = { value = small_radicals culture = cu:byelorussian }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# The Latvian movement calms down on its own
+rp_awakening.16 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.16.t
+	desc = rp_awakening.16.d
+	flavor = rp_awakening.16.f
+
+	duration = 3
+
+	event_image = {
+		video = "southamerica_aristocrats"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_awakening.16.a
+		default_option = yes
+		add_loyalists = { value = small_radicals culture = cu:latvian }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A history of Lithuania written in Lithuanian
+rp_awakening.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.21.t
+	desc = rp_awakening.21.d
+	flavor = rp_awakening.21.f
+
+	duration = 3
+
+	event_image = {
+		video = "ep1_printing_press"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+		rp_awakening_lithuanian_settled = no
+		rp_awakening_holds_lithuanian = yes
+	}
+
+	option = {
+		name = rp_awakening.21.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_printed_history
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_lithuanian_loss_8_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -8 name = rp_awakening_lithuanian_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.21.b
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_lithuanian_gain_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 10 name = rp_awakening_lithuanian_progress_bar }
+				}
+			}
+		}
+		add_radicals = { value = small_radicals culture = cu:lithuanian }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 30
+			}
+		}
+	}
+}
+
+# The almanac of the Ruthenian Triad
+rp_awakening.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.22.t
+	desc = rp_awakening.22.d
+	flavor = rp_awakening.22.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitators_sneaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+		rp_awakening_ruthenian_settled = no
+		rp_awakening_holds_ruthenian = yes
+		any_scope_state = {
+			state_region = s:STATE_EAST_GALICIA
+		}
+	}
+
+	option = {
+		name = rp_awakening.22.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_almanac
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_loss_8_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -8 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.22.b
+		add_modifier = {
+			name = modifier_rp_awakening_confiscation
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_gain_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 10 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		add_radicals = { value = small_radicals culture = cu:ukrainian }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 30
+			}
+		}
+	}
+}
+
+# The war of the alphabets
+rp_awakening.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.23.t
+	desc = rp_awakening.23.d
+	flavor = rp_awakening.23.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+		rp_awakening_ruthenian_settled = no
+		rp_awakening_holds_ruthenian = yes
+	}
+
+	option = {
+		name = rp_awakening.23.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_own_alphabet
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_loss_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -10 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.23.b
+		add_modifier = {
+			name = modifier_rp_awakening_latin_alphabet
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_gain_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 10 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		rp_awakening_unification_gain = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 40
+			}
+		}
+	}
+}
+
+# An opera with Belarusian peasants on stage
+rp_awakening.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.24.t
+	desc = rp_awakening.24.d
+	flavor = rp_awakening.24.f
+
+	duration = 3
+
+	event_image = {
+		video = "middleeast_upperclass_party"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+		rp_awakening_ruthenian_settled = no
+		rp_awakening_holds_ruthenian = yes
+		any_scope_state = {
+			state_region = { is_homeland = cu:byelorussian }
+		}
+	}
+
+	option = {
+		name = rp_awakening.24.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_village_theatre
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_loss_8_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -8 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		add_loyalists = { value = small_radicals culture = cu:byelorussian }
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.24.b
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_gain_8_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 8 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		add_radicals = { value = small_radicals culture = cu:byelorussian }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 20
+			}
+		}
+	}
+}
+
+# Collectors of Latvian songs and the barons of Courland
+rp_awakening.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.25.t
+	desc = rp_awakening.25.d
+	flavor = rp_awakening.25.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_russian_serfs"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+		rp_awakening_latvian_settled = no
+		rp_awakening_holds_latvian = yes
+	}
+
+	option = {
+		name = rp_awakening.25.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_folk_songs
+			days = normal_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_latvian_loss_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -10 name = rp_awakening_latvian_progress_bar }
+				}
+			}
+		}
+		add_radicals = { value = small_radicals culture = cu:east_german }
+		ai_chance = {
+			base = 50
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.25.b
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_latvian_gain_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 10 name = rp_awakening_latvian_progress_bar }
+				}
+			}
+		}
+		add_radicals = { value = small_radicals culture = cu:latvian }
+		add_loyalists = { value = small_radicals culture = cu:east_german }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 20
+			}
+		}
+	}
+}
+
+# Students in Vilnius and Lviv ask for chairs of their languages
+rp_awakening.26 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.26.t
+	desc = rp_awakening.26.d
+	flavor = rp_awakening.26.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_art_gallery"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = { days = 7300 }
+
+	trigger = {
+		has_journal_entry = je_rp_awakening
+		rp_awakening_lithuanian_settled = no
+		rp_awakening_ruthenian_settled = no
+		rp_awakening_holds_lithuanian = yes
+		rp_awakening_holds_ruthenian = yes
+	}
+
+	option = {
+		name = rp_awakening.26.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_language_chairs
+			days = long_modifier_time
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_lithuanian_loss_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -10 name = rp_awakening_lithuanian_progress_bar }
+				}
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_loss_10_tt
+				je:je_rp_awakening = {
+					add_progress = { value = -10 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 20
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.26.b
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_lithuanian_gain_5_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 5 name = rp_awakening_lithuanian_progress_bar }
+				}
+			}
+		}
+		if = {
+			limit = { has_journal_entry = je_rp_awakening }
+			custom_tooltip = {
+				text = rp_awakening_ruthenian_gain_5_tt
+				je:je_rp_awakening = {
+					add_progress = { value = 5 name = rp_awakening_ruthenian_progress_bar }
+				}
+			}
+		}
+		add_loyalists = { value = small_radicals culture = cu:polish }
+		ai_chance = {
+			base = 20
+			modifier = {
+				trigger = { rp_king_favours_unitary = yes }
+				add = 30
+			}
+		}
+	}
+}
+
+# The question of the nations is closed for a generation
+rp_awakening.30 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.30.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = rp_awakening.30.d_mixed
+				trigger = { rp_awakening_any_suppressed = yes rp_awakening_any_granted = yes }
+			}
+			triggered_desc = {
+				desc = rp_awakening.30.d_silenced
+				trigger = { rp_awakening_any_suppressed = yes }
+			}
+			triggered_desc = {
+				desc = rp_awakening.30.d_concord
+				trigger = { rp_awakening_any_granted = yes }
+			}
+			triggered_desc = {
+				desc = rp_awakening.30.d_quiet
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = rp_awakening.30.f
+
+	duration = 3
+
+	event_image = {
+		video = "unspecific_signed_contract"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {
+		name = rp_awakening.30.a
+		default_option = yes
+		trigger = {
+			rp_awakening_any_suppressed = no
+		}
+		add_modifier = {
+			name = modifier_rp_awakening_concord
+			days = very_long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = rp_awakening.30.b
+		trigger = {
+			rp_awakening_any_suppressed = yes
+		}
+		add_modifier = {
+			name = modifier_rp_awakening_uneasy_silence
+			days = very_long_modifier_time
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A silenced nation prepares a rising: Lithuanian
+rp_awakening.41 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.41.t
+	desc = rp_awakening.41.d
+	flavor = rp_awakening.41.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_agitators_sneaking"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_awakening_lithuanian_suppressed
+	}
+
+	option = {
+		name = rp_awakening.41.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_martial_law
+			days = normal_modifier_time
+		}
+		random_list = {
+			70 = {
+				custom_tooltip = {
+					text = rp_awakening_uprising_prevented_tt
+					set_variable = { name = rp_awakening_lithuanian_quiet days = 1825 }
+				}
+			}
+			30 = {
+				rp_awakening_lithuanian_rise = yes
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_awakening.41.b
+		rp_awakening_lithuanian_concede = yes
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.41.c
+		rp_awakening_lithuanian_rise = yes
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# A silenced nation prepares a rising: Ruthenian
+rp_awakening.42 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.42.t
+	desc = rp_awakening.42.d
+	flavor = rp_awakening.42.f
+
+	duration = 3
+
+	event_image = {
+		video = "votp_conspiring"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_awakening_ruthenian_suppressed
+	}
+
+	option = {
+		name = rp_awakening.42.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_martial_law
+			days = normal_modifier_time
+		}
+		random_list = {
+			70 = {
+				custom_tooltip = {
+					text = rp_awakening_uprising_prevented_tt
+					set_variable = { name = rp_awakening_ruthenian_quiet days = 1825 }
+				}
+			}
+			30 = {
+				rp_awakening_ruthenian_rise = yes
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_awakening.42.b
+		rp_awakening_ruthenian_concede = yes
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.42.c
+		rp_awakening_ruthenian_rise = yes
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+# A silenced nation prepares a rising: Latvian
+rp_awakening.43 = {
+	type = country_event
+	placement = ROOT
+
+	title = rp_awakening.43.t
+	desc = rp_awakening.43.d
+	flavor = rp_awakening.43.f
+
+	duration = 3
+
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		has_variable = rp_awakening_latvian_suppressed
+	}
+
+	option = {
+		name = rp_awakening.43.a
+		default_option = yes
+		add_modifier = {
+			name = modifier_rp_awakening_martial_law
+			days = normal_modifier_time
+		}
+		random_list = {
+			70 = {
+				custom_tooltip = {
+					text = rp_awakening_uprising_prevented_tt
+					set_variable = { name = rp_awakening_latvian_quiet days = 1825 }
+				}
+			}
+			30 = {
+				rp_awakening_latvian_rise = yes
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = rp_awakening.43.b
+		rp_awakening_latvian_concede = yes
+		ai_chance = {
+			base = 30
+			modifier = {
+				trigger = { rp_king_favours_federation = yes }
+				add = 30
+			}
+		}
+	}
+
+	option = {
+		name = rp_awakening.43.c
+		rp_awakening_latvian_rise = yes
+		ai_chance = {
+			base = 5
+		}
+	}
+}

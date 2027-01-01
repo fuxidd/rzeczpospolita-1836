@@ -1,0 +1,11 @@
+﻿l_polish:
+ STATE_POMERANIA:0 "Pomorze Zachodnie"
+ HUB_NAME_STATE_POMERANIA_port:0 "Kolberg"
+ HUB_NAME_STATE_POMERANIA_mine:0 "Pyritz"
+ HUB_NAME_STATE_POMERANIA_port_french:0 "Kolberg"
+ HUB_NAME_STATE_POMERANIA_mine_french:0 "Pyritz"
+ HUB_NAME_STATE_BRANDENBURG_mine:0 "Frankfurt nad Odrą"
+ HUB_NAME_STATE_BRANDENBURG_wood:0 "Prenzlau"
+ HUB_NAME_STATE_LOWER_SILESIA_mine:0 "Wałbrzych"
+ HUB_NAME_STATE_LOWER_SILESIA_mine_polish:0 "Wałbrzych"
+ HUB_NAME_STATE_LOWER_SILESIA_mine_czech:0 "Valbřich"

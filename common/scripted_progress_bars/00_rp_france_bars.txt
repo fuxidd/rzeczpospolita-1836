@@ -1,0 +1,109 @@
+﻿### For je_rp_france_eagle
+
+rp_france_support_bar = {
+	name = "rp_france_support_bar"
+	desc = "rp_france_support_bar_desc"
+
+	default = yes
+
+	monthly_progress = {
+		add = {
+			desc = "rp_france_from_time"
+			value = -0.5
+		}
+		progress_condition = {
+			limit = {
+				c:FRA ?= { government_legitimacy < 25 }
+			}
+			add = {
+				desc = "rp_france_from_no_legitimacy"
+				value = 1
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:FRA ?= {
+					government_legitimacy >= 25
+					government_legitimacy < 50
+				}
+			}
+			add = {
+				desc = "rp_france_from_low_legitimacy"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:FRA ?= { government_legitimacy >= 75 }
+			}
+			add = {
+				desc = "rp_france_from_high_legitimacy"
+				value = -0.75
+			}
+		}
+		progress_condition = {
+			limit = {
+				c:FRA ?= {
+					any_political_movement = { is_political_movement_type = movement_bonapartist }
+				}
+			}
+			add = {
+				desc = "rp_france_from_movement"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = {
+				country_rank >= rank_value:great_power
+			}
+			add = {
+				desc = "rp_france_from_great_power"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = { has_modifier = modifier_rp_france_agents }
+			add = {
+				desc = "rp_france_from_agents"
+				value = 1.5
+			}
+		}
+		progress_condition = {
+			limit = { has_modifier = modifier_rp_france_press }
+			add = {
+				desc = "rp_france_from_press"
+				value = 1
+			}
+		}
+		progress_condition = {
+			limit = {
+				OR = {
+					has_variable = rp_france_ashes_paris
+					has_variable = rp_france_ashes_warsaw
+				}
+			}
+			add = {
+				desc = "rp_france_from_ashes"
+				value = 0.5
+			}
+		}
+		progress_condition = {
+			limit = { has_variable = rp_france_falls }
+			add = {
+				desc = "rp_france_from_falls"
+				value = -0.25
+			}
+		}
+		progress_condition = {
+			limit = { has_modifier = modifier_rp_france_network_exposed }
+			add = {
+				desc = "rp_france_from_exposed"
+				value = -1
+			}
+		}
+	}
+
+	start_value = 10
+	min_value = 0
+	max_value = 100
+}

@@ -1,0 +1,222 @@
+﻿on_monthly_pulse_country = {
+	on_actions = { rp_awakening_upkeep }
+}
+
+rp_awakening_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+	}
+	effect = {
+		if = {
+			limit = {
+				has_modifier = modifier_rp_awakening_lithuanian_refused
+				rp_awakening_lithuanian_settled = yes
+			}
+			remove_modifier = modifier_rp_awakening_lithuanian_refused
+		}
+		# Campaigns in which the demands were refused before the refusal had lasting consequences
+		else_if = {
+			limit = {
+				has_variable = rp_awakening_lithuanian_refused
+				rp_awakening_lithuanian_settled = no
+				NOT = { has_variable = rp_awakening_lithuanian_refusal_felt }
+			}
+			set_variable = rp_awakening_lithuanian_refusal_felt
+			add_modifier = {
+				name = modifier_rp_awakening_lithuanian_refused
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_rp_awakening_ruthenian_refused
+				rp_awakening_ruthenian_settled = yes
+			}
+			remove_modifier = modifier_rp_awakening_ruthenian_refused
+		}
+		# Campaigns in which the demands were refused before the refusal had lasting consequences
+		else_if = {
+			limit = {
+				has_variable = rp_awakening_ruthenian_refused
+				rp_awakening_ruthenian_settled = no
+				NOT = { has_variable = rp_awakening_ruthenian_refusal_felt }
+			}
+			set_variable = rp_awakening_ruthenian_refusal_felt
+			add_modifier = {
+				name = modifier_rp_awakening_ruthenian_refused
+				days = long_modifier_time
+			}
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_rp_awakening_latvian_refused
+				rp_awakening_latvian_settled = yes
+			}
+			remove_modifier = modifier_rp_awakening_latvian_refused
+		}
+		# Campaigns in which the demands were refused before the refusal had lasting consequences
+		else_if = {
+			limit = {
+				has_variable = rp_awakening_latvian_refused
+				rp_awakening_latvian_settled = no
+				NOT = { has_variable = rp_awakening_latvian_refusal_felt }
+			}
+			set_variable = rp_awakening_latvian_refusal_felt
+			add_modifier = {
+				name = modifier_rp_awakening_latvian_refused
+				days = long_modifier_time
+			}
+		}
+		# The federal accord makes the nation a partner after all
+		if = {
+			limit = {
+				has_variable = rp_accord_ruthenian
+				has_modifier = modifier_rp_awakening_ruthenian_silenced
+			}
+			remove_modifier = modifier_rp_awakening_ruthenian_silenced
+		}
+		# The federal accord makes the nation a partner after all
+		if = {
+			limit = {
+				has_variable = rp_accord_latvian
+				has_modifier = modifier_rp_awakening_latvian_silenced
+			}
+			remove_modifier = modifier_rp_awakening_latvian_silenced
+		}
+		if = {
+			limit = {
+				rp_awakening_holds_nations_down = yes
+				NOT = { has_modifier = modifier_rp_awakening_prison_of_nations }
+			}
+			add_modifier = { name = modifier_rp_awakening_prison_of_nations }
+		}
+		else_if = {
+			limit = {
+				rp_awakening_holds_nations_down = no
+				has_modifier = modifier_rp_awakening_prison_of_nations
+			}
+			remove_modifier = modifier_rp_awakening_prison_of_nations
+		}
+		rp_awakening_refresh_states = yes
+		# A rising that has begun gathers strength
+		if = {
+			limit = { has_variable = rp_awakening_uprising }
+			every_civil_war = {
+				limit = {
+					is_civil_war_type = secession
+					political_movement ?= { has_modifier = modifier_rp_awakening_insurrection }
+				}
+				add_civil_war_progress = 0.05
+			}
+		}
+	}
+}
+
+on_half_yearly_pulse_country = {
+	on_actions = { rp_awakening_unrest }
+}
+
+rp_awakening_unrest = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = plc_election_finished
+	}
+	effect = {
+		# On the unitary path rp_nations_resistance already radicalizes the minorities
+		if = {
+			limit = {
+				NOR = {
+					rp_unification_under_way = yes
+					has_journal_entry = je_rp_polish_homelands
+				}
+			}
+			every_scope_state = {
+				limit = {
+					turmoil < 0.35
+					OR = {
+						has_modifier = modifier_rp_awakening_state_silenced
+						has_modifier = modifier_rp_awakening_state_defiance
+					}
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_modifier = modifier_rp_awakening_lithuanian_silenced
+								has_modifier = modifier_rp_awakening_lithuanian_refused
+							}
+						}
+					}
+					add_radicals_in_state = { value = very_small_radicals culture = cu:lithuanian }
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_modifier = modifier_rp_awakening_ruthenian_silenced
+								has_modifier = modifier_rp_awakening_ruthenian_refused
+							}
+						}
+					}
+					add_radicals_in_state = { value = very_small_radicals culture = cu:ukrainian }
+					add_radicals_in_state = { value = very_small_radicals culture = cu:byelorussian }
+				}
+				if = {
+					limit = {
+						owner ?= {
+							OR = {
+								has_modifier = modifier_rp_awakening_latvian_silenced
+								has_modifier = modifier_rp_awakening_latvian_refused
+							}
+						}
+					}
+					add_radicals_in_state = { value = very_small_radicals culture = cu:latvian }
+				}
+			}
+		}
+		# One warning at a time
+		if = {
+			limit = {
+				NOT = { has_variable = rp_awakening_uprising }
+				NOT = { has_variable = rp_awakening_warning }
+				NOT = { has_variable = rp_awakening_lithuanian_quiet }
+				rp_awakening_lithuanian_on_the_brink = yes
+			}
+			random = {
+				chance = rp_awakening_uprising_chance
+				set_variable = { name = rp_awakening_warning days = 90 }
+				set_variable = { name = rp_awakening_lithuanian_quiet days = 180 }
+				trigger_event = { id = rp_awakening.41 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = rp_awakening_uprising }
+				NOT = { has_variable = rp_awakening_warning }
+				NOT = { has_variable = rp_awakening_ruthenian_quiet }
+				rp_awakening_ruthenian_on_the_brink = yes
+			}
+			random = {
+				chance = rp_awakening_uprising_chance
+				set_variable = { name = rp_awakening_warning days = 90 }
+				set_variable = { name = rp_awakening_ruthenian_quiet days = 180 }
+				trigger_event = { id = rp_awakening.42 popup = yes }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = rp_awakening_uprising }
+				NOT = { has_variable = rp_awakening_warning }
+				NOT = { has_variable = rp_awakening_latvian_quiet }
+				rp_awakening_latvian_on_the_brink = yes
+			}
+			random = {
+				chance = rp_awakening_uprising_chance
+				set_variable = { name = rp_awakening_warning days = 90 }
+				set_variable = { name = rp_awakening_latvian_quiet days = 180 }
+				trigger_event = { id = rp_awakening.43 popup = yes }
+			}
+		}
+	}
+}

@@ -1,0 +1,112 @@
+﻿# Used by the partition of Russia: je_rp_unite_ruthenia, je_rp_russian_question
+
+# The Habsburg and the Wettin court will not wage war on the tsar for Ruthenia
+rp_king_may_partition_russia = {
+	NOR = {
+		var:rp_nations_house ?= flag:habsburg
+		var:rp_nations_house ?= flag:wettyn
+	}
+}
+
+# Scope: state. Every Ukrainian and Byelorussian homeland of 1836
+rp_state_is_ruthenian_land = {
+	OR = {
+		state_region = s:STATE_BREST
+		state_region = s:STATE_MINSK
+		state_region = s:STATE_MOGILEV
+		state_region = s:STATE_VITEBSK
+		state_region = s:STATE_VOLHYNIA
+		state_region = s:STATE_KIEV
+		state_region = s:STATE_CHERNIHIV
+		state_region = s:STATE_KHARKOV
+		state_region = s:STATE_KURSK
+		state_region = s:STATE_ROSTOV
+		state_region = s:STATE_TAURIDA
+		state_region = s:STATE_CHERSON
+		state_region = s:STATE_CRIMEA
+		state_region = s:STATE_BESSARABIA
+		state_region = s:STATE_EAST_GALICIA
+		state_region = s:STATE_BUKOVINA
+		state_region = s:STATE_RUTHENIA
+	}
+}
+
+# Scope: state. The old principalities of Rus'
+rp_state_is_rus_land = {
+	OR = {
+		state_region = s:STATE_MOSCOW
+		state_region = s:STATE_INGRIA
+		state_region = s:STATE_SMOLENSK
+		state_region = s:STATE_PSKOV
+		state_region = s:STATE_NOVGOROD
+		state_region = s:STATE_TVER
+		state_region = s:STATE_YAROSLAVL
+		state_region = s:STATE_KOSTROMA
+		state_region = s:STATE_VOLOGDA
+		state_region = s:STATE_NIZHNY_NOVGOROD
+		state_region = s:STATE_RYAZAN
+		state_region = s:STATE_TULA
+		state_region = s:STATE_ORYOL
+	}
+}
+
+# Scope: country
+rp_can_proclaim_ruthenia = {
+	rp_is_commonwealth = yes
+	var:rp_nations_path ?= flag:federation
+	rp_king_may_partition_russia = yes
+	has_variable = rp_accord_ruthenian
+	NOT = { has_variable = rp_ruthenia_united }
+	OR = {
+		game_date >= 1850.1.1
+		has_variable = rp_russia_early_start
+	}
+	is_subject = no
+	country_has_monarchy_law = yes
+	rp_holds_all_ruthenia = yes
+}
+
+# Scope: country
+rp_holds_all_ruthenia = {
+	country_or_subject_owns_entire_state_region = STATE_BREST
+	country_or_subject_owns_entire_state_region = STATE_MINSK
+	country_or_subject_owns_entire_state_region = STATE_MOGILEV
+	country_or_subject_owns_entire_state_region = STATE_VITEBSK
+	country_or_subject_owns_entire_state_region = STATE_VOLHYNIA
+	country_or_subject_owns_entire_state_region = STATE_KIEV
+	country_or_subject_owns_entire_state_region = STATE_CHERNIHIV
+	country_or_subject_owns_entire_state_region = STATE_KHARKOV
+	country_or_subject_owns_entire_state_region = STATE_KURSK
+	country_or_subject_owns_entire_state_region = STATE_ROSTOV
+	country_or_subject_owns_entire_state_region = STATE_TAURIDA
+	country_or_subject_owns_entire_state_region = STATE_CHERSON
+	country_or_subject_owns_entire_state_region = STATE_CRIMEA
+	country_or_subject_owns_entire_state_region = STATE_BESSARABIA
+	country_or_subject_owns_entire_state_region = STATE_EAST_GALICIA
+	country_or_subject_owns_entire_state_region = STATE_BUKOVINA
+	country_or_subject_owns_entire_state_region = STATE_RUTHENIA
+}
+
+rp_holds_all_rus = {
+	country_or_subject_owns_entire_state_region = STATE_MOSCOW
+	country_or_subject_owns_entire_state_region = STATE_INGRIA
+	country_or_subject_owns_entire_state_region = STATE_SMOLENSK
+	country_or_subject_owns_entire_state_region = STATE_PSKOV
+	country_or_subject_owns_entire_state_region = STATE_NOVGOROD
+	country_or_subject_owns_entire_state_region = STATE_TVER
+	country_or_subject_owns_entire_state_region = STATE_YAROSLAVL
+	country_or_subject_owns_entire_state_region = STATE_KOSTROMA
+	country_or_subject_owns_entire_state_region = STATE_VOLOGDA
+	country_or_subject_owns_entire_state_region = STATE_NIZHNY_NOVGOROD
+	country_or_subject_owns_entire_state_region = STATE_RYAZAN
+	country_or_subject_owns_entire_state_region = STATE_TULA
+	country_or_subject_owns_entire_state_region = STATE_ORYOL
+}
+
+rp_holds_moscow = {
+	country_or_subject_owns_entire_state_region = STATE_MOSCOW
+}
+
+rp_holds_petersburg = {
+	country_or_subject_owns_entire_state_region = STATE_INGRIA
+}

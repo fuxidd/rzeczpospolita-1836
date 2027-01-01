@@ -1,0 +1,138 @@
+﻿# Testing only. Fired from the console through common/console_command_macros/rzeczpospolita_france_macros.txt
+namespace = rp_france_debug
+
+# Support +25
+rp_france_debug.1 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		je:je_rp_france_eagle ?= {
+			add_progress = { value = 25 name = rp_france_support_bar }
+		}
+	}
+}
+
+# Support 100, the choice appears
+rp_france_debug.2 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		je:je_rp_france_eagle ?= {
+			add_progress = { value = 100 name = rp_france_support_bar }
+		}
+		set_variable = rp_france_ready_told
+		trigger_event = { id = rp_france.10 popup = yes }
+	}
+}
+
+# The coup succeeds
+rp_france_debug.3 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		set_variable = { name = rp_france_path value = flag:coup }
+		set_variable = { name = rp_france_victory_pending days = 365 }
+		trigger_event = { id = rp_france.20 popup = yes }
+	}
+}
+
+# The coup fails
+rp_france_debug.4 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		trigger_event = { id = rp_france.12 popup = yes }
+	}
+}
+
+# The powers form a coalition against the union
+rp_france_debug.5 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		rp_france_in_union = yes
+	}
+
+	immediate = {
+		every_country = {
+			limit = { rp_france_guards_balance = yes }
+			set_variable = { name = rp_france_coalition days = 730 }
+		}
+		trigger_event = { id = rp_france.32 popup = yes }
+	}
+}
+
+# Royal Prussia goes to the Commonwealth
+rp_france_debug.6 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		rp_france_debug_take = { STATE = STATE_WEST_PRUSSIA }
+	}
+}
+
+# The Confederation of the Rhine is founded
+rp_france_debug.7 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = rp_france_league
+	}
+
+	immediate = {
+		trigger_event = { id = rp_france.41 popup = yes }
+	}
+}
+
+# London gives back the ashes
+rp_france_debug.8 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_journal_entry = je_rp_france_eagle
+	}
+
+	immediate = {
+		trigger_event = { id = rp_france.6 popup = yes }
+	}
+}
+
+# The empire falls and the exiles write to Warsaw within a month
+rp_france_debug.9 = {
+	type = country_event
+	hidden = yes
+
+	trigger = {
+		has_variable = rp_france_league
+	}
+
+	immediate = {
+		c:FRA ?= { activate_law = law_type:law_parliamentary_republic }
+		rp_france_lose_league = yes
+		remove_variable = rp_france_quiet
+	}
+}

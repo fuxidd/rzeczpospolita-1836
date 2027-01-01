@@ -1,0 +1,368 @@
+﻿### For je_rp_habsburg_loyalty
+
+rp_habsburg_pact_button = {
+	name = "rp_habsburg_pact_button"
+	desc = "rp_habsburg_pact_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_habsburg_trust_full_tt
+			je:je_rp_habsburg_loyalty ?= { "scripted_bar_progress(rp_habsburg_trust_bar)" >= 100 }
+		}
+		is_at_war = no
+		c:AUS ?= { is_at_war = no }
+		custom_tooltip = {
+			text = rp_habsburg_not_pending_tt
+			NOT = { has_variable = rp_habsburg_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_pact_tt
+			set_variable = { name = rp_habsburg_pending days = 180 }
+			trigger_event = { id = rp_habsburg.6 popup = yes }
+		}
+	}
+}
+
+rp_habsburg_loan_button = {
+	name = "rp_habsburg_loan_button"
+	desc = "rp_habsburg_loan_button_desc"
+
+	cooldown = { days = 1095 }
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		in_default = no
+		NOT = { has_modifier = modifier_rp_habsburg_loan }
+	}
+
+	ai_chance = {
+		value = 40
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_10_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 10 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_loan
+			days = 730
+			multiplier = money_amount_multiplier_small
+		}
+		change_relations = { country = c:AUS value = 15 }
+	}
+}
+
+rp_habsburg_wedding_button = {
+	name = "rp_habsburg_wedding_button"
+	desc = "rp_habsburg_wedding_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_habsburg_wedding_held }
+	}
+
+	possible = {
+		is_at_war = no
+		c:AUS ?= { relations:root >= relations_threshold:cordial }
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_wedding_tt
+			set_variable = rp_habsburg_wedding_held
+			trigger_event = { id = rp_habsburg.3 days = 90 popup = yes }
+		}
+	}
+}
+
+rp_habsburg_corps_button = {
+	name = "rp_habsburg_corps_button"
+	desc = "rp_habsburg_corps_button_desc"
+
+	cooldown = { days = 1825 }
+
+	visible = {
+		rp_habsburg_vienna_distracted = yes
+	}
+
+	possible = {
+		is_at_war = no
+	}
+
+	ai_chance = {
+		value = 50
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_trust_gain_15_tt
+			je:je_rp_habsburg_loyalty ?= {
+				add_progress = { value = 15 name = rp_habsburg_trust_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_corps_sent
+			days = 730
+		}
+		c:AUS ?= {
+			add_modifier = {
+				name = modifier_rp_habsburg_corps_received
+				days = 730
+			}
+		}
+	}
+}
+
+rp_habsburg_break_button = {
+	name = "rp_habsburg_break_button"
+	desc = "rp_habsburg_break_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		is_at_war = no
+		is_diplomatic_play_committed_participant = no
+		custom_tooltip = {
+			text = rp_habsburg_not_pending_tt
+			NOT = { has_variable = rp_habsburg_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_inheritance_opens_tt
+			rp_habsburg_choose_inheritance = yes
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_broken_word
+			days = normal_modifier_time
+		}
+		change_relations = { country = c:AUS value = -80 }
+	}
+}
+
+### For je_rp_habsburg_inheritance
+
+rp_habsburg_prague_button = {
+	name = "rp_habsburg_prague_button"
+	desc = "rp_habsburg_prague_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		NOT = { has_variable = rp_habsburg_bohemia_ready }
+	}
+
+	possible = {
+		in_default = no
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_bohemia_gain_12_tt
+			je:je_rp_habsburg_inheritance ?= {
+				add_progress = { value = 12 name = rp_habsburg_bohemia_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_agents_prague
+			days = 730
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -10 }
+		}
+	}
+}
+
+rp_habsburg_pest_button = {
+	name = "rp_habsburg_pest_button"
+	desc = "rp_habsburg_pest_button_desc"
+
+	cooldown = { days = 730 }
+
+	visible = {
+		NOT = { has_variable = rp_habsburg_hungary_ready }
+	}
+
+	possible = {
+		in_default = no
+	}
+
+	ai_chance = {
+		value = 60
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_hungary_gain_12_tt
+			je:je_rp_habsburg_inheritance ?= {
+				add_progress = { value = 12 name = rp_habsburg_hungary_bar }
+			}
+		}
+		add_modifier = {
+			name = modifier_rp_habsburg_agents_pest
+			days = 730
+		}
+		if = {
+			limit = { exists = c:HUN }
+			change_relations = { country = c:HUN value = 15 }
+		}
+		if = {
+			limit = { exists = c:AUS }
+			change_relations = { country = c:AUS value = -10 }
+		}
+	}
+}
+
+rp_habsburg_wenceslas_button = {
+	name = "rp_habsburg_wenceslas_button"
+	desc = "rp_habsburg_wenceslas_button_desc"
+
+	visible = {
+		NOT = { has_variable = rp_habsburg_bohemian_crown }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_habsburg_holds_bohemia_tt
+			rp_habsburg_holds_bohemia = yes
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_habsburg_not_pending_tt
+			NOT = { has_variable = rp_habsburg_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_wenceslas_tt
+			set_variable = { name = rp_habsburg_pending days = 180 }
+			trigger_event = { id = rp_habsburg.14 popup = yes }
+		}
+	}
+}
+
+rp_habsburg_stephen_button = {
+	name = "rp_habsburg_stephen_button"
+	desc = "rp_habsburg_stephen_button_desc"
+
+	cooldown = { days = 365 }
+
+	visible = {
+		NOT = { has_variable = rp_habsburg_hungarian_crown }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_habsburg_stephen_possible_tt
+			OR = {
+				rp_habsburg_hungary_is_ours = yes
+				rp_habsburg_hungary_can_be_asked = yes
+				rp_habsburg_hungary_can_be_restored = yes
+			}
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_habsburg_not_pending_tt
+			NOT = { has_variable = rp_habsburg_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_stephen_tt
+			set_variable = { name = rp_habsburg_pending days = 180 }
+			if = {
+				limit = {
+					OR = {
+						rp_habsburg_hungary_is_ours = yes
+						rp_habsburg_hungary_can_be_restored = yes
+					}
+				}
+				trigger_event = { id = rp_habsburg.12 popup = yes }
+			}
+			else = {
+				save_scope_as = rp_habsburg_heir
+				c:HUN ?= {
+					trigger_event = { id = rp_habsburg.11 days = 14 popup = yes }
+				}
+			}
+		}
+	}
+}
+
+rp_habsburg_three_crowns_button = {
+	name = "rp_habsburg_three_crowns_button"
+	desc = "rp_habsburg_three_crowns_button_desc"
+
+	visible = {
+		always = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = rp_habsburg_both_crowns_tt
+			has_variable = rp_habsburg_bohemian_crown
+			has_variable = rp_habsburg_hungarian_crown
+			rp_habsburg_holds_bohemia = yes
+			rp_habsburg_holds_hungary = yes
+		}
+		is_at_war = no
+		custom_tooltip = {
+			text = rp_habsburg_not_pending_tt
+			NOT = { has_variable = rp_habsburg_pending }
+		}
+	}
+
+	ai_chance = {
+		value = 100
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = rp_habsburg_three_crowns_tt
+			set_variable = { name = rp_habsburg_pending days = 180 }
+			trigger_event = { id = rp_habsburg.15 popup = yes }
+		}
+	}
+}

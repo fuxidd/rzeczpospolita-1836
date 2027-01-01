@@ -1,0 +1,122 @@
+﻿# Used by the Third Crown: je_rp_habsburg_loyalty, je_rp_habsburg_inheritance
+
+# Scope: country. A Habsburg reigns in the Commonwealth
+rp_habsburg_on_throne = {
+	rp_is_commonwealth = yes
+	country_has_monarchy_law = yes
+	OR = {
+		ruler ?= { has_variable = rp_habsburg_dynasty }
+		# A regent governs for a young Habsburg
+		AND = {
+			has_gov_regency = yes
+			heir ?= { has_variable = rp_habsburg_dynasty }
+		}
+	}
+}
+
+# Scope: country
+rp_habsburg_seeks_inheritance = {
+	var:rp_habsburg_path ?= flag:inheritance
+}
+
+# Scope: country. Vienna and Warsaw are bound to defend each other
+rp_habsburg_has_pact_with_vienna = {
+	exists = c:AUS
+	any_scope_treaty = {
+		binds = c:AUS
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+}
+
+# Scope: country. Vienna is busy elsewhere
+rp_habsburg_vienna_distracted = {
+	c:AUS ?= {
+		OR = {
+			is_at_war = yes
+			any_civil_war = { civil_war_progress > 0 }
+		}
+	}
+}
+
+# Scope: the Commonwealth. The lands of the Bohemian crown are held by us or by our subjects
+rp_habsburg_holds_bohemia = {
+	country_or_subject_owns_entire_state_region = STATE_BOHEMIA
+	country_or_subject_owns_entire_state_region = STATE_MORAVIA
+}
+
+# Scope: the Commonwealth. Hungary shares its king with us
+rp_habsburg_holds_hungary = {
+	c:HUN ?= {
+		is_subject_type = subject_type_personal_union
+		overlord ?= { rp_is_commonwealth = yes }
+	}
+}
+
+# Scope: the Commonwealth. Hungary already depends on us, but under another title
+rp_habsburg_hungary_is_ours = {
+	c:HUN ?= {
+		is_subject = yes
+		overlord ?= { rp_is_commonwealth = yes }
+	}
+}
+
+# Scope: the Commonwealth. An independent Hungary may be asked to elect our king
+rp_habsburg_hungary_can_be_asked = {
+	has_variable = rp_habsburg_hungary_ready
+	c:HUN ?= {
+		is_subject = no
+		is_at_war = no
+		is_revolutionary = no
+		relations:root >= relations_threshold:cordial
+	}
+}
+
+# Scope: the Commonwealth. Hungary has vanished from the map and its capital is ours
+rp_habsburg_hungary_can_be_restored = {
+	NOT = { exists = c:HUN }
+	owns_entire_state_region = STATE_CENTRAL_HUNGARY
+}
+
+# Scope: state
+rp_state_is_bohemian_crown = {
+	OR = {
+		state_region = s:STATE_BOHEMIA
+		state_region = s:STATE_MORAVIA
+	}
+}
+
+# Scope: state
+rp_state_is_hungarian_crown = {
+	OR = {
+		state_region = s:STATE_CENTRAL_HUNGARY
+		state_region = s:STATE_TRANSDANUBIA
+		state_region = s:STATE_BEKES
+		state_region = s:STATE_DELVIDEK
+		state_region = s:STATE_BANAT
+		state_region = s:STATE_SLOVAKIA
+		state_region = s:STATE_RUTHENIA
+	}
+}
+
+# Scope: state. The hereditary lands of the Austrian line
+rp_state_is_archduchy = {
+	OR = {
+		state_region = s:STATE_AUSTRIA
+		state_region = s:STATE_STYRIA
+		state_region = s:STATE_TYROL
+		state_region = s:STATE_SOUTH_TYROL
+		state_region = s:STATE_SLOVENIA
+	}
+}
+
+# Scope: the Commonwealth. Vienna is ours and may become the capital of a separate archduchy
+rp_habsburg_can_restore_austria = {
+	rp_habsburg_on_throne = yes
+	rp_habsburg_seeks_inheritance = yes
+	owns_entire_state_region = STATE_AUSTRIA
+}

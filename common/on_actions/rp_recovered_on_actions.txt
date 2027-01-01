@@ -1,0 +1,107 @@
+﻿# The names must follow at once: on_actions of a state do not survive a delay
+on_game_started_after_lobby = {
+	on_actions = { rp_western_names_at_start }
+}
+
+on_state_created = {
+	on_actions = { rp_western_names }
+}
+
+on_state_owner_change = {
+	on_actions = { rp_western_names }
+}
+
+# Vanilla renames every state of the country here
+on_become_subject = {
+	on_actions = { rp_western_names_of_country }
+}
+
+on_become_independent = {
+	on_actions = { rp_western_names_of_country }
+}
+
+rp_western_names_at_start = {
+	effect = {
+		rp_check_western_names = yes
+	}
+}
+
+# Root = state
+rp_western_names = {
+	trigger = {
+		rp_state_has_western_names = yes
+	}
+	effect = {
+		rp_assign_western_names = yes
+		# The monthly check repeats it, in case the vanilla names came second
+		remove_variable = rp_names_given
+	}
+}
+
+# Root = country
+rp_western_names_of_country = {
+	effect = {
+		every_scope_state = {
+			limit = { rp_state_has_western_names = yes }
+			rp_assign_western_names = yes
+			remove_variable = rp_names_given
+		}
+	}
+}
+
+# Root = the Commonwealth. Covers every owner of these lands, also in games saved before the names worked
+rp_western_names_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+	}
+	effect = {
+		rp_check_western_names = yes
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = { rp_western_names_upkeep rp_oder_upkeep }
+}
+
+# Root = the Commonwealth
+rp_oder_upkeep = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_variable = rp_unitary_proclaimed
+	}
+	effect = {
+		if = {
+			limit = {
+				rp_oder_is_disputed = yes
+				is_at_war = no
+				NOT = { has_variable = rp_oder_pending }
+			}
+			# Keeps the event from being sent again while it waits for an answer
+			set_variable = { name = rp_oder_pending days = 240 }
+			trigger_event = { id = rp_recovered.11 days = 45 popup = yes }
+		}
+		# A gift to a brother crown means nothing once the crowns have parted. A Germany already founded keeps it
+		else_if = {
+			limit = {
+				var:rp_oder_choice ?= flag:saxony
+				rp_has_wettin_union = no
+				NOT = { has_variable = rp_saxon_germany_proclaimed }
+			}
+			remove_variable = rp_oder_choice
+		}
+	}
+}
+
+on_half_yearly_pulse_country = {
+	on_actions = { rp_recovered_resistance }
+}
+
+rp_recovered_resistance = {
+	trigger = {
+		rp_is_commonwealth = yes
+		has_journal_entry = je_rp_recovered_lands
+	}
+	effect = {
+		rp_recovered_pressure = yes
+	}
+}
